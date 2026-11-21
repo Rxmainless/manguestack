@@ -14,7 +14,6 @@ export function ProvedorTema({ children }: { children: ReactNode }) {
     document.documentElement.setAttribute('data-theme', tema);
   }, [tema]);
 
-  // Grava só quando a pessoa escolhe; sem escolha, o site continua seguindo o sistema.
   const alternarTema = useCallback(() => {
     const proximo = alternar(tema);
     gravar(CHAVE_TEMA, proximo);

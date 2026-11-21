@@ -1,4 +1,3 @@
-/** Fontes citadas no site. A camada de dados (etapa 2) vai acrescentar a data de cada coleta. */
 export interface Fonte {
   nome: string;
   url: string;

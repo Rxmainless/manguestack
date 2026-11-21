@@ -1,11 +1,7 @@
-/* Componentes, espelhando os componentes do Figma. */
-
-/* Logo */
 .logo { display: inline-flex; align-items: center; gap: 10px; }
 .logo svg { flex: none; }
 .logo__nome { font-family: var(--fonte-display); font-weight: 700; font-size: 21px; color: var(--text-primary); }
 
-/* Cabeçalho */
 .cabecalho {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
   background: color-mix(in srgb, var(--bg-page) 92%, transparent);
@@ -18,24 +14,20 @@
 .cabecalho__link { color: var(--text-primary); text-decoration: none; font-weight: 500; font-size: 15px; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; border-radius: var(--radius-sm); }
 .cabecalho__link.active { color: var(--action-primary); text-decoration: underline wavy var(--brand-casario); text-underline-offset: 6px; }
 
-/* Alternar tema */
 .alternar-tema {
   width: 44px; height: 44px; border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary);
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
 }
 
-/* Selo */
 .selo { display: inline-block; background: var(--badge-bg); color: var(--badge-text); font-size: 14px; font-weight: 600; padding: var(--spacing-2xs) var(--spacing-sm); border-radius: var(--radius-full); }
 
-/* Botões */
 .botao { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--spacing-lg); border-radius: var(--radius-sm); font-weight: 600; font-size: 16px; text-decoration: none; transition: filter .2s ease; }
 .botao--primario { background: var(--action-primary); color: var(--text-on-primary); }
 .botao--primario:hover { color: var(--text-on-primary); filter: brightness(1.08); text-decoration: none; }
 .botao--secundario { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-strong); }
 .botao--secundario:hover { color: var(--text-primary); text-decoration: none; border-color: var(--action-primary); }
 
-/* Herói provisório */
 .heroi { padding-block: clamp(56px, 10vw, 120px) clamp(48px, 8vw, 96px); display: grid; gap: var(--spacing-lg); }
 .heroi .selo { justify-self: start; }
 .heroi__titulo { font-weight: 800; font-size: clamp(40px, 7.4vw, 96px); line-height: 1; letter-spacing: -0.035em; max-width: 15ch; }
@@ -43,11 +35,9 @@
 .heroi__texto strong { color: var(--action-primary); font-weight: 600; }
 .heroi__acoes { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
 
-/* Faixa de números */
 .faixa { background: var(--bg-band); color: var(--text-on-band); padding-block: var(--spacing-3xl); }
 .faixa__titulo { font-size: 26px; font-weight: 600; margin-bottom: var(--spacing-xl); }
 .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--spacing-xl); margin: 0; }
-/* No HTML a ordem é termo → número → fonte (leitura correta); na tela o número vem primeiro. */
 .numeros__item { display: flex; flex-direction: column; gap: 6px; border-top: 3px solid var(--brand-casario); padding-top: var(--spacing-md); }
 .numeros__item dt { color: var(--text-on-band); }
 .numeros__item dd { margin: 0; }
@@ -55,7 +45,6 @@
 .numeros__item .numero { font-family: var(--fonte-display); font-size: 46px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .numeros__item .numeros__fonte { font-size: 13px; color: var(--text-on-band-muted); }
 
-/* Páginas internas */
 .pagina { padding-block: clamp(48px, 8vw, 96px); display: grid; gap: var(--spacing-md); justify-items: start; }
 .sobretitulo { font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-terra); }
 .pagina__titulo { font-weight: 800; font-size: clamp(34px, 5vw, 60px); letter-spacing: -0.03em; }
@@ -69,11 +58,9 @@
 .principios h2 { font-size: 20px; margin-bottom: 6px; }
 .principios p { color: var(--text-secondary); font-size: 16px; }
 
-/* Esqueleto */
 .esqueleto { display: block; border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--bg-subtle) 0%, var(--border-default) 50%, var(--bg-subtle) 100%); background-size: 200% 100%; animation: brilho 1.4s ease-in-out infinite; }
 @keyframes brilho { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 
-/* Rodapé */
 .rodape { background: var(--bg-band); color: var(--text-on-band-muted); padding-block: var(--spacing-2xl); font-size: 14px; }
 .rodape__grade { display: grid; gap: var(--spacing-xs); }
 .rodape__marca { font-family: var(--fonte-display); font-weight: 700; font-size: 17px; color: var(--text-on-band); }

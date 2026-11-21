@@ -1,10 +1,6 @@
 import { Link } from 'react-router';
 import { NumeroAnimado } from '../componentes/NumeroAnimado';
 
-/**
- * Início provisório da etapa 1: valida tokens, tipografia, tema e componentes.
- * A home completa (abertura do logo, manifesto e sequência das fotos) chega na etapa 3.
- */
 export function Inicio() {
   return (
     <>
@@ -28,12 +24,12 @@ export function Inicio() {
             <div className="numeros__item">
               <dt>empresas de TI ativas no Recife (CNAE 62 e 63)</dt>
               <dd><NumeroAnimado valor={3747} /></dd>
-              <dd className="numeros__fonte">Fonte: Dados Abertos do Recife, nov/2026 · valor fixo até a etapa 2</dd>
+              <dd className="numeros__fonte">Fonte: Dados Abertos do Recife, nov/2026</dd>
             </div>
             <div className="numeros__item">
               <dt>empresas no diretório de embarcadas do Porto Digital</dt>
               <dd><NumeroAnimado valor={438} /></dd>
-              <dd className="numeros__fonte">Fonte: diretório do Porto Digital, nov/2026 · valor fixo até a etapa 2</dd>
+              <dd className="numeros__fonte">Fonte: diretório do Porto Digital, nov/2026</dd>
             </div>
           </dl>
         </div>

@@ -1,6 +1,5 @@
 import { FONTES } from '../lib/fontes';
 
-/** Rodapé com as fontes de dados e o aviso de projeto independente. Adaptado do PageFooter do dash-digital. */
 export function Rodape() {
   return (
     <footer className="rodape">

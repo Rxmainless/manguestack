@@ -1,4 +1,3 @@
-/* Base: tipografia, layout e acessibilidade. As cores e medidas vêm de tokens.css (Figma). */
 :root {
   --fonte-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
   --fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -30,7 +29,6 @@ a:hover { color: var(--action-primary-hover); text-decoration-style: wavy; text-
 :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
 main:focus { outline: none; }
 
-/* O rodapé fica no fim da tela mesmo em páginas curtas. */
 #root { min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1; }
 
@@ -40,6 +38,11 @@ main { flex: 1; }
   margin-inline: auto;
   padding-left: max(var(--spacing-md), env(safe-area-inset-left, 0px));
   padding-right: max(var(--spacing-md), env(safe-area-inset-right, 0px));
+}
+
+.visualmente-oculto {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
 .pular-para-conteudo {

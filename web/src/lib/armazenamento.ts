@@ -1,9 +1,3 @@
-/**
- * Acesso ao armazenamento do navegador que nunca derruba a página.
- * Em janela anônima, com cookies bloqueados ou em alguns navegadores embutidos,
- * o localStorage pode não existir ou lançar erro ao ser lido. Nesses casos,
- * a leitura devolve null e a gravação é ignorada.
- */
 type ArmazenamentoSimples = Pick<Storage, 'getItem' | 'setItem'>;
 
 export function obterArmazenamento(): ArmazenamentoSimples | null {

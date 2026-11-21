@@ -8,7 +8,6 @@ function inscrever(aoMudar: () => void) {
   return () => mq.removeEventListener('change', aoMudar);
 }
 
-/** true quando a pessoa pediu ao sistema para reduzir animações. Reage se ela mudar a configuração. */
 export function useMenosMovimento(): boolean {
   return useSyncExternalStore(
     inscrever,
