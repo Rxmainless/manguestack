@@ -42,7 +42,7 @@ Cada fase será proposta, revisada e testada com uso real antes de ser consolida
 
 1. **Privacidade desde o desenho (LGPD).** O projeto publica dados de empresas, nunca de
    pessoas. Nada de CPF, nome de pessoa física, endereço residencial ou perfil pessoal.
-   A minimização acontece na fonte: só se busca o que será exibido.
+   Só se guarda e se publica o que será exibido: colunas com dados pessoais são descartadas na leitura e nunca vão para disco, git ou site.
 2. **Dados abertos e rastreáveis.** Todo número mostra de onde veio e quando foi atualizado.
    Estimativas são chamadas de estimativas.
 3. **Custo zero para operar e para usar.** Site estático no Cloudflare Pages, atualização
