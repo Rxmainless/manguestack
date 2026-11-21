@@ -1,7 +1,7 @@
 # MangueStack · Proposta 001 — Fase 1: conhecer e conectar
 
 > Status: **em revisão** · Ciclo: inovar → planejar → melhorar → consolidar
-> Depende de: [Proposta 000](000-fase-0-proposito.md)
+> Depende de: [Proposta 000](000-fase-0-proposito.md) · Baseada em: [Auditoria 001 — fontes de dados](../auditorias/001-fontes-de-dados.md)
 
 ## 1. Objetivo
 
@@ -59,16 +59,33 @@ O código antigo não é copiado de uma vez. Cada arquivo foi avaliado e recebe 
 | `data/processed/`, `frontend/public/data/` | **Descartar** | Dados nunca mais entram no git. O `.gitignore` já bloqueia. |
 | Histórico de commits | **Descartar** | O repositório novo começa limpo. |
 
-## 3. Como vai funcionar
+## 3. Como vai funcionar: coleta híbrida em três camadas
+
+A auditoria mostrou que nenhuma fonte é completa: o diretório público tem 438 das 541 embarcadas, só 62% delas aparecem no cadastro da Prefeitura pelo nome e só 39% estão classificadas como TI. Por isso, cada fonte é usada para o que faz melhor:
+
+| Camada | Fontes | No site |
+|---|---|---|
+| **Panorama** | Prefeitura (empresas ativas **e inativas**), relatórios do Porto Digital | Só números agregados, nunca empresas individuais |
+| **Diretório** | Diretório do Porto Digital + curadoria (+ pedidos das empresas, no futuro) | Lista e página de cada empresa |
+| **Verificação** | Prefeitura e BrasilAPI, consultadas pelo CNPJ da curadoria | Selo "verificada em dd/mm" |
 
 ```
 GitHub Actions (toda segunda e manualmente)
-  1. extrair  → API da Prefeitura (só 4 colunas) + diretório do Porto Digital (só 7 colunas)
-  2. transformar → agregados, diretório limpo e junção com a curadoria
-  3. checagem de privacidade → falha e para tudo se encontrar dado pessoal
-  4. build do site (React + Vite)
-  5. wrangler pages deploy → Cloudflare Pages
+  1. extrair     → Prefeitura (ativas e inativas, só colunas seguras) + diretório do Porto Digital (7 colunas)
+                   se uma fonte falhar: usa a última versão boa do cache (nunca do git)
+  2. verificar   → CNPJs da curadoria na Prefeitura e na BrasilAPI, com intervalo entre consultas
+  3. transformar → agregados, ficha única por empresa, com fonte e data em cada campo
+  4. salvaguardas → checagem de privacidade; queda brusca no diretório (>10%) bloqueia a publicação
+  5. build do site (React + Vite)
+  6. wrangler pages deploy → Cloudflare Pages
 ```
+
+Regras do modelo híbrido:
+- **Empresas individuais só aparecem a partir do diretório, da curadoria ou de pedidos das empresas.** O cadastro da Prefeitura inclui MEIs, que são pessoas físicas, por isso alimenta apenas os números.
+- **A ligação entre fontes é pelo CNPJ**, informado na curadoria, e não pelo nome. O CNPJ é tratado sempre como texto, já no formato alfanumérico que a Receita adotou em 2026.
+- **Toda informação publicada tem fonte e data**, e a página da empresa mostra de onde veio cada parte.
+- O panorama mostra dois números com definição clara: **"empresas de TI (CNAE 62 e 63)"** e **"empresas do ecossistema (embarcadas, de qualquer área)"**.
+- Os dados da Prefeitura estão sob a licença **ODbL**: o site cita a fonte e os agregados derivados são publicados sob a mesma licença.
 
 - **Nada é commitado** pelo pipeline. O repositório só muda quando uma pessoa muda o código.
 - **Segredos** (configurados por você no GitHub): `CLOUDFLARE_API_TOKEN`, com permissão só de Pages, e `CLOUDFLARE_ACCOUNT_ID`.
@@ -79,7 +96,8 @@ GitHub Actions (toda segunda e manualmente)
 O diretório do Porto Digital não traz site nem LinkedIn. Esses dados vêm de um arquivo revisado à mão, `curadoria/empresas.yaml`:
 
 ```yaml
-- id: 123                      # id no diretório do Porto Digital
+- id: 123                      # id no diretório do Porto Digital (ou "md-001" para quem não está nele)
+  cnpj: "00.000.000/0001-00"   # liga a empresa às fontes oficiais; conferido na BrasilAPI
   site: https://empresa.com.br
   linkedin: https://www.linkedin.com/company/empresa
   pagina_de_vagas: https://empresa.com.br/carreiras   # usada na Fase 2
@@ -89,6 +107,8 @@ Regras checadas automaticamente pelo pipeline:
 - O LinkedIn precisa ser uma página de empresa (`/company/`). **Um endereço de perfil pessoal (`/in/`) faz o pipeline falhar.**
 - Todos os links precisam começar com `https://`.
 - Empresa sem curadoria aparece normalmente, só sem os links.
+- A curadoria também é o caminho para incluir embarcadas que **faltam no diretório público** (cerca de 100), marcadas com origem "curadoria".
+- Da consulta à BrasilAPI só se guardam situação, CNAE, município e data de início. **A lista de sócios é descartada** na leitura.
 
 A curadoria começa pequena (por exemplo, 20 empresas) e cresce aos poucos.
 
@@ -120,12 +140,17 @@ Cada etapa vira uma branch e um PR para você revisar antes de entrar:
 - [ ] A página da empresa nunca mostra link de perfil pessoal.
 - [ ] A home segue o sistema de movimento da Fase 0 e respeita "reduzir movimento".
 - [ ] Todo número mostra fonte e data.
+- [ ] Se uma fonte falhar, o site continua no ar com a última versão boa e mostra a data dela.
+- [ ] Nenhuma empresa individual é publicada a partir do cadastro da Prefeitura.
+- [ ] A página da empresa mostra de onde veio cada informação.
 
 ## 8. Fora do escopo
 
 - Vagas (Fase 2) e painel do mercado com gráficos (Fase 3).
 - Domínio próprio (pode entrar depois; começamos no endereço gratuito `*.pages.dev`).
 - Cadastro de usuários ou qualquer coleta de dados de quem visita.
+- Pedidos de inclusão e correção feitos pelas próprias empresas: etapa seguinte ao lançamento.
+- Arquivos completos de CNPJ da Receita: reavaliar no painel da Fase 3.
 
 ## 9. Decisões que preciso de você
 
