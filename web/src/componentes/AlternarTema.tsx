@@ -1,6 +1,5 @@
 import { useTema } from '../tema/useTema';
 
-/** Botão de tema (componente "Alternar tema" do Figma). Mostra a lua no claro e o sol no escuro. */
 export function AlternarTema() {
   const { tema, alternarTema } = useTema();
   const escuro = tema === 'dark';

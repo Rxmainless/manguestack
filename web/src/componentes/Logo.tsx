@@ -3,7 +3,6 @@ interface Props {
   comNome?: boolean;
 }
 
-/** Símbolo da MangueStack (a ponte sobre a maré), igual ao componente Logo do Figma. As cores vêm dos tokens. */
 export function Logo({ tamanho = 34, comNome = true }: Props) {
   return (
     <span className="logo">

@@ -1,10 +1,7 @@
-// Transforma o JSON exportado do Figma em CSS com tema claro e escuro.
-// Funções puras, sem acesso a arquivos, para poderem ser testadas isoladamente.
 
 const NOME_VALIDO = /^[a-z][a-z0-9-]*$/;
 const HEX_VALIDO = /^#[0-9A-F]{6}$/i;
 
-/** Valida a estrutura do JSON e lança um erro claro se algo estiver fora do formato. */
 export function validarTokens(tokens) {
   if (!tokens || typeof tokens !== 'object') throw new Error('Tokens ausentes ou em formato inválido.');
   const { cores, dimensoes } = tokens;
@@ -27,7 +24,6 @@ function declaracoes(pares, recuo = '  ') {
   return pares.map(([nome, valor]) => `${recuo}--${nome}: ${valor};`).join('\n');
 }
 
-/** Gera o CSS: valores claros em :root, escuros na preferência do sistema e no tema escolhido. */
 export function gerarCss(tokens) {
   validarTokens(tokens);
   const nomesOrdenados = Object.keys(tokens.cores).sort();

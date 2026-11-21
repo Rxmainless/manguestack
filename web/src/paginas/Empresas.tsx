@@ -1,13 +1,12 @@
 import { Esqueleto } from '../componentes/Esqueleto';
 
-/** Estrutura do diretório. A busca e os dados reais chegam nas etapas 2 e 4. */
 export function Empresas() {
   return (
     <section className="conteudo pagina">
       <p className="sobretitulo">Conhecer</p>
       <h1 className="pagina__titulo">Empresas</h1>
       <p className="pagina__texto">
-        O diretório das empresas do ecossistema, com busca por nome, área e bairro, entra em funcionamento quando a camada de dados estiver pronta.
+        Diretório das empresas do ecossistema, com busca por nome, área e bairro. Disponível em breve.
       </p>
       <ul className="lista-esqueleto" aria-label="Carregando empresas">
         {Array.from({ length: 6 }, (_, i) => (

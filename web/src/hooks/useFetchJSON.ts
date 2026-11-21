@@ -12,12 +12,6 @@ interface Resultado<T> {
   erro: string | null;
 }
 
-/**
- * Busca um JSON publicado junto com o site.
- * Trazido do dash-digital, com melhorias: aborta a requisição quando o componente sai
- * da tela ou a URL muda, e deriva "carregando" da URL em vez de reiniciar o estado
- * dentro do efeito (o que causava uma renderização extra).
- */
 export function useFetchJSON<T>(url: string): EstadoBusca<T> {
   const [resultado, setResultado] = useState<Resultado<T> | null>(null);
 
@@ -39,7 +33,6 @@ export function useFetchJSON<T>(url: string): EstadoBusca<T> {
     return () => controle.abort();
   }, [url]);
 
-  // Resultado de outra URL (anterior) não vale para a atual: ainda está carregando.
   if (!resultado || resultado.url !== url) return { dados: null, erro: null, carregando: true };
   return { dados: resultado.dados, erro: resultado.erro, carregando: false };
 }

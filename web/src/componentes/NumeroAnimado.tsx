@@ -8,11 +8,6 @@ interface Props {
   formato?: Intl.NumberFormatOptions;
 }
 
-/**
- * Número que conta de 0 até o valor quando aparece na tela.
- * Trazido do dash-digital, com duas correções: cancela a animação ao sair da tela
- * (antes atualizava estado de componente desmontado) e reage a mudanças do valor.
- */
 export function NumeroAnimado({ valor, duracaoMs = 1800, formato }: Props) {
   const menosMovimento = useMenosMovimento();
   const [exibido, setExibido] = useState(0);
@@ -45,10 +40,12 @@ export function NumeroAnimado({ valor, duracaoMs = 1800, formato }: Props) {
     };
   }, [valor, duracaoMs, menosMovimento]);
 
-  const mostrado = menosMovimento ? valor : exibido;
+  const formatar = (n: number) => n.toLocaleString('pt-BR', formato);
+
   return (
-    <span ref={ref} className="numero" aria-label={valor.toLocaleString('pt-BR', formato)}>
-      <span aria-hidden="true">{mostrado.toLocaleString('pt-BR', formato)}</span>
+    <span ref={ref} className="numero">
+      <span aria-hidden="true">{formatar(menosMovimento ? valor : exibido)}</span>
+      <span className="visualmente-oculto">{formatar(valor)}</span>
     </span>
   );
 }

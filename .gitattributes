@@ -1,4 +1,3 @@
-# Finais de linha consistentes entre Windows, macOS, Linux e o CI
 * text=auto eol=lf
 *.webp binary
 *.png binary
