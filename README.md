@@ -38,11 +38,25 @@ npm run verificar    # lint, checagem de tipos, testes e build (o mesmo que o CI
 
 As cores e medidas vêm do Figma: estão exportadas em [`design/tokens.figma.json`](design/tokens.figma.json) e o comando `npm run tokens` gera o CSS (o `dev` e o `build` já fazem isso sozinhos).
 
+## Como rodar o pipeline de dados
+
+Requer Python 3.12 ou mais novo.
+
+```bash
+cd etl
+python -m venv .venv
+.venv/bin/pip install -e ".[dev]"      # no Windows: .venv\Scripts\pip
+export PORTO_DIGITAL_CHAVE=...           # chave pública do diretório de embarcadas
+.venv/bin/manguestack-etl                # gera web/public/data
+.venv/bin/pytest
+```
+
 ## O que há aqui
 
 | Caminho | Conteúdo |
 |---|---|
 | [`web/`](web/) | O site: React, Vite e TypeScript em modo estrito |
+| [`etl/`](etl/) | Pipeline de dados: coleta, transformação e salvaguardas de privacidade |
 | [`design/tokens.figma.json`](design/tokens.figma.json) | Cores (claro e escuro) e medidas exportadas do Figma |
 | [`docs/propostas/`](docs/propostas/) | Propostas de cada fase, revisadas antes do código |
 | [`docs/auditorias/`](docs/auditorias/) | Auditorias técnicas, como a das fontes de dados |
