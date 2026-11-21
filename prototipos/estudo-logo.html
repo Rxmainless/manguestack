@@ -1,0 +1,278 @@
+<title>Estudo da ponte</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Estudo: abertura em que o logo se constrói → sequência fixada em que cada peça do símbolo traz uma foto do Recife: quadrado (janela), arco (máscara), maré (varredura) */
+:root {
+  --bg: #FAF6EF; --surface: #FFFFFF; --ink: #1E2B26; --ink-2: #4A5650; --muted: #5B6660; --line: #E8E0D2;
+  --primary: #1F7A5A; --gold: #F2C566; --terra: #B34E28; --mark-line: #FAF6EF;
+  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #141C18; --surface: #1C2722; --ink: #F1ECE2; --ink-2: #C9C3B6; --muted: #A8B0A9; --line: #2C3A33; --primary: #5BC596; --terra: #E58A62; --mark-line: #141C18; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #141C18; --surface: #1C2722; --ink: #F1ECE2; --ink-2: #C9C3B6; --muted: #A8B0A9; --line: #2C3A33; --primary: #5BC596; --terra: #E58A62; --mark-line: #141C18; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+:focus-visible { outline: 3px solid #2A6F97; outline-offset: 3px; }
+
+/* Cabeçalho */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--bg); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+.brand-slot { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--ink); }
+.brand-slot svg { width: 34px; height: 34px; }
+.brand-slot span { font-family: var(--font-display); font-weight: 700; font-size: 21px; }
+.tools { display: flex; gap: 8px; }
+.tools button { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 14px var(--font-body); cursor: pointer; }
+@media (max-width: 480px) { .brand-slot span { display: none; } }
+
+/* Abertura */
+.intro { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: grid; place-items: center; }
+.intro[hidden] { display: none; }
+.lockup { display: flex; align-items: center; gap: 22px; }
+.lockup svg { width: clamp(96px, 16vw, 148px); height: auto; overflow: visible; }
+.lockup .word { font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 7vw, 76px); letter-spacing: -0.03em; display: flex; overflow: hidden; padding-bottom: 0.08em; }
+.lockup .word span { display: inline-block; }
+@media (max-width: 560px) { .lockup { flex-direction: column; gap: 14px; } }
+
+/* Abertura da página */
+.hero { padding-block: clamp(56px, 9vw, 112px) clamp(40px, 6vw, 72px); }
+.eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--terra); margin: 0 0 14px; }
+.hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 7vw, 92px); line-height: 1; letter-spacing: -0.035em; margin: 0; max-width: 14ch; }
+.hero p { color: var(--ink-2); font-size: clamp(17px, 2vw, 20px); max-width: 52ch; margin: 22px 0 0; }
+
+/* Sequência */
+.seq { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: var(--bg); }
+.seq-head { position: absolute; inset: 0 0 auto; z-index: 6; text-align: center; padding: clamp(40px, 8vh, 88px) 16px 0; }
+.seq-head h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 4.8vw, 58px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 auto; max-width: 18ch; }
+.layer { position: absolute; inset: 0; }
+.layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.l1 { z-index: 1; } .l2 { z-index: 3; } .l3 { z-index: 5; }
+.l1 img { transform-origin: 50% 60%; }
+.tint { position: absolute; inset: 0; background: #1F7A5A; }
+.rim { position: absolute; inset: 0; z-index: 2; background: #F2C566; }
+.overlay { position: absolute; left: 50%; z-index: 2; transform: translate(-50%, -50%); pointer-events: none; overflow: visible; }
+.tide-line { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100%; pointer-events: none; }
+.caps { position: absolute; z-index: 7; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: 24px; display: flex; justify-content: space-between; align-items: end; gap: 16px; color: #FAF6EF; text-shadow: 0 1px 14px rgba(0,0,0,.5); pointer-events: none; }
+.cap { display: grid; gap: 2px; grid-area: 1 / 1; }
+.cap-stack { display: grid; }
+.cap .place { font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 2.6vw, 30px); }
+.cap .credit { font-size: 12px; opacity: .9; }
+.cap .rule { height: 3px; width: 64px; background: var(--gold); border-radius: 2px; margin-bottom: 8px; transform-origin: left; }
+.piece { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: right; font-variant-numeric: tabular-nums; }
+.piece b { display: block; font-family: var(--font-display); font-size: 15px; letter-spacing: 0; text-transform: none; }
+@media (max-width: 640px) { .caps { flex-direction: column-reverse; align-items: flex-start; gap: 10px; } .piece { text-align: left; } }
+
+/* Sem movimento: as três fotos empilhadas, sem fixação */
+.static .seq { height: auto; min-height: 0; overflow: visible; }
+.static .seq-head { position: relative; padding-bottom: 32px; }
+.static .layer { position: relative; height: 70vh; clip-path: none !important; }
+.static .tint, .static .rim, .static .overlay, .static .tide-line, .static .caps { display: none; }
+
+.after { padding-block: 96px 160px; }
+.after p { max-width: 60ch; color: var(--ink-2); }
+.note { font-size: 14px; color: var(--muted); }
+</style>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="lockup" id="lockup">
+    <svg viewBox="0 0 64 64" id="mark">
+      <rect id="m-square" x="0" y="0" width="64" height="64" rx="16" fill="var(--primary)"/>
+      <path id="m-deck" d="M10 34H54" stroke="var(--mark-line)" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path id="m-arch" d="M14 34Q23 18 32 34Q41 18 50 34" stroke="var(--mark-line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path id="m-pillars" d="M20 34V40M32 34V40M44 34V40" stroke="var(--mark-line)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path id="m-wave" d="M12 47C18 43 24 43 32 47C40 51 46 51 52 47" stroke="var(--gold)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="word" id="word">MangueStack</div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand-slot" href="#topo" id="brand-slot" aria-label="MangueStack, início">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--primary)"/><path d="M10 34H54" stroke="var(--mark-line)" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M14 34Q23 18 32 34Q41 18 50 34" stroke="var(--mark-line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M20 34V40M32 34V40M44 34V40" stroke="var(--mark-line)" stroke-width="3" stroke-linecap="round"/><path d="M12 47C18 43 24 43 32 47C40 51 46 51 52 47" stroke="var(--gold)" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>
+      <span>MangueStack</span>
+    </a>
+    <div class="tools">
+      <button type="button" id="replay">Rever abertura</button>
+      <button type="button" id="theme" aria-label="Alternar tema claro e escuro">Tema</button>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Estudo de movimento · as três peças</p>
+      <h1>Cada peça do logo abre uma parte do Recife.</h1>
+      <p>A abertura constrói a ponte do símbolo. Role para baixo: o quadrado vira uma janela para o Recife Antigo, o arco se abre para o Marco Zero e a maré dourada traz a noite sobre o Capibaribe.</p>
+    </div>
+  </section>
+
+  <section class="seq" id="seq" aria-labelledby="seq-title">
+    <div class="seq-head" id="seq-head">
+      <p class="eyebrow">Cidade das pontes</p>
+      <h2 id="seq-title">A ponte entre quem procura e quem faz.</h2>
+    </div>
+
+    <div class="layer l1" id="l1">
+      <img id="img1" src="img/recife-antigo-aereo.webp" alt="Vista aérea do Recife Antigo, com o Marco Zero, o casario colorido e o rio Capibaribe">
+      <div class="tint" id="tint"></div>
+    </div>
+    <svg class="overlay" id="overlay" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M10 34H54" stroke="#FAF6EF" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M14 34Q23 18 32 34Q41 18 50 34" stroke="#FAF6EF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M20 34V40M32 34V40M44 34V40" stroke="#FAF6EF" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M12 47C18 43 24 43 32 47C40 51 46 51 52 47" stroke="#F2C566" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    </svg>
+
+    <div class="rim" id="rim"></div>
+    <div class="layer l2" id="l2">
+      <img id="img2" src="img/marco-zero.webp" alt="Prédios históricos da Praça do Marco Zero, no Recife Antigo, sob céu azul">
+    </div>
+
+    <div class="layer l3" id="l3">
+      <img id="img3" src="img/ponte-noite.webp" alt="Ponte Maurício de Nassau iluminada à noite sobre o rio Capibaribe">
+    </div>
+    <svg class="tide-line" id="tide-svg" aria-hidden="true"><path id="tide-path" fill="none" stroke="#F2C566" stroke-width="4" stroke-linecap="round"/></svg>
+
+    <div class="caps" id="caps">
+      <div class="cap-stack">
+        <div class="cap" id="cap0"><span class="rule"></span><span class="place">Recife Antigo, onde fica o polo</span><span class="credit">Foto: Portal da Copa/ME, CC BY 3.0 BR</span></div>
+        <div class="cap" id="cap1"><span class="rule"></span><span class="place">Praça do Marco Zero</span><span class="credit">Foto: Wilfredor, CC0</span></div>
+        <div class="cap" id="cap2"><span class="rule"></span><span class="place">Ponte Maurício de Nassau, sobre o Capibaribe</span><span class="credit">Foto: Elvis Boaventura, CC BY 3.0</span></div>
+      </div>
+      <div class="piece" id="piece">Peça 1 de 3<b>O quadrado</b></div>
+    </div>
+  </section>
+
+  <section class="after">
+    <div class="wrap">
+      <p class="eyebrow">Como ler o estudo</p>
+      <p>Três transições diferentes, todas tiradas do símbolo: o quadrado (janela), o arco da ponte (máscara) e a maré dourada (varredura). Nenhuma se repete, mas todas são reconhecíveis como da MangueStack.</p>
+      <p class="note">Estudo isolado da Fase 0 · fotos do Wikimedia Commons, licenças CC0 e CC BY.</p>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var intro = document.getElementById('intro'), slot = document.getElementById('brand-slot');
+
+  // Tema
+  function cur() { var t = root.getAttribute('data-theme'); return t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  document.getElementById('theme').addEventListener('click', function () { var n = cur() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('ms-theme', n); } catch (e) {} });
+  try { var s = localStorage.getItem('ms-theme'); if (s === 'dark' || s === 'light') root.setAttribute('data-theme', s); } catch (e) {}
+
+  var word = document.getElementById('word'); var txt = word.textContent; word.textContent = '';
+  for (var i = 0; i < txt.length; i++) { var c = document.createElement('span'); c.textContent = txt[i]; word.appendChild(c); }
+
+  if (!window.gsap || !window.ScrollTrigger || reduce) { intro.hidden = true; root.classList.add('static'); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ---------- Abertura: a ponte se constrói ----------
+  function prep(id) { var p = document.getElementById(id); var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; }
+  function playIntro() {
+    intro.hidden = false; gsap.set(intro, { opacity: 1 }); gsap.set('#lockup', { clearProps: 'all' }); gsap.set(slot, { opacity: 0 });
+    window.scrollTo(0, 0);
+    ['m-deck', 'm-arch', 'm-pillars', 'm-wave'].forEach(prep);
+    var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    tl.fromTo('#m-square', { scale: 0.4, opacity: 0, transformOrigin: '50% 50%', attr: { rx: 32 } }, { scale: 1, opacity: 1, attr: { rx: 16 }, duration: 0.7 })
+      .to('#m-deck', { strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut' }, '-=0.25')
+      .to('#m-arch', { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, '-=0.1')
+      .to('#m-pillars', { strokeDashoffset: 0, duration: 0.3 }, '-=0.35')
+      .to('#m-wave', { strokeDashoffset: 0, duration: 0.6, ease: 'sine.inOut' }, '-=0.2')
+      .fromTo('#word span', { yPercent: 110 }, { yPercent: 0, duration: 0.7, stagger: 0.025 }, '-=0.45')
+      .add(function () {
+        var from = document.getElementById('mark').getBoundingClientRect(), to = slot.querySelector('svg').getBoundingClientRect();
+        gsap.to('#lockup', { x: to.left - from.left, y: to.top - from.top, scale: to.width / from.width, transformOrigin: '0 0', duration: 0.9, ease: 'expo.inOut' });
+        gsap.to(intro, { backgroundColor: 'rgba(0,0,0,0)', duration: 0.9, ease: 'expo.inOut' });
+        gsap.to(slot, { opacity: 1, duration: 0.2, delay: 0.85 });
+        gsap.to(intro, { opacity: 0, duration: 0.2, delay: 0.9, onComplete: function () { intro.hidden = true; gsap.set(intro, { clearProps: 'backgroundColor' }); } });
+        gsap.from('.hero .eyebrow, .hero h1, .hero p', { y: 24, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08, delay: 0.7 });
+      }, '+=0.35');
+  }
+  playIntro();
+  document.getElementById('replay').addEventListener('click', playIntro);
+
+  if (window.Lenis) {
+    var lenis = new Lenis({ lerp: 0.1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0);
+  }
+
+  // ---------- Sequência ----------
+  var seq = document.getElementById('seq'), l1 = document.getElementById('l1'), l2 = document.getElementById('l2'), l3 = document.getElementById('l3');
+  var img1 = document.getElementById('img1'), img2 = document.getElementById('img2'), img3 = document.getElementById('img3');
+  var tint = document.getElementById('tint'), overlay = document.getElementById('overlay'), rim = document.getElementById('rim'), head = document.getElementById('seq-head');
+  var tideSvg = document.getElementById('tide-svg'), tidePath = document.getElementById('tide-path');
+  var caps = [document.getElementById('cap0'), document.getElementById('cap1'), document.getElementById('cap2')], piece = document.getElementById('piece');
+  var PIECES = ['Peça 1 de 3<b>O quadrado</b>', 'Peça 2 de 3<b>O arco</b>', 'Peça 3 de 3<b>A maré</b>'];
+  var lastIdx = -1;
+
+  function clamp01(x) { return Math.min(1, Math.max(0, x)); }
+  function seg(p, a, b) { return clamp01((p - a) / (b - a)); }
+  function inOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function sstep(t) { return t * t * (3 - 2 * t); }
+
+  // Fases do scroll (0 a 1): janela 0–.32 · pausa · arco .40–.66 · pausa · maré .74–.96
+  function render(p) {
+    var W = seq.clientWidth, H = seq.clientHeight;
+
+    // Peça 1: o quadrado vira janela
+    var e1 = inOut(seg(p, 0, 0.32)), s0 = Math.min(W * 0.34, 220);
+    var w = s0 + (W - s0) * e1, h = s0 + (H - s0) * e1, cy = H * (0.58 - 0.08 * e1);
+    var top = Math.max(0, cy - h / 2), bottom = Math.max(0, H - (cy + h / 2)), side = (W - w) / 2, r1 = s0 * 0.25 * (1 - e1);
+    l1.style.clipPath = 'inset(' + top + 'px ' + side + 'px ' + bottom + 'px ' + side + 'px round ' + r1 + 'px)';
+    img1.style.transform = 'scale(' + (1.35 - 0.35 * e1) + ')';
+    var ow = Math.min(w, h); overlay.style.width = ow + 'px'; overlay.style.height = ow + 'px'; overlay.style.top = cy + 'px';
+    overlay.style.opacity = String(1 - clamp01(e1 * 1.6));
+    tint.style.opacity = String(1 - sstep(clamp01(e1 / 0.38)));
+    head.style.opacity = String(1 - clamp01(e1 * 2.2)); head.style.transform = 'translateY(' + (-40 * e1) + 'px)';
+
+    // Peça 2: o arco se abre de baixo, como a ponte, com a borda dourada
+    var e2 = inOut(seg(p, 0.40, 0.66));
+    var aw0 = Math.min(W * 0.22, 180), aw = aw0 + (W * 1.0 - aw0) * e2, ah = aw0 * 1.3 + (H - aw0 * 1.3) * e2;
+    var rArch = (aw / 2) * (1 - sstep(seg(e2, 0.55, 1)));
+    var aSide = Math.max(0, (W - aw) / 2), aTop = Math.max(0, H - ah);
+    var on2 = e2 > 0.001;
+    l2.style.visibility = on2 ? 'visible' : 'hidden'; rim.style.visibility = on2 && e2 < 0.999 ? 'visible' : 'hidden';
+    l2.style.clipPath = 'inset(' + aTop + 'px ' + aSide + 'px 0px ' + aSide + 'px round ' + rArch + 'px ' + rArch + 'px 0px 0px)';
+    var b = 5; rim.style.clipPath = 'inset(' + Math.max(0, aTop - b) + 'px ' + Math.max(0, aSide - b) + 'px 0px ' + Math.max(0, aSide - b) + 'px round ' + (rArch + b) + 'px ' + (rArch + b) + 'px 0px 0px)';
+    img2.style.transform = 'scale(' + (1.18 - 0.18 * e2) + ')';
+
+    // Peça 3: a maré dourada atravessa a tela e traz a noite
+    var e3 = inOut(seg(p, 0.74, 0.96)), on3 = e3 > 0.001;
+    l3.style.visibility = on3 ? 'visible' : 'hidden';
+    var front = -0.12 * W + 1.24 * W * e3, amp = 0.05 * W * Math.sin(Math.PI * e3), phase = e3 * 7;
+    var pts = [], d = '';
+    for (var k = 0; k <= 28; k++) {
+      var y = H * k / 28, x = front + amp * Math.sin(y / H * Math.PI * 2.4 + phase);
+      pts.push(x.toFixed(1) + 'px ' + y.toFixed(1) + 'px'); d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    l3.style.clipPath = 'polygon(0px 0px, ' + pts.join(', ') + ', 0px ' + H + 'px)';
+    tidePath.setAttribute('d', d); tideSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    tidePath.style.opacity = on3 && e3 < 0.999 ? '1' : '0';
+    img3.style.transform = 'scale(' + (1.12 - 0.12 * e3) + ') translateX(' + (3 * (1 - e3)) + '%)';
+
+    // Legendas
+    var idx = e3 > 0.5 ? 2 : e2 > 0.5 ? 1 : 0;
+    var capOn = e1 > 0.75 ? 1 : 0;
+    caps.forEach(function (c, i) { c.style.opacity = i === idx ? String(capOn ? 1 : clamp01((e1 - 0.75) / 0.25)) : '0'; });
+    document.getElementById('caps').style.opacity = String(clamp01((e1 - 0.7) / 0.3));
+    if (idx !== lastIdx) { piece.innerHTML = PIECES[idx]; lastIdx = idx; }
+  }
+  caps.forEach(function (c) { c.style.transition = 'opacity .4s ease'; });
+  render(0);
+  ScrollTrigger.create({ trigger: '#seq', start: 'top top', end: '+=420%', pin: true, scrub: 0.8, onUpdate: function (self) { render(self.progress); }, onRefresh: function (self) { render(self.progress); } });
+  window.addEventListener('resize', function () { ScrollTrigger.refresh(); });
+})();
+</script>

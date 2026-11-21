@@ -1,0 +1,40 @@
+{
+  "_regras": [
+    "Somente licencas CC0 ou CC BY (evitar CC BY-SA).",
+    "Sem pessoas identificaveis nem placas de veiculos legiveis.",
+    "Sem logo, marca ou fotos institucionais do Porto Digital.",
+    "Toda foto listada aqui tambem aparece na pagina de creditos do site."
+  ],
+  "fotos": [
+    {
+      "arquivo": "recife-antigo-aereo.webp",
+      "titulo": "Recife Antigo, vista aerea",
+      "autor": "Portal da Copa/ME (recorte: Marquinhos)",
+      "licenca": "CC BY 3.0 BR",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Recife_Antigo,_Recife_(PE).jpg",
+      "uso": "hero, tema claro"
+    },
+    {
+      "arquivo": "ponte-noite.webp",
+      "titulo": "Ponte Mauricio de Nassau a noite",
+      "autor": "Elvis Boaventura",
+      "licenca": "CC BY 3.0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Ponte_Mauricio_de_Nassau_-_panoramio.jpg",
+      "uso": "hero, tema escuro"
+    },
+    {
+      "arquivo": "marco-zero.webp",
+      "titulo": "Praca do Marco Zero",
+      "autor": "Wilfredor",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_do_Marco_Zero,_Recife,_Pernambuco,_Brasil.jpg",
+      "uso": "secao sobre"
+    }
+  ],
+  "descartadas": [
+    {
+      "fonte": "https://commons.wikimedia.org/wiki/File:Rua_do_Bom_Jesus_-_Recife_Antigo_-_Recife,_Pernambuco,_Brasil.jpg",
+      "motivo": "grupo de pessoas e placas de carro visiveis"
+    }
+  ]
+}
