@@ -15,6 +15,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
+# Gerado a partir de design/tokens.figma.json (npm run tokens)
+web/src/styles/tokens.css
+
 # Node
 node_modules/
 dist/

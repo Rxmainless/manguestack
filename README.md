@@ -25,10 +25,27 @@ Cada fase começa com uma proposta em [`docs/propostas/`](docs/propostas/), revi
 4. **Nenhum dado no git.** O repositório guarda código e documentação. Os dados são gerados e publicados pelo pipeline.
 5. **Independência.** Nome e identidade próprios, sem sugerir vínculo oficial.
 
+## Como rodar o site
+
+Requer Node 22 ou mais novo.
+
+```bash
+cd web
+npm install
+npm run dev          # site em modo de desenvolvimento
+npm run verificar    # lint, checagem de tipos, testes e build (o mesmo que o CI roda)
+```
+
+As cores e medidas vêm do Figma: estão exportadas em [`design/tokens.figma.json`](design/tokens.figma.json) e o comando `npm run tokens` gera o CSS (o `dev` e o `build` já fazem isso sozinhos).
+
 ## O que há aqui
 
 | Caminho | Conteúdo |
 |---|---|
+| [`web/`](web/) | O site: React, Vite e TypeScript em modo estrito |
+| [`design/tokens.figma.json`](design/tokens.figma.json) | Cores (claro e escuro) e medidas exportadas do Figma |
+| [`docs/propostas/`](docs/propostas/) | Propostas de cada fase, revisadas antes do código |
+| [`docs/auditorias/`](docs/auditorias/) | Auditorias técnicas, como a das fontes de dados |
 | [`docs/propostas/000-fase-0-proposito.md`](docs/propostas/000-fase-0-proposito.md) | Proposta e decisões da Fase 0 |
 | [`prototipos/manguestack-movimento.html`](prototipos/manguestack-movimento.html) | Protótipo da home com o sistema de movimento "a ponte se constrói" |
 | [`prototipos/estudo-logo.html`](prototipos/estudo-logo.html) | Estudo isolado das três transições do logo |
