@@ -8,7 +8,7 @@ from manguestack_etl import config
 from manguestack_etl.erros import DadoPessoalEncontrado, QuedaBrusca
 from manguestack_etl.pipeline import executar
 
-from .conftest import ClienteFalso, embarcada_bruta, registro_prefeitura
+from .conftest import ClienteFalso, embarcada_bruta, linha_csv, montar_csv, registro_prefeitura
 
 HOJE = date(2026, 11, 21)
 
@@ -45,6 +45,32 @@ def test_pipeline_publica_agregados_e_fichas(cliente_completo: ClienteFalso, tmp
     assert isinstance(empresas, list)
     assert [e["id"] for e in empresas] == [1, 2]
     assert all("cnpj" not in e for e in empresas)
+
+
+def test_pipeline_avisa_quando_usa_a_api_reserva(cliente_completo: ClienteFalso, tmp_path: Path) -> None:
+    executar(tmp_path, None, "chave-de-teste", cliente_completo, HOJE)
+    panorama = ler(tmp_path, "panorama.json")
+    assert isinstance(panorama, dict)
+    assert panorama["coleta_prefeitura"]["ativas"] == "API de consulta"
+    assert panorama["coleta_prefeitura"]["aviso"]
+
+
+def test_pipeline_usa_o_arquivo_completo_sem_aviso(cliente_completo: ClienteFalso, tmp_path: Path) -> None:
+    cliente_completo.arquivos = {
+        config.PREFEITURA_EMPRESAS_ATIVAS: montar_csv([linha_csv(cnpj="1"), linha_csv(cnpj="5")]),
+        config.PREFEITURA_EMPRESAS_INATIVAS: montar_csv(
+            [linha_csv(cnpj="6", data_encerramento="2024-02-01")]
+        ),
+    }
+    executar(tmp_path, None, "chave-de-teste", cliente_completo, HOJE)
+    panorama = ler(tmp_path, "panorama.json")
+    assert isinstance(panorama, dict)
+    assert panorama["coleta_prefeitura"] == {
+        "ativas": "arquivo completo",
+        "inativas": "arquivo completo",
+        "aviso": None,
+    }
+    assert panorama["empresas_ti"]["ativas"] == 2
 
 
 def test_pipeline_nao_publica_quando_o_diretorio_cai_demais(

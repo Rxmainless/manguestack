@@ -19,7 +19,7 @@ Cada fase começa com uma proposta em [`docs/propostas/`](docs/propostas/), revi
 
 ## Princípios
 
-1. **Empresas, nunca pessoas.** Nada de CPF, nome de pessoa física, endereço residencial ou perfil pessoal. A minimização acontece na fonte: só se busca o que será exibido.
+1. **Empresas, nunca pessoas.** Nada de CPF, nome de pessoa física, endereço residencial ou perfil pessoal. Só se guarda e se publica o que será exibido: colunas com dados pessoais são descartadas na leitura e nunca vão para disco, git ou site.
 2. **Todo dado tem fonte.** Cada número mostra de onde veio e quando foi atualizado. Estimativa é chamada de estimativa.
 3. **Custo zero para operar e para usar.** Site estático no Cloudflare Pages, atualização automática pelo GitHub Actions.
 4. **Nenhum dado no git.** O repositório guarda código e documentação. Os dados são gerados e publicados pelo pipeline.

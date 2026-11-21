@@ -102,6 +102,10 @@ Na página da empresa, uma linha discreta mostra, por exemplo: *"Fontes: diretó
 - **Diretório do Porto Digital:** o acesso não é oficial. Vale buscar um canal oficial com eles quando o projeto estiver no ar.
 - **BrasilAPI:** é um serviço comunitário. Se sair do ar, a verificação pausa sem derrubar o resto do pipeline.
 
+## 7.1 Atualização: API da Prefeitura defasada
+
+Na implementação, a API de consulta da Prefeitura devolveu 3.765 linhas de TI, contra 4.042 no arquivo CSV do mesmo recurso: 3.533 empresas únicas contra 3.747 (−5,7%). Decisão: o pipeline lê o **arquivo completo em fluxo**, guardando só as colunas permitidas, e usa a API apenas como reserva, com aviso no site quando isso acontece.
+
 ## 8. O que muda na Proposta 001
 
 1. Extração da Prefeitura inclui as **empresas inativas** (só CNAE, bairro, data de abertura e data de encerramento).

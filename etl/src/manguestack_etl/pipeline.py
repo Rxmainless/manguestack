@@ -10,7 +10,7 @@ from . import config
 from .cliente_http import ClienteHttp, ClienteRequests
 from .erros import ErroPipeline
 from .fontes.porto_digital import buscar_embarcadas
-from .fontes.prefeitura import buscar_empresas
+from .fontes.prefeitura import ColetaPrefeitura, ModoColeta, coletar_empresas
 from .modelos import Fonte
 from .privacidade import verificar_publicacao
 from .publicacao import embarcadas_publicadas, escrever
@@ -34,13 +34,16 @@ def gerar_publicacao(cliente: ClienteHttp, chave: str, hoje: date) -> dict[str, 
         "Diretório de embarcadas do Porto Digital", "https://embarcadas.portodigital.org", coletado_em
     )
 
-    ativas = unicos_por_cnpj(buscar_empresas(cliente, config.PREFEITURA_EMPRESAS_ATIVAS))
-    inativas = buscar_empresas(cliente, config.PREFEITURA_EMPRESAS_INATIVAS)
+    coleta_ativas = coletar_empresas(cliente, config.PREFEITURA_EMPRESAS_ATIVAS)
+    coleta_inativas = coletar_empresas(cliente, config.PREFEITURA_EMPRESAS_INATIVAS)
+    ativas = unicos_por_cnpj(coleta_ativas.registros)
+    inativas = coleta_inativas.registros
     embarcadas = buscar_embarcadas(cliente, chave)
 
     panorama = {
         "gerado_em": coletado_em,
         "fontes": [_fonte(prefeitura), _fonte(porto_digital)],
+        "coleta_prefeitura": _resumo_da_coleta(coleta_ativas, coleta_inativas),
         "empresas_ti": {
             "ativas": len(ativas),
             "no_polo": sum(1 for r in ativas if no_polo(r)),
@@ -68,6 +71,23 @@ def executar(destino: Path, anterior: Path | None, chave: str, cliente: ClienteH
     verificar_queda(len(publicacao["empresas.json"]), embarcadas_publicadas(anterior))
     verificar_publicacao(publicacao)
     escrever(destino, publicacao)
+    aviso = publicacao["panorama.json"]["coleta_prefeitura"]["aviso"]
+    if aviso:
+        print(f"Aviso: {aviso}", file=sys.stderr)
+
+
+def _resumo_da_coleta(ativas: ColetaPrefeitura, inativas: ColetaPrefeitura) -> dict[str, str | None]:
+    usou_api = ModoColeta.API in (ativas.modo, inativas.modo)
+    return {
+        "ativas": ativas.modo.value,
+        "inativas": inativas.modo.value,
+        "aviso": (
+            "O arquivo completo da Prefeitura não pôde ser lido; os números vêm da API de consulta, "
+            "que pode estar defasada."
+            if usou_api
+            else None
+        ),
+    }
 
 
 def main(argv: Sequence[str] | None = None) -> int:

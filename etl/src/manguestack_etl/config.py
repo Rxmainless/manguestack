@@ -1,6 +1,8 @@
 from typing import Final
 
+PREFEITURA_HOST: Final = "dados.recife.pe.gov.br"
 PREFEITURA_API: Final = "https://dados.recife.pe.gov.br/api/3/action/datastore_search"
+PREFEITURA_RECURSO: Final = "https://dados.recife.pe.gov.br/api/3/action/resource_show"
 PREFEITURA_EMPRESAS_ATIVAS: Final = "6d5e72aa-3f4b-4dc3-817c-0e0305cef538"
 PREFEITURA_EMPRESAS_INATIVAS: Final = "e080550e-7238-444b-a821-8f5acfd82df2"
 PREFEITURA_CAMPOS: Final = ("cnpj", "cnae", "nome_bairro", "data_abertura_empresa", "data_encerramento")

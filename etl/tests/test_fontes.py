@@ -5,13 +5,13 @@ import pytest
 from manguestack_etl import config
 from manguestack_etl.erros import ErroFonte
 from manguestack_etl.fontes.porto_digital import buscar_embarcadas, converter_embarcada, total_informado
-from manguestack_etl.fontes.prefeitura import buscar_empresas, converter_registro
+from manguestack_etl.fontes.prefeitura import buscar_empresas_na_api, converter_registro
 
 from .conftest import ClienteFalso, embarcada_bruta, registro_prefeitura
 
 
 def test_prefeitura_pede_so_as_colunas_permitidas_e_filtra_por_cnae(cliente: ClienteFalso) -> None:
-    buscar_empresas(cliente, config.PREFEITURA_EMPRESAS_ATIVAS)
+    buscar_empresas_na_api(cliente, config.PREFEITURA_EMPRESAS_ATIVAS)
     _, parametros = cliente.chamadas[0]
     assert parametros["fields"] == ",".join(config.PREFEITURA_CAMPOS)
     assert '"atividade_principal": "S"' in str(parametros["filters"])
@@ -23,7 +23,7 @@ def test_prefeitura_percorre_todas_as_paginas(cliente: ClienteFalso, monkeypatch
     cliente.prefeitura[config.PREFEITURA_EMPRESAS_ATIVAS] = [
         registro_prefeitura(_id=i, cnpj=f"{i:014d}") for i in range(1, 6)
     ]
-    registros = buscar_empresas(cliente, config.PREFEITURA_EMPRESAS_ATIVAS)
+    registros = buscar_empresas_na_api(cliente, config.PREFEITURA_EMPRESAS_ATIVAS)
     assert len(registros) == 5
     assert len(cliente.chamadas) == 3
 
@@ -31,7 +31,7 @@ def test_prefeitura_percorre_todas_as_paginas(cliente: ClienteFalso, monkeypatch
 def test_prefeitura_recusa_coluna_fora_da_lista(cliente: ClienteFalso) -> None:
     cliente.prefeitura[config.PREFEITURA_EMPRESAS_ATIVAS] = [registro_prefeitura(razao_social="Fulano")]
     with pytest.raises(ErroFonte, match="razao_social"):
-        buscar_empresas(cliente, config.PREFEITURA_EMPRESAS_ATIVAS)
+        buscar_empresas_na_api(cliente, config.PREFEITURA_EMPRESAS_ATIVAS)
 
 
 def test_registro_trata_cnpj_como_texto_e_datas_ausentes() -> None:
