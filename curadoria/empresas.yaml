@@ -3,6 +3,10 @@
   linkedin: https://www.linkedin.com/company/mexxai
   pagina_de_vagas: https://mexx.ai/trabalhe-conosco/
 
+- id: 1994
+  linkedin: https://www.linkedin.com/company/avantiatecnologiaeseguranca
+  pagina_de_vagas: https://avantia.gupy.io/
+
 - id: 2112
   cnpj: "92.306.257/0007-80"
   linkedin: https://www.linkedin.com/company/mv-sa-oficial
@@ -11,6 +15,18 @@
 - id: 2135
   cnpj: "34.730.954/0001-71"
   linkedin: https://www.linkedin.com/company/eu-medico-residente
+
+- id: 2139
+  cnpj: "54.138.304/0001-49"
+  linkedin: https://www.linkedin.com/company/saudecinco
+
+- id: 2699
+  cnpj: "10.525.441/0001-60"
+  pagina_de_vagas: https://www.bisaweb.com.br/trabalhe-conosco/
+
+- id: 2862
+  linkedin: https://www.linkedin.com/company/accenture
+  pagina_de_vagas: https://www.accenture.com/br-pt/careers
 
 - id: 2864
   cnpj: "09.811.654/0001-70"
@@ -21,19 +37,59 @@
   cnpj: "09.726.365/0001-72"
   pagina_de_vagas: https://uniaeso.edu.br/trabalhe-conosco
 
+- id: 2866
+  cnpj: "23.399.329/0001-72"
+  linkedin: https://www.linkedin.com/company/afyamedicina
+
+- id: 2867
+  linkedin: https://www.linkedin.com/company/agemaroficial
+  pagina_de_vagas: https://agemar.com.br/trabalhe-conosco/
+
+- id: 2868
+  cnpj: "37.994.918/0001-03"
+  linkedin: https://www.linkedin.com/company/agilidata
+
 - id: 2872
   cnpj: "71.208.516/0001-74"
   linkedin: https://www.linkedin.com/company/algar-oficial
   pagina_de_vagas: https://loja.algar.com.br/carreiras/
 
+- id: 2880
+  linkedin: https://www.linkedin.com/company/juniorachievementpe
+  pagina_de_vagas: https://jape.org.br/trabalhe-na-ja-pernambuco/
+
+- id: 2883
+  linkedin: https://www.linkedin.com/company/avvale
+  pagina_de_vagas: https://www.avvale.com/careers
+
 - id: 2887
   cnpj: "36.163.224/0001-61"
   linkedin: https://www.linkedin.com/company/base-mobile
+
+- id: 2892
+  cnpj: "24.832.498/0001-17"
+  linkedin: https://www.linkedin.com/company/bhave-tecnologia-comportamental
+
+- id: 2893
+  linkedin: https://www.linkedin.com/company/bidweb-security-it
+  pagina_de_vagas: https://bidweb.com.br/carreiras/
+
+- id: 2894
+  linkedin: https://www.linkedin.com/company/blue-technology-brasil
+  pagina_de_vagas: https://bluetechnology.vagas.solides.com.br/
+
+- id: 2909
+  cnpj: "31.371.122/0001-18"
+  linkedin: https://www.linkedin.com/company/cataranda
 
 - id: 2915
   cnpj: "04.101.136/0001-49"
   linkedin: https://www.linkedin.com/company/sigacmtech
   pagina_de_vagas: https://cmtech.com.br/trabalhe-conosco/
+
+- id: 2944
+  cnpj: "70.080.460/0001-52"
+  linkedin: https://www.linkedin.com/company/%C3%AAnfase
 
 - id: 2949
   cnpj: "17.688.085/0001-45"
@@ -43,28 +99,84 @@
   cnpj: "33.678.190/0001-50"
   linkedin: https://www.linkedin.com/company/exmedoficial
 
+- id: 2959
+  cnpj: "12.868.281/0001-88"
+  linkedin: https://www.linkedin.com/company/fbr-digital
+
 - id: 2966
   cnpj: "20.263.110/0001-53"
   linkedin: https://www.linkedin.com/company/fsbr
   pagina_de_vagas: https://fsbr.com.br/trabalhe-conosco/
+
+- id: 2982
+  cnpj: "07.960.929/0001-01"
+  linkedin: https://www.linkedin.com/company/hivecloud
+
+- id: 2983
+  cnpj: "13.509.984/0001-82"
+  linkedin: https://www.linkedin.com/company/hostbits
 
 - id: 2992
   cnpj: "69.901.460/0001-97"
   linkedin: https://www.linkedin.com/company/in-forma-software
   pagina_de_vagas: https://www.informa.com.br/trabalhe-conosco/
 
+- id: 3007
+  cnpj: "22.535.786/0001-84"
+  linkedin: https://www.linkedin.com/company/jalan-eventos
+
+- id: 3008
+  cnpj: "08.690.642/0001-71"
+  pagina_de_vagas: https://prozeducacao.pandape.infojobs.com.br/
+
 - id: 3010
   cnpj: "36.921.592/0001-21"
   linkedin: https://www.linkedin.com/company/judice-tecnologia
+
+- id: 3032
+  cnpj: "37.037.799/0001-09"
+  linkedin: https://www.linkedin.com/company/mesatech
+
+- id: 3037
+  cnpj: "06.190.779/0001-31"
+  linkedin: https://www.linkedin.com/company/mobilicidade
+
+- id: 3050
+  cnpj: "04.203.075/0001-20"
+  linkedin: https://www.linkedin.com/company/portodigital
 
 - id: 3051
   cnpj: "21.388.231/0001-94"
   linkedin: https://www.linkedin.com/company/noxtec
   pagina_de_vagas: https://noxtec.vagas.solides.com.br/
 
+- id: 3057
+  cnpj: "60.472.209/0001-80"
+  linkedin: https://www.linkedin.com/company/onlifestartup
+
+- id: 3060
+  cnpj: "21.052.746/0001-19"
+  linkedin: https://www.linkedin.com/company/paguebembrasil
+
+- id: 3070
+  cnpj: "40.849.143/0001-97"
+  linkedin: https://www.linkedin.com/company/pronet-tecnologia-e-engenharia
+
 - id: 3091
   cnpj: "03.914.917/0001-90"
   linkedin: https://www.linkedin.com/company/segsat
+
+- id: 3094
+  cnpj: "01.559.576/0001-56"
+  linkedin: https://www.linkedin.com/company/siesta-box
+
+- id: 3097
+  cnpj: "52.179.945/0001-16"
+  linkedin: https://www.linkedin.com/company/socontec
+
+- id: 3113
+  cnpj: "58.519.081/0001-10"
+  linkedin: https://www.linkedin.com/company/tecsea
 
 - id: 3116
   cnpj: "05.359.075/0001-87"
@@ -74,6 +186,10 @@
   cnpj: "53.113.791/0001-22"
   linkedin: https://www.linkedin.com/company/totvs
   pagina_de_vagas: https://www.totvs.com/trabalhe-conosco/
+
+- id: 3144
+  cnpj: "46.009.161/0001-47"
+  linkedin: https://www.linkedin.com/company/yolocoliving
 
 - id: 3145
   cnpj: "44.167.119/0001-29"
