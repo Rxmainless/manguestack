@@ -1,0 +1,12 @@
+.dados { max-width: 760px; gap: var(--spacing-lg); }
+.dados section { display: grid; gap: var(--spacing-sm); padding-top: var(--spacing-lg); border-top: 1px solid var(--border-default); }
+.dados h2 { font-size: 24px; }
+.dados section p { color: var(--text-secondary); }
+.dados__lista { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--text-secondary); }
+.dados__prazos { margin: 0; display: grid; gap: var(--spacing-xs); }
+.dados__prazos div { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: var(--spacing-sm); }
+.dados__prazos dt { font-weight: 600; }
+.dados__prazos dd { margin: 0; color: var(--text-secondary); }
+.dados section .botao { justify-self: start; }
+.dados__volta { padding-top: var(--spacing-md); }
+@media (max-width: 560px) { .dados__prazos div { grid-template-columns: 1fr; gap: 0; } }

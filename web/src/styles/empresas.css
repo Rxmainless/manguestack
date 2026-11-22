@@ -97,3 +97,4 @@
   .filtros__extras { display: none; }
   .filtros--abertos .filtros__extras { display: grid; gap: var(--spacing-md); }
 }
+.empresa__pedido { font-size: 15px; color: var(--text-muted); }

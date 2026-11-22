@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { LogoEmpresa } from '../componentes/empresas/LogoEmpresa';
 import { Esqueleto } from '../componentes/Esqueleto';
 import { useEmpresas } from '../hooks/useEmpresas';
+import { linkDePedido } from '../lib/pedidos';
 import { useTituloDaPagina } from '../hooks/useTituloDaPagina';
 import {
   dataBrasileira,
@@ -127,6 +128,19 @@ function Detalhes({ empresa }: { empresa: DadosEmpresa }) {
           </ul>
         </section>
       )}
+
+      <p className="empresa__pedido">
+        Algo errado nesta página?{' '}
+        <a
+          href={linkDePedido({ tipo: 'Correção de dados', empresa: empresa.nome, perfil: window.location.href })}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Pedir correção ou remoção
+          <span className="visualmente-oculto"> (abre em nova aba)</span>
+        </a>{' '}
+        · <Link to="/dados">Como usamos os dados</Link>
+      </p>
 
       {fontes.length > 0 && (
         <section className="empresa__bloco" aria-labelledby="fontes-titulo">

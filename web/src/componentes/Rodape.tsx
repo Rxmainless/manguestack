@@ -1,4 +1,6 @@
+import { Link } from 'react-router';
 import { FONTES } from '../lib/fontes';
+import { linkDePedido } from '../lib/pedidos';
 
 export function Rodape() {
   return (
@@ -14,6 +16,13 @@ export function Rodape() {
             </li>
           ))}
         </ul>
+        <p className="rodape__links">
+          <Link to="/dados">Como usamos os dados</Link>
+          <a href={linkDePedido()} target="_blank" rel="noopener noreferrer">
+            Pedir correção ou remoção
+            <span className="visualmente-oculto"> (abre em nova aba)</span>
+          </a>
+        </p>
       </div>
     </footer>
   );

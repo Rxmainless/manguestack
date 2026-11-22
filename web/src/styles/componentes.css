@@ -49,3 +49,4 @@
 .rodape a { color: var(--brand-gold); }
 
 @media (max-width: 560px) { .logo__nome { display: none; } }
+.rodape__links { display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-lg); margin-top: var(--spacing-xs); }

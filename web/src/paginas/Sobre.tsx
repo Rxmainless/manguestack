@@ -1,7 +1,7 @@
 const PRINCIPIOS = [
   { titulo: 'Empresas, nunca pessoas', texto: 'Nenhum CPF, nome de pessoa física ou endereço residencial. Só se busca o que será exibido.' },
   { titulo: 'Todo dado tem fonte', texto: 'Cada número mostra de onde veio e quando foi atualizado. Estimativa é chamada de estimativa.' },
-  { titulo: 'Aberto e gratuito', texto: 'Sem cadastro e sem custo, com código aberto.' },
+  { titulo: 'Aberto e gratuito', texto: 'Sem cadastro e sem custo para quem usa.' },
   { titulo: 'Independente', texto: 'Usa dados públicos e oficiais, mas não fala em nome do Porto Digital nem da Prefeitura.' },
 ];
 
