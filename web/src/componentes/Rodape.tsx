@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { FONTES } from '../lib/fontes';
 import { linkDePedido } from '../lib/pedidos';
+import { ApoioPix } from './ApoioPix';
 
 export function Rodape() {
   return (
@@ -23,6 +24,7 @@ export function Rodape() {
             <span className="visualmente-oculto"> (abre em nova aba)</span>
           </a>
         </p>
+        <ApoioPix />
       </div>
     </footer>
   );
