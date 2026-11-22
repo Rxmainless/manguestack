@@ -34,3 +34,26 @@
 - Nenhum dado de pessoa: sem nomes de sócios, e-mails ou telefones.
 - Um `id` e um CNPJ aparecem uma vez só.
 - Empresas `md-` precisam de `nome` e `area_principal`.
+
+## Sugestões automáticas
+
+A ferramenta `manguestack-sugerir` lê o site oficial das empresas que ainda não estão na curadoria e sugere o próximo lote. Ela nunca altera `empresas.yaml`: só escreve dois arquivos para revisão em `curadoria/sugestoes/`, pasta que o git ignora.
+
+Na pasta `etl`, depois de uma coleta:
+
+```
+.venv\Scripts\manguestack-sugerir.exe --lote 30
+```
+
+- `sugestoes.md` lista cada empresa com o que foi encontrado e o que precisa ser conferido
+- `sugestoes.yaml` traz as entradas no formato da curadoria, prontas para copiar depois da revisão
+
+O que a ferramenta faz sozinha:
+
+- busca no site oficial o LinkedIn da empresa, a página de vagas e o CNPJ no formato oficial
+- confere o CNPJ na BrasilAPI e descarta MEI, empresário individual e cadastro que não esteja ativo
+- compara a razão social com o nome da empresa e aponta quando não batem
+- testa se a página de vagas responde
+- marca para revisão quando o site cita mais de um LinkedIn
+
+O que fica com quem revisa: confirmar que o CNPJ é da empresa, que o LinkedIn é a página oficial e que a página de vagas é da própria empresa. Cada lote, de 20 a 50 empresas, entra por PR.

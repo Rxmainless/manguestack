@@ -1,4 +1,5 @@
 data/
+curadoria/sugestoes/
 *.csv
 **/public/data/
 
