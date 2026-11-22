@@ -108,7 +108,7 @@ def test_corrige_tipo_no_plural() -> None:
 
 def test_le_tecnologias_sem_repeticao_e_em_ordem() -> None:
     embarcada = converter_embarcada(
-        embarcada_bruta(technologies_names_list=["Web", "  Cloud   Computing ", "web", "Web", None, 3, ""])
+        embarcada_bruta(technologies_names_list=["Web", "  Cloud   Computing ", "web", "Outras", None, 3, ""])
     )
     assert embarcada is not None
     assert embarcada.tecnologias == ("Cloud Computing", "Web")

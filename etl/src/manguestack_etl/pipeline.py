@@ -105,15 +105,33 @@ def executar(
     hoje: date,
     curadoria: Sequence[EntradaCuradoria] = (),
     esperar: Callable[[float], None] = time.sleep,
-) -> list[str]:
+) -> Publicacao:
     publicacao = gerar_publicacao(cliente, chave, hoje, curadoria, esperar)
     embarcadas = publicacao.arquivos["panorama.json"]["ecossistema"]["embarcadas_no_diretorio"]
     verificar_queda(embarcadas, embarcadas_publicadas(anterior))
     verificar_publicacao(publicacao.arquivos)
     escrever(destino, publicacao.arquivos)
-    for aviso in publicacao.avisos:
-        print(f"Aviso: {aviso}", file=sys.stderr)
-    return publicacao.avisos
+    return publicacao
+
+
+def resumo(publicacao: Publicacao, destino: Path) -> list[str]:
+    panorama = publicacao.arquivos["panorama.json"]
+    empresas = publicacao.arquivos["empresas.json"]
+    curadas = sum(1 for e in empresas if e["origem"] == "curadoria" or "links" in e["fontes"])
+    com_tecnologias = sum(1 for e in empresas if e["tecnologias"])
+    com_site = sum(1 for e in empresas if e["links"].get("site"))
+    verificadas = sum(1 for e in empresas if e["verificacao"])
+    modo = panorama["coleta_prefeitura"]["ativas"]
+    linhas = [
+        f"Coleta de {panorama['gerado_em']} concluída.",
+        f"  Diretório do Porto Digital: {panorama['ecossistema']['embarcadas_no_diretorio']} empresas",
+        f"    {com_tecnologias} com tecnologias, {com_site} com site",
+        f"  Prefeitura do Recife: {panorama['empresas_ti']['ativas']} empresas de TI ativas ({modo})",
+        f"  Curadoria: {curadas} empresas, {verificadas} verificadas pelo CNPJ",
+        f"Arquivos gravados em {destino}.",
+    ]
+    linhas.extend(f"Aviso: {aviso}" for aviso in publicacao.avisos)
+    return linhas
 
 
 def _resumo_da_coleta(ativas: ColetaPrefeitura, inativas: ColetaPrefeitura) -> dict[str, str | None]:
@@ -138,7 +156,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
     try:
         curadoria = ler_curadoria(argumentos.curadoria)
-        executar(
+        publicacao = executar(
             argumentos.saida,
             argumentos.anterior,
             chave,
@@ -149,7 +167,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except ErroPipeline as erro:
         print(f"Pipeline interrompido: {erro}", file=sys.stderr)
         return 1
-    print(f"Dados publicados em {argumentos.saida}.")
+    print("\n".join(resumo(publicacao, argumentos.saida)))
     return 0
 
 

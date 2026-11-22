@@ -63,6 +63,7 @@ def converter_embarcada(bruto: Mapping[str, Any]) -> Embarcada | None:
 
 
 _TIPOS_CORRIGIDOS = {"Empresas": "Empresa"}
+_TECNOLOGIAS_GENERICAS = frozenset({"outras", "outros", "outra", "outro"})
 _ARQUIVO_DE_IMAGEM = re.compile(r"^[\w.-]+\.(?:png|jpe?g|webp|svg|gif)$", re.IGNORECASE)
 
 
@@ -85,7 +86,7 @@ def lista_de_tecnologias(valor: Any) -> tuple[str, ...]:
     unicos: dict[str, str] = {}
     for item in valor:
         nome = _texto(item)
-        if nome:
+        if nome and nome.casefold() not in _TECNOLOGIAS_GENERICAS:
             unicos.setdefault(nome.casefold(), nome)
     return tuple(sorted(unicos.values(), key=str.casefold))
 
