@@ -152,3 +152,32 @@ def test_resumo_mostra_o_que_foi_coletado(cliente_completo: ClienteFalso, tmp_pa
     assert "1 com tecnologias, 1 com site" in texto
     assert "Prefeitura do Recife: 2 empresas de TI ativas" in texto
     assert "Aviso:" in texto
+
+
+def test_resumo_conta_entrada_da_curadoria_so_com_cnpj(
+    cliente_completo: ClienteFalso, tmp_path: Path
+) -> None:
+    cliente_completo.cnpjs["11222333000181"] = resposta_brasilapi()
+    curadoria = [EntradaCuradoria(id=1, cnpj="11222333000181")]
+    publicacao = executar(tmp_path, None, "chave-de-teste", cliente_completo, HOJE, curadoria, lambda _: None)
+    texto = "\n".join(resumo(publicacao, tmp_path))
+    assert "Curadoria: 1 empresas" in texto
+
+
+def test_pipeline_tira_da_descricao_as_frases_com_nomes_de_pessoas(
+    cliente_completo: ClienteFalso, tmp_path: Path
+) -> None:
+    cliente_completo.embarcadas = [
+        embarcada_bruta(
+            id=1,
+            description="Consultoria de dados do Recife. Surgiu dos sócios Leonardo Ferreira e Ana Lucas.",
+        ),
+        embarcada_bruta(id=2),
+    ]
+    publicacao = executar(tmp_path, None, "chave-de-teste", cliente_completo, HOJE)
+
+    empresas = ler(tmp_path, "empresas.json")
+    assert isinstance(empresas, list)
+    assert empresas[0]["descricao"] == "Consultoria de dados do Recife."
+    assert "Leonardo" not in json.dumps(empresas)
+    assert any("nomes de pessoas" in aviso for aviso in publicacao.avisos)

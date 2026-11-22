@@ -6,6 +6,7 @@ from typing import Any
 
 from . import config
 from .modelos import Embarcada, Fonte, RegistroEmpresa
+from .pessoas import sem_pessoas
 
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 _TELEFONE = re.compile(r"(?:\+?55[\s-]?)?\(?\b\d{2}\)?[\s-]?9?\d{4}[\s-]?\d{4}\b")
@@ -70,7 +71,7 @@ def ficha_empresa(embarcada: Embarcada, fonte: Fonte) -> dict[str, Any]:
         "id": embarcada.id,
         "nome": embarcada.nome,
         "logo": embarcada.logo,
-        "descricao": sem_contatos(embarcada.descricao),
+        "descricao": sem_pessoas(sem_contatos(embarcada.descricao)),
         "area_principal": embarcada.area_principal,
         "area_secundaria": embarcada.area_secundaria,
         "tipo": embarcada.tipo,
