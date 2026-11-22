@@ -1,9 +1,11 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { FONTES } from '../lib/fontes';
 import { linkDePedido } from '../lib/pedidos';
 import { ApoioPix } from './ApoioPix';
 
 export function Rodape() {
+  const { pathname } = useLocation();
+
   return (
     <footer className="rodape">
       <div className="conteudo rodape__grade">
@@ -24,7 +26,7 @@ export function Rodape() {
             <span className="visualmente-oculto"> (abre em nova aba)</span>
           </a>
         </p>
-        <ApoioPix />
+        {pathname !== '/apoie' && <ApoioPix />}
       </div>
     </footer>
   );

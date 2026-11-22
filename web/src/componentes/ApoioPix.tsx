@@ -16,7 +16,7 @@ function desenhoDoQr(texto: string): { lado: number; caminho: string } {
   return { lado: total + 8, caminho: partes.join('') };
 }
 
-export function ApoioPix() {
+export function ApoioPix({ naPagina = false }: { naPagina?: boolean }) {
   const { lado, caminho } = useMemo(() => desenhoDoQr(CODIGO_PIX), []);
   const [copiado, setCopiado] = useState(false);
 
@@ -30,13 +30,13 @@ export function ApoioPix() {
   }
 
   return (
-    <section className="apoio" id="apoie" aria-labelledby="apoio-titulo">
+    <section className={naPagina ? 'apoio apoio--pagina' : 'apoio'} aria-labelledby={naPagina ? 'apoie-titulo' : 'apoio-titulo'}>
       <svg className="apoio__qr" viewBox={`0 0 ${lado} ${lado}`} role="img" aria-label="QR Code do Pix para apoiar a MangueStack" shapeRendering="crispEdges">
         <rect width={lado} height={lado} fill="#fff" />
         <path d={caminho} fill="#000" />
       </svg>
       <div className="apoio__texto">
-        <h2 id="apoio-titulo" className="apoio__titulo">Apoie o projeto</h2>
+        {!naPagina && <h2 id="apoio-titulo" className="apoio__titulo">Apoie o projeto</h2>}
         <p>A MangueStack é gratuita e independente. Se ela foi útil para você, um Pix de qualquer valor ajuda a manter o projeto.</p>
         <p className="apoio__chave">
           Chave aleatória: <code>{CHAVE_PIX}</code>
