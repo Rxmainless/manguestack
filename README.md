@@ -11,7 +11,7 @@ Feito no Recife, para o Recife. Projeto independente: usa dados públicos e ofic
 | Fase | O que entrega | Situação |
 |---|---|---|
 | **0 · Propósito e identidade** | Propósito, público, princípios, nome, identidade visual e sistema de movimento | Concluída |
-| 1 · Conhecer e conectar | Pipeline de dados sem dados pessoais, diretório pesquisável de empresas, página oficial e LinkedIn das empresas | Próxima |
+| **1 · Conhecer e conectar** | Pipeline de dados sem dados pessoais, diretório pesquisável de empresas, página oficial e LinkedIn das empresas | Em validação |
 | 2 · Descobrir | Vagas abertas a partir das páginas de carreira das empresas | Planejada |
 | 3 · Aprender | Painel do mercado: crescimento do setor, áreas e bairros | Planejada |
 
@@ -50,6 +50,22 @@ export PORTO_DIGITAL_CHAVE=...           # chave pública do diretório de embar
 .venv/bin/manguestack-etl                # gera web/public/data
 .venv/bin/pytest
 ```
+
+## Publicação
+
+O workflow [`publicar.yml`](.github/workflows/publicar.yml) roda toda segunda às 6h (horário de Brasília), a cada mudança na `main` e sob demanda. Ele coleta os dados, constrói o site e publica no Cloudflare Pages. Se a coleta falhar, nada é publicado: o site continua com a última versão boa e o GitHub avisa por e-mail.
+
+Segredos do repositório (Settings → Secrets and variables → Actions):
+
+| Segredo | O que é |
+|---|---|
+| `PORTO_DIGITAL_CHAVE` | Chave pública do diretório de embarcadas |
+| `CLOUDFLARE_API_TOKEN` | Token com permissão só de Cloudflare Pages: Edit |
+| `CLOUDFLARE_ACCOUNT_ID` | Identificador da conta no Cloudflare |
+
+A variável `RAMO_PUBLICACAO` define o endereço: sem ela, o site vai para a prévia protegida `validacao.manguestack.pages.dev`; com `main`, para `manguestack.pages.dev`.
+
+Os cabeçalhos de segurança e de cache ficam em [`web/public/_headers`](web/public/_headers).
 
 ## O que há aqui
 
