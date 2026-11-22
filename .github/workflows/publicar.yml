@@ -20,8 +20,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SITE: https://manguestack.pages.dev
   PROJETO: manguestack
+  RAMO: ${{ vars.RAMO_PUBLICACAO || 'validacao' }}
 
 jobs:
   publicar:
@@ -43,8 +43,9 @@ jobs:
 
       - name: Baixar o panorama publicado
         run: |
+          if [ "$RAMO" = "main" ]; then site="https://$PROJETO.pages.dev"; else site="https://$RAMO.$PROJETO.pages.dev"; fi
           curl --fail --silent --show-error --location --max-time 30 \
-            "$SITE/data/panorama.json" --output anterior.json \
+            "$site/data/panorama.json" --output anterior.json \
             || rm -f anterior.json
 
       - name: Coletar os dados
@@ -78,4 +79,4 @@ jobs:
         run: |
           npx --yes wrangler@4.166.0 pages project list | grep -qw "$PROJETO" \
             || npx --yes wrangler@4.166.0 pages project create "$PROJETO" --production-branch main
-          npx --yes wrangler@4.166.0 pages deploy dist --project-name "$PROJETO" --branch main --commit-dirty=true
+          npx --yes wrangler@4.166.0 pages deploy dist --project-name "$PROJETO" --branch "$RAMO" --commit-dirty=true
