@@ -92,3 +92,12 @@
 
 .inicio__rever { padding-block: 0 var(--spacing-2xl); }
 .inicio__rever button { background: none; border: 0; padding: 0; min-height: 44px; color: var(--action-primary); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+.atalhos { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); z-index: 30; display: flex; gap: 6px; padding: 6px; border-radius: var(--radius-full); background: color-mix(in srgb, var(--text-primary) 92%, transparent); box-shadow: 0 12px 36px rgba(15, 21, 18, 0.28); max-width: calc(100vw - 32px); transform: translateX(-50%); transition: opacity .35s ease, transform .35s ease; }
+.atalhos--recolhida { opacity: 0; pointer-events: none; transform: translate(-50%, 24px); }
+.atalhos__link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: var(--radius-full); color: var(--bg-page); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.atalhos__link:hover { color: var(--bg-page); text-decoration: underline; }
+.atalhos__link--principal { background: var(--action-primary); color: var(--text-on-primary); }
+.atalhos__link--principal:hover { color: var(--text-on-primary); }
+.atalhos__link:focus-visible { outline-color: var(--brand-gold); }
+.inicio { padding-bottom: 96px; }

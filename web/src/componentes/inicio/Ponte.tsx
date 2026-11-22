@@ -61,7 +61,11 @@ function PonteEstatica() {
   );
 }
 
-function PonteAnimada() {
+interface Props {
+  aoFixar?: ((fixada: boolean) => void) | undefined;
+}
+
+function PonteAnimada({ aoFixar }: Props) {
   const secao = useRef<HTMLElement>(null);
   const cabeca = useRef<HTMLDivElement>(null);
   const camadas = useRef<(HTMLDivElement | null)[]>([]);
@@ -140,6 +144,7 @@ function PonteAnimada() {
         scrub: 0.8,
         onUpdate: ({ progress }) => aplicar(progress),
         onRefresh: ({ progress }) => aplicar(progress),
+        onToggle: ({ isActive }) => aoFixar?.(isActive),
       });
     },
     { scope: secao },
@@ -188,7 +193,7 @@ function PonteAnimada() {
   );
 }
 
-export function Ponte() {
+export function Ponte({ aoFixar }: Props) {
   const menosMovimento = useMenosMovimento();
-  return menosMovimento ? <PonteEstatica /> : <PonteAnimada />;
+  return menosMovimento ? <PonteEstatica /> : <PonteAnimada aoFixar={aoFixar} />;
 }

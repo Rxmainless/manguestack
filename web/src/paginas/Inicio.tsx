@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Abertura } from '../componentes/inicio/Abertura';
+import { Atalhos } from '../componentes/inicio/Atalhos';
 import { Caminhos } from '../componentes/inicio/Caminhos';
 import { Heroi } from '../componentes/inicio/Heroi';
 import { Manifesto } from '../componentes/inicio/Manifesto';
@@ -22,6 +23,8 @@ export function Inicio() {
     return { ativa: tocar, rodada: 0, heroiLiberado: !tocar };
   });
 
+  const [ponteFixada, setPonteFixada] = useState(false);
+
   useEffect(() => {
     marcarAberturaVista();
   }, []);
@@ -37,7 +40,7 @@ export function Inicio() {
       )}
       <Heroi liberado={abertura.heroiLiberado || menosMovimento} />
       <Manifesto />
-      <Ponte />
+      <Ponte aoFixar={setPonteFixada} />
       <Origem />
       <Caminhos />
       {!menosMovimento && (
@@ -45,6 +48,7 @@ export function Inicio() {
           <button type="button" onClick={rever}>Rever a abertura</button>
         </div>
       )}
+      <Atalhos recolhida={abertura.ativa || ponteFixada} />
     </div>
   );
 }
