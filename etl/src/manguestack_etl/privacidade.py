@@ -10,14 +10,30 @@ PADROES = {
     "telefone": re.compile(r"(?:\+?55[\s-]?)?\(?\b\d{2}\)?[\s-]?9?\d{4}[\s-]?\d{4}\b"),
 }
 
+PERFIL_PESSOAL_LINKEDIN = re.compile(r"linkedin\.com/in/", re.IGNORECASE)
+
 CAMPOS_EMPRESA = frozenset(
-    {"id", "nome", "logo", "descricao", "area_principal", "area_secundaria", "tipo", "origem", "fontes"}
+    {
+        "id",
+        "nome",
+        "logo",
+        "descricao",
+        "area_principal",
+        "area_secundaria",
+        "tipo",
+        "origem",
+        "fontes",
+        "links",
+        "verificacao",
+    }
 )
 
 
 def verificar_publicacao(arquivos: Mapping[str, Any]) -> None:
     for nome, conteudo in arquivos.items():
         for caminho, texto in _textos(conteudo, nome):
+            if PERFIL_PESSOAL_LINKEDIN.search(texto):
+                raise DadoPessoalEncontrado(f"Perfil pessoal do LinkedIn em {caminho}. Nada foi publicado.")
             if texto.startswith("https://"):
                 continue
             for tipo, padrao in PADROES.items():

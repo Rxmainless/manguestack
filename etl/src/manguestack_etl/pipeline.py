@@ -1,13 +1,17 @@
 import argparse
 import os
 import sys
-from collections.abc import Sequence
+import time
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
 from . import config
 from .cliente_http import ClienteHttp, ClienteRequests
+from .curadoria import EntradaCuradoria, ler_curadoria
+from .diretorio import montar_diretorio
 from .erros import ErroPipeline
 from .fontes.porto_digital import buscar_embarcadas
 from .fontes.prefeitura import ColetaPrefeitura, ModoColeta, coletar_empresas
@@ -23,9 +27,22 @@ from .transformacao import (
     serie_anual,
     unicos_por_cnpj,
 )
+from .verificacao import verificar_cnpjs
 
 
-def gerar_publicacao(cliente: ClienteHttp, chave: str, hoje: date) -> dict[str, Any]:
+@dataclass(frozen=True, slots=True)
+class Publicacao:
+    arquivos: dict[str, Any]
+    avisos: list[str]
+
+
+def gerar_publicacao(
+    cliente: ClienteHttp,
+    chave: str,
+    hoje: date,
+    curadoria: Sequence[EntradaCuradoria] = (),
+    esperar: Callable[[float], None] = time.sleep,
+) -> Publicacao:
     coletado_em = hoje.isoformat()
     prefeitura = Fonte(
         "Portal de Dados Abertos do Recife", "https://dados.recife.pe.gov.br", coletado_em, "ODbL"
@@ -39,11 +56,12 @@ def gerar_publicacao(cliente: ClienteHttp, chave: str, hoje: date) -> dict[str, 
     ativas = unicos_por_cnpj(coleta_ativas.registros)
     inativas = coleta_inativas.registros
     embarcadas = buscar_embarcadas(cliente, chave)
+    coleta = _resumo_da_coleta(coleta_ativas, coleta_inativas)
 
     panorama = {
         "gerado_em": coletado_em,
         "fontes": [_fonte(prefeitura), _fonte(porto_digital)],
-        "coleta_prefeitura": _resumo_da_coleta(coleta_ativas, coleta_inativas),
+        "coleta_prefeitura": coleta,
         "empresas_ti": {
             "ativas": len(ativas),
             "no_polo": sum(1 for r in ativas if no_polo(r)),
@@ -59,21 +77,43 @@ def gerar_publicacao(cliente: ClienteHttp, chave: str, hoje: date) -> dict[str, 
         "serie_anual": serie_anual(ativas, inativas, hoje.year),
     }
 
-    return {
+    fichas = [ficha_empresa(e, porto_digital) for e in sorted(embarcadas, key=lambda e: e.id)]
+    verificacao = verificar_cnpjs(
+        cliente, (e.cnpj for e in curadoria if e.cnpj), (r.cnpj for r in ativas), esperar
+    )
+    diretorio = montar_diretorio(fichas, curadoria, verificacao.verificacoes, coletado_em)
+
+    avisos = list(diretorio.avisos)
+    if verificacao.falhas:
+        avisos.append(f"{verificacao.falhas} CNPJ(s) da curadoria não puderam ser verificados nesta coleta.")
+    if coleta["aviso"]:
+        avisos.append(coleta["aviso"])
+
+    arquivos = {
         "panorama.json": panorama,
-        "empresas.json": [ficha_empresa(e, porto_digital) for e in sorted(embarcadas, key=lambda e: e.id)],
+        "empresas.json": diretorio.empresas,
         "areas.json": contar_por_area(embarcadas),
     }
+    return Publicacao(arquivos, avisos)
 
 
-def executar(destino: Path, anterior: Path | None, chave: str, cliente: ClienteHttp, hoje: date) -> None:
-    publicacao = gerar_publicacao(cliente, chave, hoje)
-    verificar_queda(len(publicacao["empresas.json"]), embarcadas_publicadas(anterior))
-    verificar_publicacao(publicacao)
-    escrever(destino, publicacao)
-    aviso = publicacao["panorama.json"]["coleta_prefeitura"]["aviso"]
-    if aviso:
+def executar(
+    destino: Path,
+    anterior: Path | None,
+    chave: str,
+    cliente: ClienteHttp,
+    hoje: date,
+    curadoria: Sequence[EntradaCuradoria] = (),
+    esperar: Callable[[float], None] = time.sleep,
+) -> list[str]:
+    publicacao = gerar_publicacao(cliente, chave, hoje, curadoria, esperar)
+    embarcadas = publicacao.arquivos["panorama.json"]["ecossistema"]["embarcadas_no_diretorio"]
+    verificar_queda(embarcadas, embarcadas_publicadas(anterior))
+    verificar_publicacao(publicacao.arquivos)
+    escrever(destino, publicacao.arquivos)
+    for aviso in publicacao.avisos:
         print(f"Aviso: {aviso}", file=sys.stderr)
+    return publicacao.avisos
 
 
 def _resumo_da_coleta(ativas: ColetaPrefeitura, inativas: ColetaPrefeitura) -> dict[str, str | None]:
@@ -97,7 +137,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Defina a variável de ambiente {config.PORTO_DIGITAL_VARIAVEL_CHAVE}.", file=sys.stderr)
         return 2
     try:
-        executar(argumentos.saida, argumentos.anterior, chave, ClienteRequests(), datetime.now(UTC).date())
+        curadoria = ler_curadoria(argumentos.curadoria)
+        executar(
+            argumentos.saida,
+            argumentos.anterior,
+            chave,
+            ClienteRequests(),
+            datetime.now(UTC).date(),
+            curadoria,
+        )
     except ErroPipeline as erro:
         print(f"Pipeline interrompido: {erro}", file=sys.stderr)
         return 1
@@ -109,6 +157,7 @@ def _argumentos() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="manguestack-etl")
     parser.add_argument("--saida", type=Path, default=Path("../web/public/data"))
     parser.add_argument("--anterior", type=Path, default=None)
+    parser.add_argument("--curadoria", type=Path, default=Path(config.CURADORIA_PADRAO))
     return parser
 
 
