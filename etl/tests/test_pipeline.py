@@ -141,7 +141,9 @@ def test_pipeline_publica_tecnologias_e_site(cliente_completo: ClienteFalso, tmp
         embarcada_bruta(id=1, technologies_names_list=["Mobile", "Cloud"], website="empresa.com.br"),
     ]
     executar(tmp_path, None, "chave-de-teste", cliente_completo, HOJE)
-    [empresa] = ler(tmp_path, "empresas.json")  # type: ignore[misc]
+    empresas = ler(tmp_path, "empresas.json")
+    assert isinstance(empresas, list)
+    [empresa] = empresas
     assert empresa["tecnologias"] == ["Cloud", "Mobile"]
     assert empresa["links"] == {"site": "https://empresa.com.br"}
     assert "site" in empresa["fontes"]
