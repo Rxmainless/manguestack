@@ -8,7 +8,8 @@
   },
   "scripts": {
     "tokens": "node scripts/gerar-tokens.mjs",
-    "predev": "npm run tokens",
+    "dados:exemplo": "node scripts/dados-exemplo.mjs",
+    "predev": "npm run tokens && npm run dados:exemplo",
     "dev": "vite",
     "prebuild": "npm run tokens",
     "build": "tsc -b && vite build",
@@ -19,6 +20,8 @@
     "verificar": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-router": "^7.6.0"
