@@ -52,7 +52,8 @@
       "Inteligência Artificial (IA)",
       "Mobile",
       "Web"
-    ]
+    ],
+    "pendencias": []
   },
   {
     "id": 2,
@@ -75,8 +76,11 @@
     },
     "links": {},
     "verificacao": null,
-    "tecnologias": [
-      "Web"
+    "tecnologias": [],
+    "pendencias": [
+      "sem_tecnologias",
+      "links_nao_revisados",
+      "cadastro_nao_verificado"
     ]
   },
   {
@@ -99,13 +103,17 @@
       }
     },
     "links": {
-      "site": "https://example.com",
+      "site": "http://example.com",
       "vagas": "https://example.com/vagas"
     },
     "verificacao": null,
     "tecnologias": [
       "Cloud Computing",
       "Integração de Sistemas"
+    ],
+    "pendencias": [
+      "site_sem_https",
+      "cadastro_nao_verificado"
     ]
   },
   {
@@ -127,6 +135,11 @@
     "verificacao": null,
     "tecnologias": [
       "Internet das Coisas (IoT)"
+    ],
+    "pendencias": [
+      "sem_site",
+      "links_nao_revisados",
+      "cadastro_nao_verificado"
     ]
   },
   {
@@ -151,6 +164,10 @@
     "tecnologias": [
       "Mobile",
       "Realidade Virtual"
+    ],
+    "pendencias": [
+      "sem_link_direto",
+      "cadastro_nao_verificado"
     ]
   },
   {
@@ -172,6 +189,9 @@
       "site": "https://example.com"
     },
     "verificacao": null,
-    "tecnologias": []
+    "tecnologias": [],
+    "pendencias": [
+      "cadastro_nao_verificado"
+    ]
   }
 ]

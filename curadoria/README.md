@@ -26,6 +26,7 @@
 | `cnpj` | Liga a empresa às fontes oficiais e gera o selo de verificação. Aceita o formato alfanumérico de 2026. Não é publicado no site |
 | `site`, `linkedin`, `pagina_de_vagas` | Links oficiais da empresa |
 | `nome`, `area_principal`, `area_secundaria`, `tipo`, `descricao` | Só para empresas `md-`. As do diretório mantêm os dados da fonte |
+| `ocultar` | Tira a empresa do site. Aceita `pessoa_fisica` (CNPJ de MEI ou empresário individual) e `cnpj_baixado`. Não guarde o CNPJ nesses casos |
 
 ## Regras
 
@@ -34,6 +35,8 @@
 - Nenhum dado de pessoa: sem nomes de sócios, e-mails ou telefones.
 - Um `id` e um CNPJ aparecem uma vez só.
 - Empresas `md-` precisam de `nome` e `area_principal`.
+- Nenhum CPF ou dado de pessoa física entra no site: empresa com CNPJ de pessoa física é ocultada, mesmo que divulgue o próprio cadastro.
+- Um CNPJ da curadoria que volte da Receita como pessoa física ou baixado tira a empresa do site automaticamente na coleta.
 
 ## Sugestões automáticas
 

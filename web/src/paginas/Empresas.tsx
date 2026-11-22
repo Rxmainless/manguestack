@@ -12,6 +12,8 @@ import {
   filtrosDaUrl,
   ordenacaoDaUrl,
   ordenarEmpresas,
+  temDadosParciais,
+  type Completude,
   type Ordenacao,
   type Visao,
 } from '../lib/empresas';
@@ -43,6 +45,7 @@ export function Empresas() {
   const [parametros, setParametros] = useSearchParams();
   const filtros = filtrosDaUrl(parametros);
   const { area, tecnologia, comVagas } = filtros;
+  const completude = filtros.completude ?? '';
   const { ordenacao, direcao, visao } = ordenacaoDaUrl(parametros);
   const [busca, setBusca] = useState(filtros.busca);
   const buscaAdiada = useDeferredValue(busca);
@@ -54,9 +57,10 @@ export function Empresas() {
   const areas = useMemo(() => contarAreas(ordenadas), [ordenadas]);
   const tecnologias = useMemo(() => contarTecnologias(ordenadas), [ordenadas]);
   const totalComVagas = useMemo(() => ordenadas.filter((e) => e.links.vagas).length, [ordenadas]);
+  const totalParciais = useMemo(() => ordenadas.filter(temDadosParciais).length, [ordenadas]);
   const filtradas = useMemo(
-    () => filtrarEmpresas(ordenadas, { busca: buscaAdiada, area, tecnologia, comVagas }),
-    [ordenadas, buscaAdiada, area, tecnologia, comVagas],
+    () => filtrarEmpresas(ordenadas, { busca: buscaAdiada, area, tecnologia, comVagas, completude }),
+    [ordenadas, buscaAdiada, area, tecnologia, comVagas, completude],
   );
 
   const atualizar = (mudancas: Record<string, string | null>) => {
@@ -82,10 +86,10 @@ export function Empresas() {
 
   const limpar = () => {
     setBusca('');
-    atualizar({ busca: null, area: null, tecnologia: null, vagas: null });
+    atualizar({ busca: null, area: null, tecnologia: null, vagas: null, completude: null });
   };
 
-  const temFiltro = Boolean(busca.trim() || area || tecnologia || comVagas);
+  const temFiltro = Boolean(busca.trim() || area || tecnologia || comVagas || completude);
 
   return (
     <section className="conteudo pagina pagina--larga">
@@ -136,6 +140,18 @@ export function Empresas() {
                 {nome} ({total})
               </option>
             ))}
+          </select>
+        </div>
+        <div className="filtros__campo">
+          <label htmlFor="completude">Completude</label>
+          <select
+            id="completude"
+            value={completude}
+            onChange={(evento) => atualizar({ completude: (evento.target.value as Completude) || null })}
+          >
+            <option value="">Todas</option>
+            <option value="completas">Dados completos ({ordenadas.length - totalParciais})</option>
+            <option value="parciais">Dados parciais ({totalParciais})</option>
           </select>
         </div>
         <label className="filtros__opcao">

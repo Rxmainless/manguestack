@@ -29,6 +29,7 @@ export interface Empresa {
   areaSecundaria: string | null;
   tipo: string;
   tecnologias: string[];
+  pendencias: string[];
   perfilOficial: string | null;
   fontes: Record<string, OrigemDoDado>;
   links: LinksDaEmpresa;
@@ -39,12 +40,40 @@ export type Ordenacao = 'nome' | 'area' | 'tipo';
 export type Direcao = 'asc' | 'desc';
 export type Visao = 'tabela' | 'cartoes';
 
+export type Completude = '' | 'completas' | 'parciais';
+
 export interface Filtros {
   busca: string;
   area: string;
   tecnologia: string;
   comVagas: boolean;
+  completude?: Completude;
 }
+
+export interface ExplicacaoPendencia {
+  rotulo: string;
+  texto: string;
+}
+
+const PENDENCIAS: Record<string, ExplicacaoPendencia> = {
+  sem_site: { rotulo: 'Sem site', texto: 'O diretório do Porto Digital não informa o site desta empresa.' },
+  site_fora_do_ar: { rotulo: 'Site fora do ar', texto: 'O site informado pela empresa não respondeu na última coleta.' },
+  sem_tecnologias: { rotulo: 'Sem tecnologias', texto: 'A empresa não informou ao diretório as tecnologias que usa.' },
+  sem_link_direto: {
+    rotulo: 'Sem link direto',
+    texto: 'A empresa não publica LinkedIn nem página de vagas no site oficial. Use o site ou o perfil no Porto Digital.',
+  },
+  links_nao_revisados: {
+    rotulo: 'Links não revisados',
+    texto: 'O LinkedIn e a página de vagas desta empresa ainda não passaram pela curadoria.',
+  },
+  cadastro_nao_verificado: {
+    rotulo: 'Cadastro não verificado',
+    texto: 'A empresa não publica o CNPJ, então ainda não foi possível conferir o cadastro na Receita Federal.',
+  },
+};
+
+const SEM_PREJUIZO = new Set(['site_sem_https']);
 
 export interface ContagemArea {
   area: string;
@@ -93,14 +122,32 @@ function lerFontes(valor: unknown): Record<string, OrigemDoDado> {
   return fontes;
 }
 
+export function linkWeb(valor: unknown): string | null {
+  const endereco = texto(valor);
+  if (!endereco) return null;
+  try {
+    const { protocol } = new URL(endereco);
+    return protocol === 'https:' || protocol === 'http:' ? endereco : null;
+  } catch {
+    return null;
+  }
+}
+
 function lerLinks(valor: unknown): LinksDaEmpresa {
   const bruto = registro(valor) ?? {};
   const links: LinksDaEmpresa = {};
-  for (const chave of ['site', 'linkedin', 'vagas'] as const) {
+  const site = linkWeb(bruto.site);
+  if (site) links.site = site;
+  for (const chave of ['linkedin', 'vagas'] as const) {
     const endereco = linkSeguro(bruto[chave]);
     if (endereco) links[chave] = endereco;
   }
   return links;
+}
+
+function lerPendencias(valor: unknown): string[] {
+  if (!Array.isArray(valor)) return [];
+  return valor.filter((codigo): codigo is string => typeof codigo === 'string' && codigo.trim() !== '');
 }
 
 function lerVerificacao(valor: unknown): Verificacao | null {
@@ -129,6 +176,7 @@ function lerEmpresa(valor: unknown): Empresa | null {
     areaSecundaria: texto(r.area_secundaria),
     tipo: texto(r.tipo) ?? 'Empresa',
     tecnologias: lerTecnologias(r.tecnologias),
+    pendencias: lerPendencias(r.pendencias),
     perfilOficial: r.origem === 'porto-digital' && /^\d+$/.test(id) ? `${PERFIL_PORTO_DIGITAL}${id}` : null,
     fontes: lerFontes(r.fontes),
     links: lerLinks(r.links),
@@ -151,6 +199,8 @@ export function filtrarEmpresas(empresas: readonly Empresa[], filtros: Filtros):
     if (filtros.area && empresa.areaPrincipal !== filtros.area && empresa.areaSecundaria !== filtros.area) return false;
     if (filtros.tecnologia && !empresa.tecnologias.includes(filtros.tecnologia)) return false;
     if (filtros.comVagas && !empresa.links.vagas) return false;
+    if (filtros.completude === 'completas' && temDadosParciais(empresa)) return false;
+    if (filtros.completude === 'parciais' && !temDadosParciais(empresa)) return false;
     if (termos.length === 0) return true;
     const alvo = normalizar(
       `${empresa.nome} ${empresa.descricao} ${empresa.areaPrincipal} ${empresa.areaSecundaria ?? ''} ${empresa.tecnologias.join(' ')}`,
@@ -209,7 +259,12 @@ export function filtrosDaUrl(parametros: URLSearchParams): Filtros {
     area: parametros.get('area') ?? '',
     tecnologia: parametros.get('tecnologia') ?? '',
     comVagas: parametros.get('vagas') === '1',
+    completude: lerCompletude(parametros.get('completude')),
   };
+}
+
+function lerCompletude(valor: string | null): Completude {
+  return valor === 'completas' || valor === 'parciais' ? valor : '';
 }
 
 export function urlDosFiltros(filtros: Filtros): URLSearchParams {
@@ -218,6 +273,7 @@ export function urlDosFiltros(filtros: Filtros): URLSearchParams {
   if (filtros.area) parametros.set('area', filtros.area);
   if (filtros.tecnologia) parametros.set('tecnologia', filtros.tecnologia);
   if (filtros.comVagas) parametros.set('vagas', '1');
+  if (filtros.completude) parametros.set('completude', filtros.completude);
   return parametros;
 }
 
@@ -237,4 +293,19 @@ export function iniciais(nome: string): string {
     .map((p) => p.match(/[\p{L}\p{N}]/u)?.[0] ?? '')
     .join('')
     .toUpperCase();
+}
+
+export function pendenciasExplicadas(empresa: Empresa): ExplicacaoPendencia[] {
+  return empresa.pendencias
+    .filter((codigo) => !SEM_PREJUIZO.has(codigo))
+    .map((codigo) => PENDENCIAS[codigo])
+    .filter((explicacao): explicacao is ExplicacaoPendencia => explicacao !== undefined);
+}
+
+export function temDadosParciais(empresa: Empresa): boolean {
+  return pendenciasExplicadas(empresa).length > 0;
+}
+
+export function siteSemConexaoSegura(empresa: Empresa): boolean {
+  return empresa.pendencias.includes('site_sem_https');
 }

@@ -4,7 +4,13 @@ import { LogoEmpresa } from '../componentes/empresas/LogoEmpresa';
 import { Esqueleto } from '../componentes/Esqueleto';
 import { useEmpresas } from '../hooks/useEmpresas';
 import { useTituloDaPagina } from '../hooks/useTituloDaPagina';
-import { dataBrasileira, verificadaAtiva, type Empresa as DadosEmpresa } from '../lib/empresas';
+import {
+  dataBrasileira,
+  pendenciasExplicadas,
+  siteSemConexaoSegura,
+  verificadaAtiva,
+  type Empresa as DadosEmpresa,
+} from '../lib/empresas';
 import '../styles/empresas.css';
 
 const ROTULOS_DOS_CAMPOS: Record<string, string> = {
@@ -44,6 +50,7 @@ function Voltar() {
 function Detalhes({ empresa }: { empresa: DadosEmpresa }) {
   const { links, verificacao } = empresa;
   const fontes = Object.entries(empresa.fontes);
+  const pendencias = pendenciasExplicadas(empresa);
   const temLinks = Boolean(links.vagas || links.site || links.linkedin || empresa.perfilOficial);
 
   return (
@@ -68,7 +75,11 @@ function Detalhes({ empresa }: { empresa: DadosEmpresa }) {
               Ver vagas
             </LinkExterno>
           )}
-          {links.site && <LinkExterno href={links.site}>Site oficial</LinkExterno>}
+          {links.site && (
+            <LinkExterno href={links.site}>
+              Site oficial{siteSemConexaoSegura(empresa) && ' (sem conexão segura)'}
+            </LinkExterno>
+          )}
           {links.linkedin && <LinkExterno href={links.linkedin}>LinkedIn da empresa</LinkExterno>}
           {empresa.perfilOficial && <LinkExterno href={empresa.perfilOficial}>Perfil no Porto Digital</LinkExterno>}
         </div>
@@ -101,6 +112,19 @@ function Detalhes({ empresa }: { empresa: DadosEmpresa }) {
             Receita Federal, com sede em {verificacao.municipio}/{verificacao.uf}.
             {verificacao.cadastroMunicipal && ' Também aparece no cadastro de empresas de tecnologia da Prefeitura do Recife.'}
           </p>
+        </section>
+      )}
+
+      {pendencias.length > 0 && (
+        <section className="empresa__bloco empresa__pendencias" aria-labelledby="pendencias-titulo">
+          <h2 id="pendencias-titulo" className="empresa__subtitulo">O que ainda falta</h2>
+          <ul>
+            {pendencias.map(({ rotulo, texto }) => (
+              <li key={rotulo}>
+                <strong>{rotulo}.</strong> {texto}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

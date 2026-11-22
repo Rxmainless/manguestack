@@ -1,6 +1,6 @@
 import time
 from collections.abc import Callable, Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from . import config
@@ -19,10 +19,16 @@ class Verificacao:
     cadastro_municipal: bool
 
 
+MOTIVO_PESSOA_FISICA = "pessoa_fisica"
+MOTIVO_CNPJ_BAIXADO = "cnpj_baixado"
+_SITUACOES_ENCERRADAS = frozenset({"BAIXADA", "NULA"})
+
+
 @dataclass(frozen=True, slots=True)
 class ResultadoVerificacao:
     verificacoes: dict[str, Verificacao]
     falhas: int
+    ocultar: dict[str, str] = field(default_factory=dict)
 
 
 def verificar_cnpjs(
@@ -33,6 +39,7 @@ def verificar_cnpjs(
 ) -> ResultadoVerificacao:
     no_cadastro = {normalizar_cnpj(c) for c in cadastro_municipal}
     verificacoes: dict[str, Verificacao] = {}
+    ocultar: dict[str, str] = {}
     falhas = 0
     for indice, cnpj in enumerate(sorted(set(cnpjs))):
         if indice:
@@ -42,12 +49,28 @@ def verificar_cnpjs(
         except ErroFonte:
             falhas += 1
             continue
+        motivo = motivo_para_ocultar(resposta.corpo)
+        if motivo:
+            ocultar[cnpj] = motivo
+            continue
         verificacao = _ler_resposta(resposta.corpo, cnpj in no_cadastro)
         if verificacao is None:
             falhas += 1
         else:
             verificacoes[cnpj] = verificacao
-    return ResultadoVerificacao(verificacoes, falhas)
+    return ResultadoVerificacao(verificacoes, falhas, ocultar)
+
+
+def motivo_para_ocultar(corpo: Any) -> str | None:
+    if not isinstance(corpo, Mapping):
+        return None
+    natureza = str(corpo.get("natureza_juridica") or "").lower()
+    if corpo.get("opcao_pelo_mei") is True or "empresário (individual)" in natureza:
+        return MOTIVO_PESSOA_FISICA
+    situacao = str(corpo.get("descricao_situacao_cadastral") or "").strip().upper()
+    if situacao in _SITUACOES_ENCERRADAS:
+        return MOTIVO_CNPJ_BAIXADO
+    return None
 
 
 def _ler_resposta(corpo: Any, cadastro_municipal: bool) -> Verificacao | None:

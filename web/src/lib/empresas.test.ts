@@ -13,6 +13,9 @@ import {
   ordenacaoDaUrl,
   ordenarEmpresas,
   ordenarPorNome,
+  pendenciasExplicadas,
+  siteSemConexaoSegura,
+  temDadosParciais,
   urlDosFiltros,
   verificadaAtiva,
   type Empresa,
@@ -102,7 +105,7 @@ describe('ordenação e contagem', () => {
 describe('filtros na URL', () => {
   it('lê e escreve os filtros sem parâmetros vazios', () => {
     const filtros = filtrosDaUrl(new URLSearchParams('busca=jogos&area=Sa%C3%BAde&vagas=1'));
-    expect(filtros).toEqual({ busca: 'jogos', area: 'Saúde', tecnologia: '', comVagas: true });
+    expect(filtros).toEqual({ busca: 'jogos', area: 'Saúde', tecnologia: '', comVagas: true, completude: '' });
     expect(urlDosFiltros(filtros).toString()).toBe('busca=jogos&area=Sa%C3%BAde&vagas=1');
     expect(urlDosFiltros(semFiltro).toString()).toBe('');
   });
@@ -181,5 +184,40 @@ describe('tecnologias', () => {
     const filtros = { ...semFiltro, tecnologia: 'Cloud Computing' };
     expect(urlDosFiltros(filtros).toString()).toBe('tecnologia=Cloud+Computing');
     expect(filtrosDaUrl(urlDosFiltros(filtros)).tecnologia).toBe('Cloud Computing');
+  });
+});
+
+describe('dados parciais', () => {
+  it('explica as pendências e ignora o aviso de site sem https', () => {
+    const [completa, semTecnologias, siteHttp] = empresas;
+    expect(temDadosParciais(completa as Empresa)).toBe(false);
+    expect(pendenciasExplicadas(semTecnologias as Empresa).map((p) => p.rotulo)).toEqual([
+      'Sem tecnologias',
+      'Links não revisados',
+      'Cadastro não verificado',
+    ]);
+    expect(pendenciasExplicadas(siteHttp as Empresa).map((p) => p.rotulo)).toEqual(['Cadastro não verificado']);
+    expect(siteSemConexaoSegura(siteHttp as Empresa)).toBe(true);
+  });
+
+  it('aceita site em http, mas exige https para LinkedIn e vagas', () => {
+    expect(empresas[2]?.links.site).toBe('http://example.com');
+    const [empresa] = lerEmpresas([
+      { id: 9, nome: 'X', area_principal: 'Y', links: { site: 'http://x.test', vagas: 'http://x.test/v', linkedin: 'javascript:alert(1)' } },
+    ]) as Empresa[];
+    expect(empresa?.links).toEqual({ site: 'http://x.test' });
+  });
+
+  it('ignora códigos de pendência desconhecidos', () => {
+    const [empresa] = lerEmpresas([{ id: 9, nome: 'X', area_principal: 'Y', pendencias: ['codigo_novo', '', 3] }]) as Empresa[];
+    expect(empresa?.pendencias).toEqual(['codigo_novo']);
+    expect(temDadosParciais(empresa as Empresa)).toBe(false);
+  });
+
+  it('filtra por completude e guarda a escolha na URL', () => {
+    expect(filtrarEmpresas(empresas, { ...semFiltro, completude: 'completas' }).map((e) => e.id)).toEqual(['1']);
+    expect(filtrarEmpresas(empresas, { ...semFiltro, completude: 'parciais' })).toHaveLength(5);
+    expect(urlDosFiltros({ ...semFiltro, completude: 'parciais' }).toString()).toBe('completude=parciais');
+    expect(filtrosDaUrl(new URLSearchParams('completude=outra')).completude).toBe('');
   });
 });
