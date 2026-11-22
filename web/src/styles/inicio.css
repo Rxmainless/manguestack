@@ -7,7 +7,7 @@
 
 .heroi { padding-block: clamp(56px, 10vw, 120px) clamp(48px, 8vw, 96px); display: grid; gap: var(--spacing-lg); }
 .heroi .selo { justify-self: start; }
-.heroi__titulo { font-weight: 800; font-size: clamp(44px, 8.6vw, 120px); line-height: 0.98; letter-spacing: -0.035em; max-width: 13ch; }
+.heroi__titulo { font-weight: 800; font-size: clamp(44px, 7vw, 96px); line-height: 0.98; letter-spacing: -0.035em; max-width: 13ch; }
 .heroi__linha { display: block; overflow: hidden; padding-bottom: 0.16em; margin-bottom: -0.1em; }
 .heroi__palavra { display: inline-block; white-space: nowrap; }
 .heroi__letra { display: inline-block; will-change: transform; }

@@ -24,7 +24,7 @@ export function LogoEmpresa({ nome, logo, tamanho = 'medio' }: Props) {
       className={classe}
       src={logo}
       alt=""
-      loading="lazy"
+      loading={tamanho === 'grande' ? 'eager' : 'lazy'}
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFalhou(true)}

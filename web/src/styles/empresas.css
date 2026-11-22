@@ -88,6 +88,12 @@
 .empresa__tecnologias { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .etiqueta--tecnologia { min-height: 32px; padding: 4px 12px; background: color-mix(in srgb, var(--accent-blue) 12%, transparent); color: var(--accent-blue); text-decoration: none; }
 .etiqueta--tecnologia:hover { color: var(--accent-blue); text-decoration: underline; }
-.etiqueta--parcial { background: color-mix(in srgb, var(--accent-terra) 12%, transparent); color: var(--accent-terra); }
 .empresa__pendencias ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--text-secondary); }
 .empresa__pendencias strong { color: var(--text-primary); }
+.filtros__extras { display: contents; }
+.filtros__alternar { display: none; }
+@media (max-width: 640px) {
+  .filtros__alternar { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-page); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
+  .filtros__extras { display: none; }
+  .filtros--abertos .filtros__extras { display: grid; gap: var(--spacing-md); }
+}

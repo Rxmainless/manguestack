@@ -4,6 +4,7 @@ import {
   contarAreas,
   contarTecnologias,
   dataBrasileira,
+  enderecoDoLogo,
   filtrarEmpresas,
   filtrosDaUrl,
   iniciais,
@@ -219,5 +220,19 @@ describe('dados parciais', () => {
     expect(filtrarEmpresas(empresas, { ...semFiltro, completude: 'parciais' })).toHaveLength(5);
     expect(urlDosFiltros({ ...semFiltro, completude: 'parciais' }).toString()).toBe('completude=parciais');
     expect(filtrosDaUrl(new URLSearchParams('completude=outra')).completude).toBe('');
+  });
+});
+
+describe('enderecoDoLogo', () => {
+  it('aceita logos otimizados publicados com o site e endereços https', () => {
+    expect(enderecoDoLogo('/data/logos/2112.webp')).toBe('/data/logos/2112.webp');
+    expect(enderecoDoLogo('/data/logos/md-001.webp')).toBe('/data/logos/md-001.webp');
+    expect(enderecoDoLogo('https://logos.test/a.png')).toBe('https://logos.test/a.png');
+  });
+
+  it('recusa caminhos fora da pasta de logos', () => {
+    expect(enderecoDoLogo('/data/../segredo.webp')).toBeNull();
+    expect(enderecoDoLogo('/outro/1.webp')).toBeNull();
+    expect(enderecoDoLogo('javascript:alert(1)')).toBeNull();
   });
 });

@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { temDadosParciais, verificadaAtiva, type Empresa } from '../../lib/empresas';
+import { verificadaAtiva, type Empresa } from '../../lib/empresas';
 import { LogoEmpresa } from './LogoEmpresa';
 
 const TECNOLOGIAS_NO_CARTAO = 3;
@@ -36,7 +36,6 @@ export function CartaoEmpresa({ empresa }: Props) {
         <li className="etiqueta">{empresa.tipo}</li>
         {empresa.links.vagas && <li className="etiqueta etiqueta--vagas">Página de vagas</li>}
         {verificadaAtiva(empresa) && <li className="etiqueta etiqueta--verificada">Verificada</li>}
-        {temDadosParciais(empresa) && <li className="etiqueta etiqueta--parcial">Dados parciais</li>}
       </ul>
     </article>
   );

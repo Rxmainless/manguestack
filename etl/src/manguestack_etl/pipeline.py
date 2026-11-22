@@ -3,7 +3,7 @@ import os
 import sys
 import time
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
@@ -16,6 +16,7 @@ from .disponibilidade import SiteVerificado, verificar_sites
 from .erros import ErroPipeline
 from .fontes.porto_digital import buscar_embarcadas
 from .fontes.prefeitura import ColetaPrefeitura, ModoColeta, coletar_empresas
+from .logos import LogosOtimizados, escrever_logos, otimizar_logos
 from .modelos import Fonte
 from .privacidade import verificar_publicacao
 from .publicacao import embarcadas_publicadas, escrever
@@ -36,6 +37,8 @@ class Publicacao:
     arquivos: dict[str, Any]
     avisos: list[str]
     ocultadas: int = 0
+    logos: int = 0
+    logos_com_falha: int = 0
 
 
 def gerar_publicacao(
@@ -114,12 +117,19 @@ def executar(
     curadoria: Sequence[EntradaCuradoria] = (),
     esperar: Callable[[float], None] = time.sleep,
     checar_sites: Callable[[list[str]], dict[str, SiteVerificado]] | None = None,
+    preparar_logos: Callable[[list[dict[str, Any]]], LogosOtimizados] | None = None,
 ) -> Publicacao:
     publicacao = gerar_publicacao(cliente, chave, hoje, curadoria, esperar, checar_sites)
     embarcadas = publicacao.arquivos["panorama.json"]["ecossistema"]["embarcadas_no_diretorio"]
     verificar_queda(embarcadas, embarcadas_publicadas(anterior))
+    logos = preparar_logos(publicacao.arquivos["empresas.json"]) if preparar_logos else None
+    if logos:
+        publicacao.arquivos["empresas.json"] = logos.empresas
     verificar_publicacao(publicacao.arquivos)
     escrever(destino, publicacao.arquivos)
+    if logos:
+        escrever_logos(destino, logos.arquivos)
+        return replace(publicacao, logos=len(logos.arquivos), logos_com_falha=logos.falhas)
     return publicacao
 
 
@@ -138,6 +148,7 @@ def resumo(publicacao: Publicacao, destino: Path) -> list[str]:
         f"  Diretório do Porto Digital: {panorama['ecossistema']['embarcadas_no_diretorio']} empresas",
         f"    {com_tecnologias} com tecnologias, {com_site} com site no ar, {fora_do_ar} com site fora do ar",
         f"    {len(empresas)} publicadas, {parciais} com dados parciais, {publicacao.ocultadas} ocultadas",
+        f"    {publicacao.logos} logos otimizados, {publicacao.logos_com_falha} não puderam ser baixados",
         f"  Prefeitura do Recife: {panorama['empresas_ti']['ativas']} empresas de TI ativas ({modo})",
         f"  Curadoria: {curadas} empresas, {verificadas} verificadas pelo CNPJ",
         f"Arquivos gravados em {destino}.",
@@ -176,6 +187,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             datetime.now(UTC).date(),
             curadoria,
             checar_sites=verificar_sites,
+            preparar_logos=otimizar_logos,
         )
     except ErroPipeline as erro:
         print(f"Pipeline interrompido: {erro}", file=sys.stderr)

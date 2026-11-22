@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { temDadosParciais, verificadaAtiva, type Direcao, type Empresa, type Ordenacao } from '../../lib/empresas';
+import { verificadaAtiva, type Direcao, type Empresa, type Ordenacao } from '../../lib/empresas';
 import { LogoEmpresa } from './LogoEmpresa';
 
 interface Props {
@@ -58,7 +58,6 @@ export function TabelaEmpresas({ empresas, ordenacao, direcao, aoOrdenar }: Prop
                 <span className="tabela-empresas__selos">
                   {empresa.links.vagas && <span className="etiqueta etiqueta--vagas">Vagas</span>}
                   {verificadaAtiva(empresa) && <span className="etiqueta etiqueta--verificada">Verificada</span>}
-                  {temDadosParciais(empresa) && <span className="etiqueta etiqueta--parcial">Parcial</span>}
                 </span>
               </td>
             </tr>
