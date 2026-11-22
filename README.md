@@ -63,6 +63,8 @@ Segredos do repositório (Settings → Secrets and variables → Actions):
 | `CLOUDFLARE_API_TOKEN` | Token com permissão só de Cloudflare Pages: Edit |
 | `CLOUDFLARE_ACCOUNT_ID` | Identificador da conta no Cloudflare |
 
+A variável `RAMO_PUBLICACAO` define o endereço: sem ela, o site vai para a prévia protegida `validacao.manguestack.pages.dev`; com `main`, para `manguestack.pages.dev`.
+
 Os cabeçalhos de segurança e de cache ficam em [`web/public/_headers`](web/public/_headers).
 
 ## O que há aqui
