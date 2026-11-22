@@ -7,6 +7,7 @@ import { useEmpresas } from '../hooks/useEmpresas';
 import { useTituloDaPagina } from '../hooks/useTituloDaPagina';
 import {
   contarAreas,
+  contarTecnologias,
   filtrarEmpresas,
   filtrosDaUrl,
   ordenacaoDaUrl,
@@ -41,7 +42,7 @@ export function Empresas() {
   const { empresas, carregando, erro } = useEmpresas();
   const [parametros, setParametros] = useSearchParams();
   const filtros = filtrosDaUrl(parametros);
-  const { area, comVagas } = filtros;
+  const { area, tecnologia, comVagas } = filtros;
   const { ordenacao, direcao, visao } = ordenacaoDaUrl(parametros);
   const [busca, setBusca] = useState(filtros.busca);
   const buscaAdiada = useDeferredValue(busca);
@@ -51,10 +52,11 @@ export function Empresas() {
     [empresas, ordenacao, direcao],
   );
   const areas = useMemo(() => contarAreas(ordenadas), [ordenadas]);
+  const tecnologias = useMemo(() => contarTecnologias(ordenadas), [ordenadas]);
   const totalComVagas = useMemo(() => ordenadas.filter((e) => e.links.vagas).length, [ordenadas]);
   const filtradas = useMemo(
-    () => filtrarEmpresas(ordenadas, { busca: buscaAdiada, area, comVagas }),
-    [ordenadas, buscaAdiada, area, comVagas],
+    () => filtrarEmpresas(ordenadas, { busca: buscaAdiada, area, tecnologia, comVagas }),
+    [ordenadas, buscaAdiada, area, tecnologia, comVagas],
   );
 
   const atualizar = (mudancas: Record<string, string | null>) => {
@@ -80,10 +82,10 @@ export function Empresas() {
 
   const limpar = () => {
     setBusca('');
-    atualizar({ busca: null, area: null, vagas: null });
+    atualizar({ busca: null, area: null, tecnologia: null, vagas: null });
   };
 
-  const temFiltro = Boolean(busca.trim() || area || comVagas);
+  const temFiltro = Boolean(busca.trim() || area || tecnologia || comVagas);
 
   return (
     <section className="conteudo pagina pagina--larga">
@@ -101,7 +103,7 @@ export function Empresas() {
             id="busca"
             type="search"
             value={busca}
-            placeholder="Nome, área ou o que a empresa faz"
+            placeholder="Nome, área, tecnologia ou o que a empresa faz"
             autoComplete="off"
             onChange={(evento) => {
               setBusca(evento.target.value);
@@ -114,6 +116,22 @@ export function Empresas() {
           <select id="area" value={area} onChange={(evento) => atualizar({ area: evento.target.value || null })}>
             <option value="">Todas as áreas</option>
             {areas.map(({ area: nome, total }) => (
+              <option key={nome} value={nome}>
+                {nome} ({total})
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="filtros__campo">
+          <label htmlFor="tecnologia">Tecnologia</label>
+          <select
+            id="tecnologia"
+            value={tecnologia}
+            disabled={tecnologias.length === 0}
+            onChange={(evento) => atualizar({ tecnologia: evento.target.value || null })}
+          >
+            <option value="">Todas as tecnologias</option>
+            {tecnologias.map(({ tecnologia: nome, total }) => (
               <option key={nome} value={nome}>
                 {nome} ({total})
               </option>

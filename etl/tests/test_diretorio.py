@@ -85,3 +85,24 @@ def test_diretorio_inclui_empresas_da_curadoria_e_avisa_ids_perdidos() -> None:
     assert "@" not in propria["descricao"]
     assert len(diretorio.avisos) == 1
     assert "99" in diretorio.avisos[0]
+
+
+def test_site_do_diretorio_aparece_e_curadoria_tem_prioridade() -> None:
+    do_diretorio = {
+        **ficha(1),
+        "links": {"site": "https://antigo.test"},
+        "fontes": {"site": {"fonte": "Diretório", "data": HOJE}},
+    }
+    so_diretorio = {
+        **ficha(2),
+        "links": {"site": "https://dois.test"},
+        "fontes": {"site": {"fonte": "Diretório", "data": HOJE}},
+    }
+    curadoria = [EntradaCuradoria(id=1, site="https://novo.test", pagina_de_vagas="https://novo.test/vagas")]
+    primeira, segunda = montar_diretorio([do_diretorio, so_diretorio], curadoria, {}, HOJE).empresas
+
+    assert primeira["links"] == {"site": "https://novo.test", "vagas": "https://novo.test/vagas"}
+    assert "site" not in primeira["fontes"]
+    assert primeira["fontes"]["links"]["fonte"] == FONTE_CURADORIA
+    assert segunda["links"] == {"site": "https://dois.test"}
+    assert segunda["fontes"]["site"]["fonte"] == "Diretório"

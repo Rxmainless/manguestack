@@ -9,12 +9,30 @@
     "tipo": "Startup",
     "origem": "porto-digital",
     "fontes": {
-      "nome": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" },
-      "descricao": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" },
-      "areas": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" },
-      "tipo": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" },
-      "links": { "fonte": "Curadoria MangueStack", "data": "2026-11-21" },
-      "verificacao": { "fonte": "BrasilAPI (dados da Receita Federal)", "data": "2026-11-21" }
+      "nome": {
+        "fonte": "Diretório de embarcadas do Porto Digital",
+        "data": "2026-11-21"
+      },
+      "descricao": {
+        "fonte": "Diretório de embarcadas do Porto Digital",
+        "data": "2026-11-21"
+      },
+      "areas": {
+        "fonte": "Diretório de embarcadas do Porto Digital",
+        "data": "2026-11-21"
+      },
+      "tipo": {
+        "fonte": "Diretório de embarcadas do Porto Digital",
+        "data": "2026-11-21"
+      },
+      "links": {
+        "fonte": "Curadoria MangueStack",
+        "data": "2026-11-21"
+      },
+      "verificacao": {
+        "fonte": "BrasilAPI (dados da Receita Federal)",
+        "data": "2026-11-21"
+      }
     },
     "links": {
       "site": "https://example.com",
@@ -29,7 +47,12 @@
       "inicio_atividade": "2018-04-02",
       "cadastro_municipal": true,
       "data": "2026-11-21"
-    }
+    },
+    "tecnologias": [
+      "Inteligência Artificial (IA)",
+      "Mobile",
+      "Web"
+    ]
   },
   {
     "id": 2,
@@ -41,11 +64,20 @@
     "tipo": "Empresa",
     "origem": "porto-digital",
     "fontes": {
-      "nome": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" },
-      "areas": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" }
+      "nome": {
+        "fonte": "Diretório de embarcadas do Porto Digital",
+        "data": "2026-11-21"
+      },
+      "areas": {
+        "fonte": "Diretório de embarcadas do Porto Digital",
+        "data": "2026-11-21"
+      }
     },
     "links": {},
-    "verificacao": null
+    "verificacao": null,
+    "tecnologias": [
+      "Web"
+    ]
   },
   {
     "id": 3,
@@ -57,11 +89,24 @@
     "tipo": "Startup",
     "origem": "porto-digital",
     "fontes": {
-      "nome": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" },
-      "links": { "fonte": "Curadoria MangueStack", "data": "2026-11-21" }
+      "nome": {
+        "fonte": "Diretório de embarcadas do Porto Digital",
+        "data": "2026-11-21"
+      },
+      "links": {
+        "fonte": "Curadoria MangueStack",
+        "data": "2026-11-21"
+      }
     },
-    "links": { "site": "https://example.com", "vagas": "https://example.com/vagas" },
-    "verificacao": null
+    "links": {
+      "site": "https://example.com",
+      "vagas": "https://example.com/vagas"
+    },
+    "verificacao": null,
+    "tecnologias": [
+      "Cloud Computing",
+      "Integração de Sistemas"
+    ]
   },
   {
     "id": 4,
@@ -72,9 +117,17 @@
     "area_secundaria": null,
     "tipo": "Empresa",
     "origem": "porto-digital",
-    "fontes": { "nome": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" } },
+    "fontes": {
+      "nome": {
+        "fonte": "Diretório de embarcadas do Porto Digital",
+        "data": "2026-11-21"
+      }
+    },
     "links": {},
-    "verificacao": null
+    "verificacao": null,
+    "tecnologias": [
+      "Internet das Coisas (IoT)"
+    ]
   },
   {
     "id": 5,
@@ -85,9 +138,20 @@
     "area_secundaria": "Educação",
     "tipo": "Startup",
     "origem": "porto-digital",
-    "fontes": { "nome": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" } },
-    "links": { "linkedin": "https://www.linkedin.com/company/example" },
-    "verificacao": null
+    "fontes": {
+      "nome": {
+        "fonte": "Diretório de embarcadas do Porto Digital",
+        "data": "2026-11-21"
+      }
+    },
+    "links": {
+      "linkedin": "https://www.linkedin.com/company/example"
+    },
+    "verificacao": null,
+    "tecnologias": [
+      "Mobile",
+      "Realidade Virtual"
+    ]
   },
   {
     "id": "md-001",
@@ -98,8 +162,16 @@
     "area_secundaria": null,
     "tipo": "Empresa",
     "origem": "curadoria",
-    "fontes": { "nome": { "fonte": "Curadoria MangueStack", "data": "2026-11-21" } },
-    "links": { "site": "https://example.com" },
-    "verificacao": null
+    "fontes": {
+      "nome": {
+        "fonte": "Curadoria MangueStack",
+        "data": "2026-11-21"
+      }
+    },
+    "links": {
+      "site": "https://example.com"
+    },
+    "verificacao": null,
+    "tecnologias": []
   }
 ]

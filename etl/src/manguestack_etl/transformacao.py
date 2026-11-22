@@ -61,6 +61,11 @@ def sem_contatos(texto: str) -> str:
 
 def ficha_empresa(embarcada: Embarcada, fonte: Fonte) -> dict[str, Any]:
     origem = {"fonte": fonte.nome, "data": fonte.coletado_em}
+    campos_com_fonte = ["nome", "logo", "descricao", "areas", "tipo"]
+    if embarcada.tecnologias:
+        campos_com_fonte.append("tecnologias")
+    if embarcada.site:
+        campos_com_fonte.append("site")
     return {
         "id": embarcada.id,
         "nome": embarcada.nome,
@@ -69,8 +74,10 @@ def ficha_empresa(embarcada: Embarcada, fonte: Fonte) -> dict[str, Any]:
         "area_principal": embarcada.area_principal,
         "area_secundaria": embarcada.area_secundaria,
         "tipo": embarcada.tipo,
+        "tecnologias": list(embarcada.tecnologias),
+        "links": {"site": embarcada.site} if embarcada.site else {},
         "origem": "porto-digital",
-        "fontes": {campo: origem for campo in ("nome", "logo", "descricao", "areas", "tipo")},
+        "fontes": {campo: origem for campo in campos_com_fonte},
     }
 
 

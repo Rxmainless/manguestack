@@ -8,6 +8,7 @@ from manguestack_etl.fontes.porto_digital import (
     buscar_embarcadas,
     converter_embarcada,
     endereco_do_logo,
+    endereco_do_site,
     total_informado,
 )
 from manguestack_etl.fontes.prefeitura import buscar_empresas_na_api, converter_registro
@@ -103,3 +104,35 @@ def test_corrige_tipo_no_plural() -> None:
     embarcada = converter_embarcada(embarcada_bruta(company_type="Empresas"))
     assert embarcada is not None
     assert embarcada.tipo == "Empresa"
+
+
+def test_le_tecnologias_sem_repeticao_e_em_ordem() -> None:
+    embarcada = converter_embarcada(
+        embarcada_bruta(technologies_names_list=["Web", "  Cloud   Computing ", "web", "Outras", None, 3, ""])
+    )
+    assert embarcada is not None
+    assert embarcada.tecnologias == ("Cloud Computing", "Web")
+
+
+def test_tecnologias_ausentes_viram_lista_vazia() -> None:
+    embarcada = converter_embarcada(embarcada_bruta(technologies_names_list=None))
+    assert embarcada is not None
+    assert embarcada.tecnologias == ()
+
+
+@pytest.mark.parametrize(
+    ("valor", "esperado"),
+    [
+        ("https://empresa.com.br", "https://empresa.com.br"),
+        ("http://empresa.com.br/sobre", "https://empresa.com.br/sobre"),
+        ("empresa.com.br", "https://empresa.com.br"),
+        ("www.empresa.io?ref=pd", "https://www.empresa.io?ref=pd"),
+        ("https://www.linkedin.com/in/pessoa", None),
+        ("javascript:alert(1)", None),
+        ("empresa", None),
+        ("empresa .com", None),
+        ("", None),
+    ],
+)
+def test_normaliza_site_da_empresa(valor: str, esperado: str | None) -> None:
+    assert endereco_do_site(valor) == esperado

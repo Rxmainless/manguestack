@@ -6,8 +6,8 @@ import pytest
 
 from manguestack_etl import config
 from manguestack_etl.curadoria import EntradaCuradoria
-from manguestack_etl.erros import DadoPessoalEncontrado, QuedaBrusca
-from manguestack_etl.pipeline import executar
+from manguestack_etl.erros import DadoPessoalEncontrado, ErroFonte, QuedaBrusca
+from manguestack_etl.pipeline import executar, resumo
 
 from .conftest import (
     ClienteFalso,
@@ -106,7 +106,8 @@ def test_pipeline_publica_links_e_selo_da_curadoria(cliente_completo: ClienteFal
         EntradaCuradoria(id=1, cnpj="11222333000181", linkedin="https://www.linkedin.com/company/a"),
         EntradaCuradoria(id="md-001", nome="Própria", area_principal="Educação"),
     ]
-    avisos = executar(tmp_path, None, "chave-de-teste", cliente_completo, HOJE, curadoria, lambda _: None)
+    publicacao = executar(tmp_path, None, "chave-de-teste", cliente_completo, HOJE, curadoria, lambda _: None)
+    avisos = publicacao.avisos
 
     empresas = ler(tmp_path, "empresas.json")
     assert isinstance(empresas, list)
@@ -133,3 +134,36 @@ def test_pipeline_bloqueia_perfil_pessoal_mesmo_fora_da_curadoria(
     with pytest.raises(DadoPessoalEncontrado, match="LinkedIn"):
         executar(saida, None, "chave-de-teste", cliente_completo, HOJE)
     assert not saida.exists()
+
+
+def test_pipeline_publica_tecnologias_e_site(cliente_completo: ClienteFalso, tmp_path: Path) -> None:
+    cliente_completo.embarcadas = [
+        embarcada_bruta(id=1, technologies_names_list=["Mobile", "Cloud"], website="empresa.com.br"),
+    ]
+    executar(tmp_path, None, "chave-de-teste", cliente_completo, HOJE)
+    empresas = ler(tmp_path, "empresas.json")
+    assert isinstance(empresas, list)
+    [empresa] = empresas
+    assert empresa["tecnologias"] == ["Cloud", "Mobile"]
+    assert empresa["links"] == {"site": "https://empresa.com.br"}
+    assert "site" in empresa["fontes"]
+
+
+def test_pipeline_recusa_colunas_fora_da_lista(cliente_completo: ClienteFalso, tmp_path: Path) -> None:
+    cliente_completo.embarcadas = [embarcada_bruta(email="contato@empresa.test")]
+    with pytest.raises(ErroFonte, match="colunas fora da lista"):
+        executar(tmp_path / "saida", None, "chave-de-teste", cliente_completo, HOJE)
+
+
+def test_resumo_mostra_o_que_foi_coletado(cliente_completo: ClienteFalso, tmp_path: Path) -> None:
+    cliente_completo.embarcadas = [
+        embarcada_bruta(id=1, technologies_names_list=["Web"], website="um.test"),
+        embarcada_bruta(id=2),
+    ]
+    publicacao = executar(tmp_path, None, "chave-de-teste", cliente_completo, HOJE)
+    texto = "\n".join(resumo(publicacao, tmp_path))
+    assert "Coleta de 2026-11-21 concluída." in texto
+    assert "Diretório do Porto Digital: 2 empresas" in texto
+    assert "1 com tecnologias, 1 com site" in texto
+    assert "Prefeitura do Recife: 2 empresas de TI ativas" in texto
+    assert "Aviso:" in texto

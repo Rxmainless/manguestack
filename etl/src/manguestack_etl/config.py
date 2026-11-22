@@ -25,7 +25,7 @@ CNAES_TECNOLOGIA: Final = (
 BAIRROS_POLO: Final = frozenset({"RECIFE", "SANTO ANTONIO", "BOA VISTA", "SAO JOSE"})
 
 PORTO_DIGITAL_API: Final = (
-    "https://pemmecmqvyeidrdisrza.supabase.co/rest/v1/public_startup_embarked_porto_list_view_random"
+    "https://pemmecmqvyeidrdisrza.supabase.co/rest/v1/public_startup_embarked_porto_list_view"
 )
 PORTO_DIGITAL_CAMPOS: Final = (
     "id",
@@ -35,6 +35,8 @@ PORTO_DIGITAL_CAMPOS: Final = (
     "primary_area",
     "secondary_area",
     "company_type",
+    "technologies_names_list",
+    "website",
 )
 PORTO_DIGITAL_VARIAVEL_CHAVE: Final = "PORTO_DIGITAL_CHAVE"
 PORTO_DIGITAL_LOGOS: Final = "https://pemmecmqvyeidrdisrza.supabase.co/storage/v1/object/public/logos/"
