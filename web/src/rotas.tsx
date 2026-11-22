@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import { Layout } from './componentes/Layout';
+import { Dados } from './paginas/Dados';
 import { Empresa } from './paginas/Empresa';
 import { Empresas } from './paginas/Empresas';
 import { Inicio } from './paginas/Inicio';
@@ -14,6 +15,7 @@ export const rotas = createBrowserRouter([
       { path: '/empresas', element: <Empresas /> },
       { path: '/empresas/:id', element: <Empresa /> },
       { path: '/sobre', element: <Sobre /> },
+      { path: '/dados', element: <Dados /> },
       { path: '*', element: <NaoEncontrada /> },
     ],
   },
