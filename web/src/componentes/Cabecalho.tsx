@@ -11,7 +11,7 @@ export function Cabecalho() {
   return (
     <header className="cabecalho">
       <div className="conteudo cabecalho__linha">
-        <Link to="/" className="cabecalho__marca" aria-label="MangueStack, página inicial">
+        <Link to="/" className="cabecalho__marca" aria-label="MangueStack, página inicial" data-marca-cabecalho>
           <Logo />
         </Link>
         <nav aria-label="Principal" className="cabecalho__nav">

@@ -28,23 +28,6 @@
 .botao--secundario { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-strong); }
 .botao--secundario:hover { color: var(--text-primary); text-decoration: none; border-color: var(--action-primary); }
 
-.heroi { padding-block: clamp(56px, 10vw, 120px) clamp(48px, 8vw, 96px); display: grid; gap: var(--spacing-lg); }
-.heroi .selo { justify-self: start; }
-.heroi__titulo { font-weight: 800; font-size: clamp(40px, 7.4vw, 96px); line-height: 1; letter-spacing: -0.035em; max-width: 15ch; }
-.heroi__texto { font-size: clamp(18px, 2.2vw, 21px); color: var(--text-secondary); max-width: 56ch; }
-.heroi__texto strong { color: var(--action-primary); font-weight: 600; }
-.heroi__acoes { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
-
-.faixa { background: var(--bg-band); color: var(--text-on-band); padding-block: var(--spacing-3xl); }
-.faixa__titulo { font-size: 26px; font-weight: 600; margin-bottom: var(--spacing-xl); }
-.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--spacing-xl); margin: 0; }
-.numeros__item { display: flex; flex-direction: column; gap: 6px; border-top: 3px solid var(--brand-casario); padding-top: var(--spacing-md); }
-.numeros__item dt { color: var(--text-on-band); }
-.numeros__item dd { margin: 0; }
-.numeros__item dd:first-of-type { order: -1; }
-.numeros__item .numero { font-family: var(--fonte-display); font-size: 46px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-.numeros__item .numeros__fonte { font-size: 13px; color: var(--text-on-band-muted); }
-
 .pagina { padding-block: clamp(48px, 8vw, 96px); display: grid; gap: var(--spacing-md); justify-items: start; }
 .sobretitulo { font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-terra); }
 .pagina__titulo { font-weight: 800; font-size: clamp(34px, 5vw, 60px); letter-spacing: -0.03em; }

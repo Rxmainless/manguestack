@@ -1,0 +1,35 @@
+{
+  "gerado_em": "2026-11-21",
+  "fontes": [
+    {
+      "nome": "Portal de Dados Abertos do Recife",
+      "url": "https://dados.recife.pe.gov.br",
+      "coletado_em": "2026-11-21",
+      "licenca": "ODbL"
+    },
+    {
+      "nome": "Diretório de embarcadas do Porto Digital",
+      "url": "https://embarcadas.portodigital.org",
+      "coletado_em": "2026-11-21",
+      "licenca": null
+    }
+  ],
+  "coleta_prefeitura": {
+    "ativas": "arquivo completo",
+    "inativas": "arquivo completo",
+    "aviso": null
+  },
+  "empresas_ti": {
+    "ativas": 3747,
+    "no_polo": 0,
+    "definicao": "Empresas ativas no Recife com atividade principal nos CNAEs 62 e 63",
+    "fonte": "Portal de Dados Abertos do Recife"
+  },
+  "ecossistema": {
+    "embarcadas_no_diretorio": 438,
+    "definicao": "Empresas listadas no diretório público de embarcadas, de qualquer área",
+    "fonte": "Diretório de embarcadas do Porto Digital"
+  },
+  "por_bairro": [],
+  "serie_anual": []
+}
