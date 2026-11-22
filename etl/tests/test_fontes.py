@@ -4,7 +4,12 @@ import pytest
 
 from manguestack_etl import config
 from manguestack_etl.erros import ErroFonte
-from manguestack_etl.fontes.porto_digital import buscar_embarcadas, converter_embarcada, total_informado
+from manguestack_etl.fontes.porto_digital import (
+    buscar_embarcadas,
+    converter_embarcada,
+    endereco_do_logo,
+    total_informado,
+)
 from manguestack_etl.fontes.prefeitura import buscar_empresas_na_api, converter_registro
 
 from .conftest import ClienteFalso, embarcada_bruta, registro_prefeitura
@@ -76,3 +81,25 @@ def test_total_informado_le_content_range() -> None:
     assert total_informado({"content-range": "0-499/438"}) == 438
     assert total_informado({"Content-Range": "*/*"}) is None
     assert total_informado({}) is None
+
+
+@pytest.mark.parametrize(
+    ("valor", "esperado"),
+    [
+        ("logbits_1772231153358.png", f"{config.PORTO_DIGITAL_LOGOS}logbits_1772231153358.png"),
+        ("Empresa Ltda.JPG", None),
+        ("https://exemplo.test/logo.png", "https://exemplo.test/logo.png"),
+        ("http://exemplo.test/logo.png", None),
+        ("../segredo.png", None),
+        ("javascript:alert(1)", None),
+        ("", None),
+    ],
+)
+def test_monta_endereco_do_logo(valor: str, esperado: str | None) -> None:
+    assert endereco_do_logo(valor) == esperado
+
+
+def test_corrige_tipo_no_plural() -> None:
+    embarcada = converter_embarcada(embarcada_bruta(company_type="Empresas"))
+    assert embarcada is not None
+    assert embarcada.tipo == "Empresa"

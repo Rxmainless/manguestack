@@ -1,4 +1,5 @@
 export const URL_EMPRESAS = '/data/empresas.json';
+export const PERFIL_PORTO_DIGITAL = 'https://embarcadas.portodigital.org/embarcadas/';
 
 export interface OrigemDoDado {
   fonte: string;
@@ -27,10 +28,15 @@ export interface Empresa {
   areaPrincipal: string;
   areaSecundaria: string | null;
   tipo: string;
+  perfilOficial: string | null;
   fontes: Record<string, OrigemDoDado>;
   links: LinksDaEmpresa;
   verificacao: Verificacao | null;
 }
+
+export type Ordenacao = 'nome' | 'area' | 'tipo';
+export type Direcao = 'asc' | 'desc';
+export type Visao = 'tabela' | 'cartoes';
 
 export interface Filtros {
   busca: string;
@@ -110,6 +116,7 @@ function lerEmpresa(valor: unknown): Empresa | null {
     areaPrincipal,
     areaSecundaria: texto(r.area_secundaria),
     tipo: texto(r.tipo) ?? 'Empresa',
+    perfilOficial: r.origem === 'porto-digital' && /^\d+$/.test(id) ? `${PERFIL_PORTO_DIGITAL}${id}` : null,
     fontes: lerFontes(r.fontes),
     links: lerLinks(r.links),
     verificacao: lerVerificacao(r.verificacao),
@@ -136,8 +143,22 @@ export function filtrarEmpresas(empresas: readonly Empresa[], filtros: Filtros):
   });
 }
 
+const comparador = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true });
+
+const CAMPO_DA_ORDENACAO: Record<Ordenacao, (empresa: Empresa) => string> = {
+  nome: (empresa) => empresa.nome,
+  area: (empresa) => empresa.areaPrincipal,
+  tipo: (empresa) => empresa.tipo,
+};
+
+export function ordenarEmpresas(empresas: readonly Empresa[], ordenacao: Ordenacao = 'nome', direcao: Direcao = 'asc'): Empresa[] {
+  const campo = CAMPO_DA_ORDENACAO[ordenacao];
+  const sinal = direcao === 'asc' ? 1 : -1;
+  return [...empresas].sort((a, b) => sinal * comparador.compare(campo(a), campo(b)) || comparador.compare(a.nome, b.nome));
+}
+
 export function ordenarPorNome(empresas: readonly Empresa[]): Empresa[] {
-  return [...empresas].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }));
+  return ordenarEmpresas(empresas, 'nome', 'asc');
 }
 
 export function contarAreas(empresas: readonly Empresa[]): ContagemArea[] {
@@ -146,6 +167,14 @@ export function contarAreas(empresas: readonly Empresa[]): ContagemArea[] {
   return [...contagem.entries()]
     .map(([area, total]) => ({ area, total }))
     .sort((a, b) => b.total - a.total || a.area.localeCompare(b.area, 'pt-BR'));
+}
+
+export function ordenacaoDaUrl(parametros: URLSearchParams): { ordenacao: Ordenacao; direcao: Direcao; visao: Visao } {
+  const ordem = parametros.get('ordem');
+  const ordenacao: Ordenacao = ordem === 'area' || ordem === 'tipo' ? ordem : 'nome';
+  const direcao: Direcao = parametros.get('direcao') === 'desc' ? 'desc' : 'asc';
+  const visao: Visao = parametros.get('visao') === 'tabela' ? 'tabela' : 'cartoes';
+  return { ordenacao, direcao, visao };
 }
 
 export function filtrosDaUrl(parametros: URLSearchParams): Filtros {

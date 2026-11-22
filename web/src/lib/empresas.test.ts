@@ -9,6 +9,8 @@ import {
   lerEmpresas,
   linkSeguro,
   normalizar,
+  ordenacaoDaUrl,
+  ordenarEmpresas,
   ordenarPorNome,
   urlDosFiltros,
   verificadaAtiva,
@@ -116,5 +118,44 @@ describe('apoios de exibição', () => {
     expect(iniciais('Exemplo Saúde Digital')).toBe('ES');
     expect(iniciais('  ágil  ')).toBe('Á');
     expect(normalizar('  Ação ')).toBe('acao');
+  });
+});
+
+describe('perfil oficial', () => {
+  it('liga empresas do diretório ao perfil no Porto Digital', () => {
+    expect(empresas[0]?.perfilOficial).toBe('https://embarcadas.portodigital.org/embarcadas/1');
+  });
+
+  it('não cria link para empresas que vieram só da curadoria', () => {
+    expect(empresas.at(-1)?.perfilOficial).toBeNull();
+  });
+});
+
+describe('ordenação por coluna', () => {
+  it('ordena por ramo e desempata pelo nome', () => {
+    const porRamo = ordenarEmpresas(empresas, 'area', 'asc').map((e) => e.areaPrincipal);
+    expect(porRamo[0]).toBe('Cidades Inteligentes');
+    const educacao = ordenarEmpresas(empresas, 'area', 'asc').filter((e) => e.areaPrincipal === 'Educação');
+    expect(educacao.map((e) => e.nome)).toEqual(['Exemplo Aprende', 'Exemplo Fora do Diretório']);
+  });
+
+  it('inverte a direção', () => {
+    const asc = ordenarEmpresas(empresas, 'tipo', 'asc').map((e) => e.tipo);
+    const desc = ordenarEmpresas(empresas, 'tipo', 'desc').map((e) => e.tipo);
+    expect(desc[0]).toBe(asc.at(-1));
+  });
+
+  it('lê ordem, direção e visão da URL com padrões seguros', () => {
+    expect(ordenacaoDaUrl(new URLSearchParams(''))).toEqual({ ordenacao: 'nome', direcao: 'asc', visao: 'cartoes' });
+    expect(ordenacaoDaUrl(new URLSearchParams('ordem=area&direcao=desc&visao=tabela'))).toEqual({
+      ordenacao: 'area',
+      direcao: 'desc',
+      visao: 'tabela',
+    });
+    expect(ordenacaoDaUrl(new URLSearchParams('ordem=hack&direcao=x&visao=y'))).toEqual({
+      ordenacao: 'nome',
+      direcao: 'asc',
+      visao: 'cartoes',
+    });
   });
 });

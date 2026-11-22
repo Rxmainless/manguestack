@@ -1,6 +1,7 @@
 import { useDeferredValue, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { CartaoEmpresa } from '../componentes/empresas/CartaoEmpresa';
+import { TabelaEmpresas } from '../componentes/empresas/TabelaEmpresas';
 import { Esqueleto } from '../componentes/Esqueleto';
 import { useEmpresas } from '../hooks/useEmpresas';
 import { useTituloDaPagina } from '../hooks/useTituloDaPagina';
@@ -8,9 +9,10 @@ import {
   contarAreas,
   filtrarEmpresas,
   filtrosDaUrl,
-  ordenarPorNome,
-  urlDosFiltros,
-  type Filtros,
+  ordenacaoDaUrl,
+  ordenarEmpresas,
+  type Ordenacao,
+  type Visao,
 } from '../lib/empresas';
 import '../styles/empresas.css';
 
@@ -40,10 +42,14 @@ export function Empresas() {
   const [parametros, setParametros] = useSearchParams();
   const filtros = filtrosDaUrl(parametros);
   const { area, comVagas } = filtros;
+  const { ordenacao, direcao, visao } = ordenacaoDaUrl(parametros);
   const [busca, setBusca] = useState(filtros.busca);
   const buscaAdiada = useDeferredValue(busca);
 
-  const ordenadas = useMemo(() => (empresas ? ordenarPorNome(empresas) : []), [empresas]);
+  const ordenadas = useMemo(
+    () => (empresas ? ordenarEmpresas(empresas, ordenacao, direcao) : []),
+    [empresas, ordenacao, direcao],
+  );
   const areas = useMemo(() => contarAreas(ordenadas), [ordenadas]);
   const totalComVagas = useMemo(() => ordenadas.filter((e) => e.links.vagas).length, [ordenadas]);
   const filtradas = useMemo(
@@ -51,13 +57,30 @@ export function Empresas() {
     [ordenadas, buscaAdiada, area, comVagas],
   );
 
-  const atualizar = (mudanca: Partial<Filtros>) => {
-    setParametros(urlDosFiltros({ ...filtros, busca, ...mudanca }), { replace: true });
+  const atualizar = (mudancas: Record<string, string | null>) => {
+    setParametros(
+      (atuais) => {
+        const novos = new URLSearchParams(atuais);
+        for (const [chave, valor] of Object.entries(mudancas)) {
+          if (valor) novos.set(chave, valor);
+          else novos.delete(chave);
+        }
+        return novos;
+      },
+      { replace: true },
+    );
   };
+
+  const ordenar = (coluna: Ordenacao) => {
+    const inverter = coluna === ordenacao && direcao === 'asc';
+    atualizar({ ordem: coluna === 'nome' ? null : coluna, direcao: inverter ? 'desc' : null });
+  };
+
+  const trocarVisao = (nova: Visao) => atualizar({ visao: nova === 'cartoes' ? null : nova });
 
   const limpar = () => {
     setBusca('');
-    setParametros(new URLSearchParams(), { replace: true });
+    atualizar({ busca: null, area: null, vagas: null });
   };
 
   const temFiltro = Boolean(busca.trim() || area || comVagas);
@@ -82,13 +105,13 @@ export function Empresas() {
             autoComplete="off"
             onChange={(evento) => {
               setBusca(evento.target.value);
-              atualizar({ busca: evento.target.value });
+              atualizar({ busca: evento.target.value.trim() ? evento.target.value : null });
             }}
           />
         </div>
         <div className="filtros__campo">
           <label htmlFor="area">Área</label>
-          <select id="area" value={area} onChange={(evento) => atualizar({ area: evento.target.value })}>
+          <select id="area" value={area} onChange={(evento) => atualizar({ area: evento.target.value || null })}>
             <option value="">Todas as áreas</option>
             {areas.map(({ area: nome, total }) => (
               <option key={nome} value={nome}>
@@ -101,7 +124,7 @@ export function Empresas() {
           <input
             type="checkbox"
             checked={comVagas}
-            onChange={(evento) => atualizar({ comVagas: evento.target.checked })}
+            onChange={(evento) => atualizar({ vagas: evento.target.checked ? '1' : null })}
           />
           Com página de vagas ({totalComVagas})
         </label>
@@ -121,13 +144,26 @@ export function Empresas() {
             <p className="resultados__resumo" aria-live="polite">
               {resumoDosResultados(ordenadas.length, filtradas.length)}
             </p>
-            {temFiltro && (
-              <button type="button" className="botao-texto" onClick={limpar}>
-                Limpar filtros
-              </button>
-            )}
+            <div className="resultados__acoes">
+              {temFiltro && (
+                <button type="button" className="botao-texto" onClick={limpar}>
+                  Limpar filtros
+                </button>
+              )}
+              <div className="alternar-visao" role="group" aria-label="Forma de exibição">
+                <button type="button" aria-pressed={visao === 'cartoes'} onClick={() => trocarVisao('cartoes')}>
+                  Cards
+                </button>
+                <button type="button" aria-pressed={visao === 'tabela'} onClick={() => trocarVisao('tabela')}>
+                  Tabela
+                </button>
+              </div>
+            </div>
           </div>
-          {filtradas.length > 0 ? (
+          {filtradas.length > 0 && visao === 'tabela' && (
+            <TabelaEmpresas empresas={filtradas} ordenacao={ordenacao} direcao={direcao} aoOrdenar={ordenar} />
+          )}
+          {filtradas.length > 0 && visao === 'cartoes' && (
             <ul className="grade-empresas">
               {filtradas.map((empresa) => (
                 <li key={empresa.id}>
@@ -135,7 +171,8 @@ export function Empresas() {
                 </li>
               ))}
             </ul>
-          ) : (
+          )}
+          {filtradas.length === 0 && (
             <div className="vazio">
               <p>Nenhuma empresa corresponde a esses filtros.</p>
               <button type="button" className="botao botao--secundario" onClick={limpar}>

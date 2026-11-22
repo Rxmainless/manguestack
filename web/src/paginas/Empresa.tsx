@@ -42,7 +42,7 @@ function Voltar() {
 function Detalhes({ empresa }: { empresa: DadosEmpresa }) {
   const { links, verificacao } = empresa;
   const fontes = Object.entries(empresa.fontes);
-  const temLinks = Boolean(links.vagas || links.site || links.linkedin);
+  const temLinks = Boolean(links.vagas || links.site || links.linkedin || empresa.perfilOficial);
 
   return (
     <article className="empresa">
@@ -68,6 +68,7 @@ function Detalhes({ empresa }: { empresa: DadosEmpresa }) {
           )}
           {links.site && <LinkExterno href={links.site}>Site oficial</LinkExterno>}
           {links.linkedin && <LinkExterno href={links.linkedin}>LinkedIn da empresa</LinkExterno>}
+          {empresa.perfilOficial && <LinkExterno href={empresa.perfilOficial}>Perfil no Porto Digital</LinkExterno>}
         </div>
       ) : (
         <p className="empresa__sem-links">Os links oficiais desta empresa ainda não passaram pela curadoria.</p>

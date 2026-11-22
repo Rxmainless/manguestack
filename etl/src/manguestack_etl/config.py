@@ -37,6 +37,7 @@ PORTO_DIGITAL_CAMPOS: Final = (
     "company_type",
 )
 PORTO_DIGITAL_VARIAVEL_CHAVE: Final = "PORTO_DIGITAL_CHAVE"
+PORTO_DIGITAL_LOGOS: Final = "https://pemmecmqvyeidrdisrza.supabase.co/storage/v1/object/public/logos/"
 
 TAMANHO_PAGINA: Final = 500
 QUEDA_MAXIMA_DIRETORIO: Final = 0.10
