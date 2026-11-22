@@ -1,5 +1,7 @@
+import re
 from collections.abc import Mapping
 from typing import Any
+from urllib.parse import quote, urlparse
 
 from .. import config
 from ..cliente_http import ClienteHttp
@@ -49,12 +51,28 @@ def converter_embarcada(bruto: Mapping[str, Any]) -> Embarcada | None:
     return Embarcada(
         id=identificador,
         nome=nome,
-        logo=_texto(bruto.get("logo")) or None,
+        logo=endereco_do_logo(_texto(bruto.get("logo"))),
         descricao=_texto(bruto.get("description")),
         area_principal=_texto(bruto.get("primary_area")) or "Não informada",
         area_secundaria=_texto(bruto.get("secondary_area")) or None,
-        tipo=_texto(bruto.get("company_type")) or "Não informado",
+        tipo=_TIPOS_CORRIGIDOS.get(tipo, tipo)
+        if (tipo := _texto(bruto.get("company_type")))
+        else "Não informado",
     )
+
+
+_TIPOS_CORRIGIDOS = {"Empresas": "Empresa"}
+_ARQUIVO_DE_IMAGEM = re.compile(r"^[\w.-]+\.(?:png|jpe?g|webp|svg|gif)$", re.IGNORECASE)
+
+
+def endereco_do_logo(valor: str) -> str | None:
+    if not valor:
+        return None
+    if valor.startswith("https://"):
+        return valor if urlparse(valor).netloc else None
+    if _ARQUIVO_DE_IMAGEM.match(valor):
+        return f"{config.PORTO_DIGITAL_LOGOS}{quote(valor)}"
+    return None
 
 
 def total_informado(cabecalhos: Mapping[str, str]) -> int | None:
