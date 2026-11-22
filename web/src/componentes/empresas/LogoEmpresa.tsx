@@ -4,7 +4,7 @@ import { iniciais } from '../../lib/empresas';
 interface Props {
   nome: string;
   logo: string | null;
-  tamanho?: 'medio' | 'grande';
+  tamanho?: 'pequeno' | 'medio' | 'grande';
 }
 
 export function LogoEmpresa({ nome, logo, tamanho = 'medio' }: Props) {

@@ -61,3 +61,25 @@
 .empresa__fontes dd { margin: 0; color: var(--text-secondary); }
 @media (max-width: 560px) { .empresa__cabeca { flex-direction: column; align-items: flex-start; } .empresa__fontes div { grid-template-columns: 1fr; gap: 0; } }
 @media (prefers-reduced-motion: reduce) { .cartao-empresa:hover { transform: none; } }
+
+.resultados__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-md); }
+.alternar-visao { display: inline-flex; padding: 3px; border: 1px solid var(--border-strong); border-radius: var(--radius-full); background: var(--bg-surface); }
+.alternar-visao button { min-height: 38px; padding: 0 16px; border: 0; border-radius: var(--radius-full); background: none; color: var(--text-secondary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.alternar-visao button[aria-pressed="true"] { background: var(--action-primary); color: var(--text-on-primary); }
+
+.tabela-empresas__rolagem { margin-top: var(--spacing-sm); overflow-x: auto; border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--bg-surface); }
+.tabela-empresas { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; }
+.tabela-empresas thead th { background: var(--bg-subtle); text-align: left; font-size: 13px; font-weight: 700; color: var(--text-secondary); padding: 0 var(--spacing-sm); border-bottom: 1px solid var(--border-default); white-space: nowrap; }
+.tabela-empresas th, .tabela-empresas td { padding: 10px var(--spacing-sm); border-bottom: 1px solid var(--border-default); vertical-align: middle; text-align: left; }
+.tabela-empresas tbody th { font-weight: 600; }
+.tabela-empresas__ordenar { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.tabela-empresas__seta { font-size: 12px; color: var(--text-muted); }
+.tabela-empresas__empresa { display: inline-flex; align-items: center; gap: var(--spacing-sm); }
+.tabela-empresas__empresa a { color: var(--text-primary); }
+.tabela-empresas__empresa a:hover { color: var(--action-primary); }
+.tabela-empresas__ramo { display: block; }
+.tabela-empresas__ramo--secundario { font-size: 13px; color: var(--text-muted); }
+.tabela-empresas__selos { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.tabela-empresas__linha:hover { background: color-mix(in srgb, var(--action-primary) 5%, transparent); }
+.logo-empresa--pequeno { width: 32px; height: 32px; border-radius: var(--radius-sm); }
+.logo-empresa--pequeno.logo-empresa--iniciais { font-size: 13px; }
