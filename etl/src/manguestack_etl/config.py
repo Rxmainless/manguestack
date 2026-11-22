@@ -41,3 +41,7 @@ PORTO_DIGITAL_VARIAVEL_CHAVE: Final = "PORTO_DIGITAL_CHAVE"
 TAMANHO_PAGINA: Final = 500
 QUEDA_MAXIMA_DIRETORIO: Final = 0.10
 ANO_INICIAL_SERIE: Final = 2000
+
+BRASILAPI_CNPJ: Final = "https://brasilapi.com.br/api/cnpj/v1/"
+INTERVALO_BRASILAPI: Final = 1.0
+CURADORIA_PADRAO: Final = "../curadoria/empresas.yaml"

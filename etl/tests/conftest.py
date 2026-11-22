@@ -67,6 +67,19 @@ def embarcada_bruta(**campos: Any) -> dict[str, Any]:
     return {**padrao, **campos}
 
 
+def resposta_brasilapi(**campos: Any) -> dict[str, Any]:
+    padrao = {
+        "descricao_situacao_cadastral": "ATIVA",
+        "municipio": "RECIFE",
+        "uf": "PE",
+        "cnae_fiscal": 6201501,
+        "data_inicio_atividade": "2015-03-02",
+        "razao_social": "Pessoa Fictícia 12345678909",
+        "qsa": [{"nome_socio": "Pessoa Fictícia", "cnpj_cpf_do_socio": "***123456**"}],
+    }
+    return {**padrao, **campos}
+
+
 def endereco_do_csv(recurso: str) -> str:
     return f"https://{config.PREFEITURA_HOST}/arquivos/{recurso}.csv"
 
@@ -77,12 +90,18 @@ class ClienteFalso:
     arquivos: dict[str, str] = field(default_factory=dict)
     endereco_alterado: str | None = None
     embarcadas: list[dict[str, Any]] = field(default_factory=list)
+    cnpjs: dict[str, Any] = field(default_factory=dict)
     chamadas: list[tuple[str, dict[str, str | int]]] = field(default_factory=list)
 
     def obter(
         self, url: str, parametros: Parametros, cabecalhos: Mapping[str, str] | None = None
     ) -> RespostaJson:
         self.chamadas.append((url, dict(parametros)))
+        if url.startswith(config.BRASILAPI_CNPJ):
+            cnpj = url.removeprefix(config.BRASILAPI_CNPJ)
+            if cnpj not in self.cnpjs:
+                raise ErroFonte("CNPJ não encontrado.")
+            return RespostaJson(corpo=self.cnpjs[cnpj], cabecalhos={})
         if url == config.PREFEITURA_RECURSO:
             endereco = self.endereco_alterado or endereco_do_csv(str(parametros["id"]))
             return RespostaJson(corpo={"success": True, "result": {"url": endereco}}, cabecalhos={})

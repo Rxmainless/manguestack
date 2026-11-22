@@ -5,10 +5,18 @@ from pathlib import Path
 import pytest
 
 from manguestack_etl import config
+from manguestack_etl.curadoria import EntradaCuradoria
 from manguestack_etl.erros import DadoPessoalEncontrado, QuedaBrusca
 from manguestack_etl.pipeline import executar
 
-from .conftest import ClienteFalso, embarcada_bruta, linha_csv, montar_csv, registro_prefeitura
+from .conftest import (
+    ClienteFalso,
+    embarcada_bruta,
+    linha_csv,
+    montar_csv,
+    registro_prefeitura,
+    resposta_brasilapi,
+)
 
 HOJE = date(2026, 11, 21)
 
@@ -88,5 +96,40 @@ def test_pipeline_nao_publica_dado_pessoal(cliente_completo: ClienteFalso, tmp_p
     cliente_completo.embarcadas = [embarcada_bruta(name="Empresa 123.456.789-09")]
     saida = tmp_path / "saida"
     with pytest.raises(DadoPessoalEncontrado):
+        executar(saida, None, "chave-de-teste", cliente_completo, HOJE)
+    assert not saida.exists()
+
+
+def test_pipeline_publica_links_e_selo_da_curadoria(cliente_completo: ClienteFalso, tmp_path: Path) -> None:
+    cliente_completo.cnpjs["11222333000181"] = resposta_brasilapi()
+    curadoria = [
+        EntradaCuradoria(id=1, cnpj="11222333000181", linkedin="https://www.linkedin.com/company/a"),
+        EntradaCuradoria(id="md-001", nome="Própria", area_principal="Educação"),
+    ]
+    avisos = executar(tmp_path, None, "chave-de-teste", cliente_completo, HOJE, curadoria, lambda _: None)
+
+    empresas = ler(tmp_path, "empresas.json")
+    assert isinstance(empresas, list)
+    assert [e["id"] for e in empresas] == [1, 2, "md-001"]
+    assert empresas[0]["links"] == {"linkedin": "https://www.linkedin.com/company/a"}
+    assert empresas[0]["verificacao"]["situacao"] == "ATIVA"
+    assert all("cnpj" not in e and "qsa" not in json.dumps(e) for e in empresas)
+    texto = (tmp_path / "empresas.json").read_text(encoding="utf-8")
+    assert "Pessoa Fictícia" not in texto
+
+    panorama = ler(tmp_path, "panorama.json")
+    assert isinstance(panorama, dict)
+    assert panorama["ecossistema"]["embarcadas_no_diretorio"] == 2
+    assert any("API de consulta" in aviso for aviso in avisos)
+
+
+def test_pipeline_bloqueia_perfil_pessoal_mesmo_fora_da_curadoria(
+    cliente_completo: ClienteFalso, tmp_path: Path
+) -> None:
+    cliente_completo.embarcadas = [
+        embarcada_bruta(description="Fale com https://www.linkedin.com/in/pessoa-ficticia")
+    ]
+    saida = tmp_path / "saida"
+    with pytest.raises(DadoPessoalEncontrado, match="LinkedIn"):
         executar(saida, None, "chave-de-teste", cliente_completo, HOJE)
     assert not saida.exists()

@@ -34,8 +34,6 @@
 .pagina__texto { color: var(--text-secondary); max-width: 60ch; }
 .voltar { font-weight: 500; }
 
-.lista-esqueleto { list-style: none; padding: 0; margin: var(--spacing-lg) 0 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--spacing-md); }
-.cartao { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: var(--spacing-lg); display: grid; gap: var(--spacing-sm); }
 
 .principios { list-style: none; padding: 0; margin: var(--spacing-lg) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--spacing-lg); width: 100%; }
 .principios h2 { font-size: 20px; margin-bottom: 6px; }

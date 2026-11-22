@@ -7,7 +7,7 @@
 
 Colocar no ar a primeira versão útil da MangueStack, rodando sozinha e sem expor dados pessoais:
 
-- **Conhecer:** diretório pesquisável das empresas embarcadas, por nome, área e bairro.
+- **Conhecer:** diretório pesquisável das empresas embarcadas, por nome, área e página de vagas.
 - **Conectar:** página de cada empresa com site oficial e LinkedIn **da empresa**.
 - **Home:** o protótipo aprovado na Fase 0, convertido para o projeto real.
 - **Pipeline autônomo:** atualização semanal pelo GitHub Actions e publicação direta no Cloudflare Pages, sem nenhum dado no git.
@@ -41,7 +41,7 @@ O código antigo não é copiado de uma vez. Cada arquivo foi avaliado e recebe 
 | `components/Skeleton.tsx` | **Trazer** | Estados de carregamento. Ganha as cores do Figma. |
 | `components/AnimatedNumber.tsx` | **Trazer** | Contagem de números que já respeita "reduzir movimento". |
 | `theme/*` e `ThemeToggle.tsx` | **Adaptar** | A lógica fica. A chave muda para `ms-theme`, o acesso ao `localStorage` ganha proteção contra falha e as cores vêm das variáveis do Figma. |
-| `EmbarcadasDirectory.tsx` | **Adaptar** | Vira o diretório principal: busca por nome, área e bairro, card de empresa com link para a página dela. |
+| `EmbarcadasDirectory.tsx` | **Adaptar** | Vira o diretório principal: busca por nome, área e página de vagas, card de empresa com link para a página dela. |
 | `PageFooter.tsx` | **Adaptar** | Ganha os créditos das fotos e o aviso de projeto independente. |
 | `App.tsx`, `index.css` | **Reescrever** | Identidade nova (Fase 0) e rotas novas. |
 | `SectionNav.tsx` | **Descartar** | A navegação da home nova é outra. |
@@ -117,7 +117,7 @@ A curadoria começa pequena (por exemplo, 20 empresas) e cresce aos poucos.
 | Página | Conteúdo |
 |---|---|
 | **Home** (`/`) | O protótipo aprovado: abertura do logo, manifesto, sequência das três peças, origem e os quatro caminhos. "Conhecer" e "Conectar" passam a levar ao diretório. "Aprender" e "Descobrir" mostram "em breve". |
-| **Empresas** (`/empresas`) | Busca por nome, filtros por área e bairro, contagem de resultados e cards. |
+| **Empresas** (`/empresas`) | Busca por nome, filtros por área e por página de vagas, contagem de resultados e cards. O filtro por bairro fica para quando a curadoria tiver CNPJs suficientes, porque o diretório público não informa bairro. |
 | **Empresa** (`/empresas/:id`) | Nome, logo, descrição, área, tipo e, quando houver curadoria, site e LinkedIn da empresa. |
 
 ## 6. Ordem de execução
@@ -136,7 +136,7 @@ Cada etapa vira uma branch e um PR para você revisar antes de entrar:
 - [ ] Nenhum arquivo publicado contém CPF, nome de pessoa física, endereço, e-mail ou telefone (verificado pela checagem automática e por teste).
 - [ ] A extração pede só as colunas da lista permitida, nas duas fontes.
 - [ ] Os testes trazidos do dash-digital passam, com dados fictícios, junto com os testes novos.
-- [ ] O diretório busca por nome, área e bairro, e funciona no celular.
+- [ ] O diretório busca por nome, área e página de vagas, e funciona no celular.
 - [ ] A página da empresa nunca mostra link de perfil pessoal.
 - [ ] A home segue o sistema de movimento da Fase 0 e respeita "reduzir movimento".
 - [ ] Todo número mostra fonte e data.

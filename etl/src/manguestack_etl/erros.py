@@ -12,3 +12,7 @@ class DadoPessoalEncontrado(ErroPipeline):
 
 class QuedaBrusca(ErroPipeline):
     pass
+
+
+class ErroCuradoria(ErroPipeline):
+    pass

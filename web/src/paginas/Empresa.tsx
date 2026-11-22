@@ -1,14 +1,138 @@
+import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
+import { LogoEmpresa } from '../componentes/empresas/LogoEmpresa';
+import { Esqueleto } from '../componentes/Esqueleto';
+import { useEmpresas } from '../hooks/useEmpresas';
+import { useTituloDaPagina } from '../hooks/useTituloDaPagina';
+import { dataBrasileira, verificadaAtiva, type Empresa as DadosEmpresa } from '../lib/empresas';
+import '../styles/empresas.css';
+
+const ROTULOS_DOS_CAMPOS: Record<string, string> = {
+  nome: 'Nome',
+  logo: 'Logo',
+  descricao: 'Descrição',
+  areas: 'Áreas',
+  tipo: 'Tipo',
+  links: 'Site, LinkedIn e vagas',
+  verificacao: 'Verificação cadastral',
+};
+
+function LinkExterno({ href, children, destaque = false }: { href: string; children: ReactNode; destaque?: boolean }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={destaque ? 'botao botao--primario' : 'botao botao--secundario'}
+    >
+      {children}
+      <span className="visualmente-oculto"> (abre em nova aba)</span>
+    </a>
+  );
+}
+
+function Voltar() {
+  return (
+    <Link to="/empresas" className="voltar">
+      ← Todas as empresas
+    </Link>
+  );
+}
+
+function Detalhes({ empresa }: { empresa: DadosEmpresa }) {
+  const { links, verificacao } = empresa;
+  const fontes = Object.entries(empresa.fontes);
+  const temLinks = Boolean(links.vagas || links.site || links.linkedin);
+
+  return (
+    <article className="empresa">
+      <header className="empresa__cabeca">
+        <LogoEmpresa nome={empresa.nome} logo={empresa.logo} tamanho="grande" />
+        <div>
+          <h1 className="pagina__titulo">{empresa.nome}</h1>
+          <p className="empresa__areas">
+            {[empresa.areaPrincipal, empresa.areaSecundaria].filter(Boolean).join(' · ')}
+            <span className="etiqueta">{empresa.tipo}</span>
+          </p>
+        </div>
+      </header>
+
+      {empresa.descricao && <p className="empresa__descricao">{empresa.descricao}</p>}
+
+      {temLinks ? (
+        <div className="empresa__acoes">
+          {links.vagas && (
+            <LinkExterno href={links.vagas} destaque>
+              Ver vagas
+            </LinkExterno>
+          )}
+          {links.site && <LinkExterno href={links.site}>Site oficial</LinkExterno>}
+          {links.linkedin && <LinkExterno href={links.linkedin}>LinkedIn da empresa</LinkExterno>}
+        </div>
+      ) : (
+        <p className="empresa__sem-links">Os links oficiais desta empresa ainda não passaram pela curadoria.</p>
+      )}
+
+      {verificacao && (
+        <section className="empresa__bloco" aria-labelledby="verificacao-titulo">
+          <h2 id="verificacao-titulo" className="empresa__subtitulo">
+            {verificadaAtiva(empresa) ? 'Empresa verificada' : 'Situação cadastral'}
+          </h2>
+          <p>
+            Em {dataBrasileira(verificacao.data)}, o CNPJ constava como <strong>{verificacao.situacao.toLowerCase()}</strong> na
+            Receita Federal, com sede em {verificacao.municipio}/{verificacao.uf}.
+            {verificacao.cadastroMunicipal && ' Também aparece no cadastro de empresas de tecnologia da Prefeitura do Recife.'}
+          </p>
+        </section>
+      )}
+
+      {fontes.length > 0 && (
+        <section className="empresa__bloco" aria-labelledby="fontes-titulo">
+          <h2 id="fontes-titulo" className="empresa__subtitulo">De onde vêm estes dados</h2>
+          <dl className="empresa__fontes">
+            {fontes.map(([campo, origem]) => (
+              <div key={campo}>
+                <dt>{ROTULOS_DOS_CAMPOS[campo] ?? campo}</dt>
+                <dd>
+                  {origem.fonte}, {dataBrasileira(origem.data)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+    </article>
+  );
+}
 
 export function Empresa() {
   const { id } = useParams();
+  const { empresas, carregando, erro } = useEmpresas();
+  const empresa = empresas?.find((e) => e.id === id) ?? null;
+  useTituloDaPagina(empresa?.nome ?? (carregando ? null : 'Empresa não encontrada'));
+
   return (
-    <section className="conteudo pagina">
-      <Link to="/empresas" className="voltar">← Todas as empresas</Link>
-      <h1 className="pagina__titulo">Empresa {id}</h1>
-      <p className="pagina__texto">
-        Perfil da empresa disponível em breve.
-      </p>
+    <section className="conteudo pagina pagina--larga">
+      <Voltar />
+      {carregando && (
+        <div className="empresa" aria-busy="true">
+          <Esqueleto altura="72px" largura="72px" />
+          <Esqueleto altura="2.4rem" largura="60%" />
+          <Esqueleto altura="1rem" largura="90%" />
+        </div>
+      )}
+      {erro && (
+        <p className="aviso-erro" role="alert">
+          Não foi possível carregar os dados desta empresa agora. Tente de novo em alguns minutos.
+        </p>
+      )}
+      {empresas && !empresa && (
+        <div className="vazio">
+          <h1 className="pagina__titulo">Empresa não encontrada</h1>
+          <p className="pagina__texto">Ela pode ter saído do diretório ou o endereço pode estar incompleto.</p>
+        </div>
+      )}
+      {empresa && <Detalhes empresa={empresa} />}
     </section>
   );
 }

@@ -6,10 +6,10 @@ build-backend = "setuptools.build_meta"
 name = "manguestack-etl"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["requests>=2.32"]
+dependencies = ["requests>=2.32", "PyYAML>=6.0"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.3", "ruff>=0.6", "mypy>=1.11", "types-requests>=2.32"]
+dev = ["pytest>=8.3", "ruff>=0.6", "mypy>=1.11", "types-requests>=2.32", "types-PyYAML>=6.0"]
 
 [project.scripts]
 manguestack-etl = "manguestack_etl.pipeline:main"

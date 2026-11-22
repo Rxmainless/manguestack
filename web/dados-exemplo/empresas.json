@@ -1,0 +1,105 @@
+[
+  {
+    "id": 1,
+    "nome": "Exemplo Aprende",
+    "logo": null,
+    "descricao": "Empresa fictícia de exemplo: plataforma de reforço escolar com trilhas adaptativas.",
+    "area_principal": "Educação",
+    "area_secundaria": "Inteligência Artificial",
+    "tipo": "Startup",
+    "origem": "porto-digital",
+    "fontes": {
+      "nome": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" },
+      "descricao": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" },
+      "areas": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" },
+      "tipo": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" },
+      "links": { "fonte": "Curadoria MangueStack", "data": "2026-11-21" },
+      "verificacao": { "fonte": "BrasilAPI (dados da Receita Federal)", "data": "2026-11-21" }
+    },
+    "links": {
+      "site": "https://example.com",
+      "linkedin": "https://www.linkedin.com/company/example",
+      "vagas": "https://example.com/carreiras"
+    },
+    "verificacao": {
+      "situacao": "ATIVA",
+      "municipio": "RECIFE",
+      "uf": "PE",
+      "cnae": "6201501",
+      "inicio_atividade": "2018-04-02",
+      "cadastro_municipal": true,
+      "data": "2026-11-21"
+    }
+  },
+  {
+    "id": 2,
+    "nome": "Exemplo Saúde Digital",
+    "logo": null,
+    "descricao": "Empresa fictícia de exemplo: prontuário eletrônico para clínicas de pequeno porte.",
+    "area_principal": "Saúde",
+    "area_secundaria": null,
+    "tipo": "Empresa",
+    "origem": "porto-digital",
+    "fontes": {
+      "nome": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" },
+      "areas": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" }
+    },
+    "links": {},
+    "verificacao": null
+  },
+  {
+    "id": 3,
+    "nome": "Exemplo Finanças",
+    "logo": null,
+    "descricao": "Empresa fictícia de exemplo: conciliação bancária automática para o varejo.",
+    "area_principal": "Finanças",
+    "area_secundaria": "Varejo",
+    "tipo": "Startup",
+    "origem": "porto-digital",
+    "fontes": {
+      "nome": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" },
+      "links": { "fonte": "Curadoria MangueStack", "data": "2026-11-21" }
+    },
+    "links": { "site": "https://example.com", "vagas": "https://example.com/vagas" },
+    "verificacao": null
+  },
+  {
+    "id": 4,
+    "nome": "Exemplo Cidades",
+    "logo": null,
+    "descricao": "Empresa fictícia de exemplo: sensores e painéis de mobilidade urbana.",
+    "area_principal": "Cidades Inteligentes",
+    "area_secundaria": null,
+    "tipo": "Empresa",
+    "origem": "porto-digital",
+    "fontes": { "nome": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" } },
+    "links": {},
+    "verificacao": null
+  },
+  {
+    "id": 5,
+    "nome": "Exemplo Jogos",
+    "logo": null,
+    "descricao": "Empresa fictícia de exemplo: estúdio de jogos educativos para celular.",
+    "area_principal": "Economia Criativa",
+    "area_secundaria": "Educação",
+    "tipo": "Startup",
+    "origem": "porto-digital",
+    "fontes": { "nome": { "fonte": "Diretório de embarcadas do Porto Digital", "data": "2026-11-21" } },
+    "links": { "linkedin": "https://www.linkedin.com/company/example" },
+    "verificacao": null
+  },
+  {
+    "id": "md-001",
+    "nome": "Exemplo Fora do Diretório",
+    "logo": null,
+    "descricao": "Empresa fictícia de exemplo incluída pela curadoria.",
+    "area_principal": "Educação",
+    "area_secundaria": null,
+    "tipo": "Empresa",
+    "origem": "curadoria",
+    "fontes": { "nome": { "fonte": "Curadoria MangueStack", "data": "2026-11-21" } },
+    "links": { "site": "https://example.com" },
+    "verificacao": null
+  }
+]
