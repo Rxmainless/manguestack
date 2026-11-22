@@ -11,7 +11,8 @@ from typing import Any
 from . import config
 from .cliente_http import ClienteHttp, ClienteRequests
 from .curadoria import EntradaCuradoria, ler_curadoria
-from .diretorio import montar_diretorio
+from .diretorio import aplicar_pendencias, montar_diretorio
+from .disponibilidade import SiteVerificado, verificar_sites
 from .erros import ErroPipeline
 from .fontes.porto_digital import buscar_embarcadas
 from .fontes.prefeitura import ColetaPrefeitura, ModoColeta, coletar_empresas
@@ -34,6 +35,7 @@ from .verificacao import verificar_cnpjs
 class Publicacao:
     arquivos: dict[str, Any]
     avisos: list[str]
+    ocultadas: int = 0
 
 
 def gerar_publicacao(
@@ -42,6 +44,7 @@ def gerar_publicacao(
     hoje: date,
     curadoria: Sequence[EntradaCuradoria] = (),
     esperar: Callable[[float], None] = time.sleep,
+    checar_sites: Callable[[list[str]], dict[str, SiteVerificado]] | None = None,
 ) -> Publicacao:
     coletado_em = hoje.isoformat()
     prefeitura = Fonte(
@@ -81,7 +84,12 @@ def gerar_publicacao(
     verificacao = verificar_cnpjs(
         cliente, (e.cnpj for e in curadoria if e.cnpj), (r.cnpj for r in ativas), esperar
     )
-    diretorio = montar_diretorio(fichas, curadoria, verificacao.verificacoes, coletado_em)
+    diretorio = montar_diretorio(
+        fichas, curadoria, verificacao.verificacoes, coletado_em, verificacao.ocultar
+    )
+    enderecos = [e["links"]["site"] for e in diretorio.empresas if e["links"].get("site")]
+    sites = checar_sites(enderecos) if checar_sites else None
+    empresas = aplicar_pendencias(diretorio.empresas, sites)
 
     avisos = list(diretorio.avisos)
     if verificacao.falhas:
@@ -91,10 +99,10 @@ def gerar_publicacao(
 
     arquivos = {
         "panorama.json": panorama,
-        "empresas.json": diretorio.empresas,
+        "empresas.json": empresas,
         "areas.json": contar_por_area(embarcadas),
     }
-    return Publicacao(arquivos, avisos)
+    return Publicacao(arquivos, avisos, sum(diretorio.ocultadas.values()))
 
 
 def executar(
@@ -105,8 +113,9 @@ def executar(
     hoje: date,
     curadoria: Sequence[EntradaCuradoria] = (),
     esperar: Callable[[float], None] = time.sleep,
+    checar_sites: Callable[[list[str]], dict[str, SiteVerificado]] | None = None,
 ) -> Publicacao:
-    publicacao = gerar_publicacao(cliente, chave, hoje, curadoria, esperar)
+    publicacao = gerar_publicacao(cliente, chave, hoje, curadoria, esperar, checar_sites)
     embarcadas = publicacao.arquivos["panorama.json"]["ecossistema"]["embarcadas_no_diretorio"]
     verificar_queda(embarcadas, embarcadas_publicadas(anterior))
     verificar_publicacao(publicacao.arquivos)
@@ -120,12 +129,15 @@ def resumo(publicacao: Publicacao, destino: Path) -> list[str]:
     curadas = sum(1 for e in empresas if e["origem"] == "curadoria" or "links" in e["fontes"])
     com_tecnologias = sum(1 for e in empresas if e["tecnologias"])
     com_site = sum(1 for e in empresas if e["links"].get("site"))
+    fora_do_ar = sum(1 for e in empresas if "site_fora_do_ar" in e["pendencias"])
+    parciais = sum(1 for e in empresas if e["pendencias"])
     verificadas = sum(1 for e in empresas if e["verificacao"])
     modo = panorama["coleta_prefeitura"]["ativas"]
     linhas = [
         f"Coleta de {panorama['gerado_em']} concluída.",
         f"  Diretório do Porto Digital: {panorama['ecossistema']['embarcadas_no_diretorio']} empresas",
-        f"    {com_tecnologias} com tecnologias, {com_site} com site",
+        f"    {com_tecnologias} com tecnologias, {com_site} com site no ar, {fora_do_ar} com site fora do ar",
+        f"    {len(empresas)} publicadas, {parciais} com dados parciais, {publicacao.ocultadas} ocultadas",
         f"  Prefeitura do Recife: {panorama['empresas_ti']['ativas']} empresas de TI ativas ({modo})",
         f"  Curadoria: {curadas} empresas, {verificadas} verificadas pelo CNPJ",
         f"Arquivos gravados em {destino}.",
@@ -163,6 +175,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             ClienteRequests(),
             datetime.now(UTC).date(),
             curadoria,
+            checar_sites=verificar_sites,
         )
     except ErroPipeline as erro:
         print(f"Pipeline interrompido: {erro}", file=sys.stderr)

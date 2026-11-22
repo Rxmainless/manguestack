@@ -16,7 +16,8 @@ _SEPARADORES_CNPJ = re.compile(r"[.\-/\s]")
 
 CAMPOS_LINK = ("site", "linkedin", "pagina_de_vagas")
 CAMPOS_DESCRITIVOS = ("nome", "descricao", "area_principal", "area_secundaria", "tipo")
-CAMPOS_PERMITIDOS = frozenset({"id", "cnpj", *CAMPOS_LINK, *CAMPOS_DESCRITIVOS})
+CAMPOS_PERMITIDOS = frozenset({"id", "cnpj", "ocultar", *CAMPOS_LINK, *CAMPOS_DESCRITIVOS})
+MOTIVOS_PARA_OCULTAR = frozenset({"pessoa_fisica", "cnpj_baixado"})
 OBRIGATORIOS_SEM_DIRETORIO = ("nome", "area_principal")
 
 
@@ -32,6 +33,7 @@ class EntradaCuradoria:
     area_principal: str | None = None
     area_secundaria: str | None = None
     tipo: str | None = None
+    ocultar: str | None = None
 
     @property
     def fora_do_diretorio(self) -> bool:
@@ -111,6 +113,13 @@ def _validar_item(item: Mapping[str, Any], rotulo: str) -> tuple[list[str], Entr
             valor = None
         textos[campo] = valor.strip() if isinstance(valor, str) and valor.strip() else None
 
+    ocultar = item.get("ocultar")
+    if ocultar is not None and ocultar not in MOTIVOS_PARA_OCULTAR:
+        problemas.append(f"{rotulo}: ocultar aceita só {sorted(MOTIVOS_PARA_OCULTAR)}.")
+        ocultar = None
+    if ocultar is not None and isinstance(identificador, str):
+        problemas.append(f"{rotulo}: ocultar só vale para empresas do diretório.")
+
     cnpj = textos.pop("cnpj")
     if cnpj is not None:
         cnpj = normalizar_cnpj(cnpj)
@@ -133,7 +142,7 @@ def _validar_item(item: Mapping[str, Any], rotulo: str) -> tuple[list[str], Entr
                 f"{rotulo}: {', '.join(preenchidos)} já vêm do diretório e não podem ser alterados aqui."
             )
 
-    return problemas, EntradaCuradoria(id=identificador, cnpj=cnpj, **textos)
+    return problemas, EntradaCuradoria(id=identificador, cnpj=cnpj, ocultar=ocultar, **textos)
 
 
 def _problema_no_link(campo: str, valor: str | None) -> str | None:

@@ -108,6 +108,9 @@
   linkedin: https://www.linkedin.com/company/fsbr
   pagina_de_vagas: https://fsbr.com.br/trabalhe-conosco/
 
+- id: 2973
+  ocultar: pessoa_fisica
+
 - id: 2982
   cnpj: "07.960.929/0001-01"
   linkedin: https://www.linkedin.com/company/hivecloud
@@ -132,6 +135,9 @@
 - id: 3010
   cnpj: "36.921.592/0001-21"
   linkedin: https://www.linkedin.com/company/judice-tecnologia
+
+- id: 3011
+  ocultar: cnpj_baixado
 
 - id: 3032
   cnpj: "37.037.799/0001-09"
@@ -204,3 +210,9 @@
   cnpj: "07.094.346/0001-45"
   linkedin: https://www.linkedin.com/company/g4fbr
   pagina_de_vagas: https://g4f.com.br/carreiras/
+
+- id: 3946
+  ocultar: pessoa_fisica
+
+- id: 3975
+  ocultar: pessoa_fisica

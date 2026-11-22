@@ -1,8 +1,10 @@
+from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 from typing import Any
 
 from .curadoria import EntradaCuradoria
+from .disponibilidade import SiteVerificado
 from .transformacao import sem_contatos
 from .verificacao import Verificacao
 
@@ -14,6 +16,7 @@ FONTE_VERIFICACAO = "BrasilAPI (dados da Receita Federal)"
 class Diretorio:
     empresas: list[dict[str, Any]]
     avisos: list[str]
+    ocultadas: Counter[str]
 
 
 def montar_diretorio(
@@ -21,6 +24,7 @@ def montar_diretorio(
     curadoria: Sequence[EntradaCuradoria],
     verificacoes: Mapping[str, Verificacao],
     hoje: str,
+    ocultar_cnpjs: Mapping[str, str] | None = None,
 ) -> Diretorio:
     ids_no_diretorio = {ficha["id"] for ficha in fichas}
     avisos = [
@@ -30,10 +34,28 @@ def montar_diretorio(
     ]
 
     por_id = {entrada.id: entrada for entrada in curadoria}
-    empresas = [_completar(ficha, por_id.get(ficha["id"]), verificacoes, hoje) for ficha in fichas]
+    bloqueados = ocultar_cnpjs or {}
+    ocultadas: Counter[str] = Counter()
+
+    def motivo(entrada: EntradaCuradoria | None) -> str | None:
+        if entrada is None:
+            return None
+        return entrada.ocultar or (bloqueados.get(entrada.cnpj) if entrada.cnpj else None)
+
+    empresas: list[dict[str, Any]] = []
+    for ficha in fichas:
+        entrada = por_id.get(ficha["id"])
+        if razao := motivo(entrada):
+            ocultadas[razao] += 1
+            continue
+        empresas.append(_completar(ficha, entrada, verificacoes, hoje))
     proprias = sorted((e for e in curadoria if e.fora_do_diretorio), key=lambda e: str(e.id))
-    empresas.extend(_completar(_ficha_da_curadoria(e, hoje), e, verificacoes, hoje) for e in proprias)
-    return Diretorio(empresas, avisos)
+    for entrada in proprias:
+        if razao := motivo(entrada):
+            ocultadas[razao] += 1
+            continue
+        empresas.append(_completar(_ficha_da_curadoria(entrada, hoje), entrada, verificacoes, hoje))
+    return Diretorio(empresas, avisos, ocultadas)
 
 
 def _ficha_da_curadoria(entrada: EntradaCuradoria, hoje: str) -> dict[str, Any]:
@@ -81,3 +103,45 @@ def _completar(
             fontes["verificacao"] = {"fonte": FONTE_VERIFICACAO, "data": hoje}
 
     return {**ficha, "fontes": fontes, "links": links, "verificacao": verificacao}
+
+
+PENDENCIA_SEM_SITE = "sem_site"
+PENDENCIA_SITE_FORA_DO_AR = "site_fora_do_ar"
+PENDENCIA_SITE_SEM_HTTPS = "site_sem_https"
+PENDENCIA_SEM_TECNOLOGIAS = "sem_tecnologias"
+PENDENCIA_SEM_LINK_DIRETO = "sem_link_direto"
+PENDENCIA_LINKS_NAO_REVISADOS = "links_nao_revisados"
+PENDENCIA_CADASTRO_NAO_VERIFICADO = "cadastro_nao_verificado"
+
+
+def aplicar_pendencias(
+    empresas: Sequence[dict[str, Any]], sites: Mapping[str, SiteVerificado] | None
+) -> list[dict[str, Any]]:
+    resultado: list[dict[str, Any]] = []
+    for empresa in empresas:
+        links = dict(empresa["links"])
+        fontes = dict(empresa["fontes"])
+        pendencias: list[str] = []
+        site = links.get("site")
+        if not site:
+            pendencias.append(PENDENCIA_SEM_SITE)
+        elif sites is not None and site in sites:
+            verificado = sites[site]
+            if not verificado.responde:
+                pendencias.append(PENDENCIA_SITE_FORA_DO_AR)
+                links.pop("site")
+                fontes.pop("site", None)
+            else:
+                links["site"] = verificado.endereco
+                if not verificado.seguro:
+                    pendencias.append(PENDENCIA_SITE_SEM_HTTPS)
+        if not empresa["tecnologias"]:
+            pendencias.append(PENDENCIA_SEM_TECNOLOGIAS)
+        if "links" not in fontes:
+            pendencias.append(PENDENCIA_LINKS_NAO_REVISADOS)
+        elif not (links.get("linkedin") or links.get("vagas")):
+            pendencias.append(PENDENCIA_SEM_LINK_DIRETO)
+        if empresa["verificacao"] is None:
+            pendencias.append(PENDENCIA_CADASTRO_NAO_VERIFICADO)
+        resultado.append({**empresa, "links": links, "fontes": fontes, "pendencias": pendencias})
+    return resultado

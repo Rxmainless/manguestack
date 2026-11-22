@@ -26,6 +26,7 @@ CAMPOS_EMPRESA = frozenset(
         "links",
         "verificacao",
         "tecnologias",
+        "pendencias",
     }
 )
 

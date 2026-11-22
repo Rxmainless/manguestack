@@ -14,25 +14,10 @@ from .conftest import (
     embarcada_bruta,
     linha_csv,
     montar_csv,
-    registro_prefeitura,
     resposta_brasilapi,
 )
 
 HOJE = date(2026, 11, 21)
-
-
-@pytest.fixture
-def cliente_completo(cliente: ClienteFalso) -> ClienteFalso:
-    cliente.prefeitura[config.PREFEITURA_EMPRESAS_ATIVAS] = [
-        registro_prefeitura(_id=1, cnpj="1", nome_bairro="Recife"),
-        registro_prefeitura(_id=2, cnpj="2", nome_bairro="Boa Viagem"),
-        registro_prefeitura(_id=3, cnpj="2", nome_bairro="Boa Viagem"),
-    ]
-    cliente.prefeitura[config.PREFEITURA_EMPRESAS_INATIVAS] = [
-        registro_prefeitura(_id=4, cnpj="3", data_encerramento="2024-02-01T00:00:00"),
-    ]
-    cliente.embarcadas = [embarcada_bruta(id=2, name="B"), embarcada_bruta(id=1, name="A")]
-    return cliente
 
 
 def ler(pasta: Path, nome: str) -> object:
