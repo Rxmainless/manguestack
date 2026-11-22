@@ -25,6 +25,7 @@ CAMPOS_EMPRESA = frozenset(
         "fontes",
         "links",
         "verificacao",
+        "tecnologias",
     }
 )
 

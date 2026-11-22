@@ -6,7 +6,7 @@ import pytest
 
 from manguestack_etl import config
 from manguestack_etl.curadoria import EntradaCuradoria
-from manguestack_etl.erros import DadoPessoalEncontrado, QuedaBrusca
+from manguestack_etl.erros import DadoPessoalEncontrado, ErroFonte, QuedaBrusca
 from manguestack_etl.pipeline import executar
 
 from .conftest import (
@@ -133,3 +133,20 @@ def test_pipeline_bloqueia_perfil_pessoal_mesmo_fora_da_curadoria(
     with pytest.raises(DadoPessoalEncontrado, match="LinkedIn"):
         executar(saida, None, "chave-de-teste", cliente_completo, HOJE)
     assert not saida.exists()
+
+
+def test_pipeline_publica_tecnologias_e_site(cliente_completo: ClienteFalso, tmp_path: Path) -> None:
+    cliente_completo.embarcadas = [
+        embarcada_bruta(id=1, technologies_names_list=["Mobile", "Cloud"], website="empresa.com.br"),
+    ]
+    executar(tmp_path, None, "chave-de-teste", cliente_completo, HOJE)
+    [empresa] = ler(tmp_path, "empresas.json")  # type: ignore[misc]
+    assert empresa["tecnologias"] == ["Cloud", "Mobile"]
+    assert empresa["links"] == {"site": "https://empresa.com.br"}
+    assert "site" in empresa["fontes"]
+
+
+def test_pipeline_recusa_colunas_fora_da_lista(cliente_completo: ClienteFalso, tmp_path: Path) -> None:
+    cliente_completo.embarcadas = [embarcada_bruta(email="contato@empresa.test")]
+    with pytest.raises(ErroFonte, match="colunas fora da lista"):
+        executar(tmp_path / "saida", None, "chave-de-teste", cliente_completo, HOJE)

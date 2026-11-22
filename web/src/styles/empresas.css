@@ -1,14 +1,15 @@
 .pagina--larga { justify-items: stretch; }
 .pagina--larga > .sobretitulo, .pagina--larga > .voltar { justify-self: start; }
 
-.filtros { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: var(--spacing-md); align-items: end; margin-top: var(--spacing-lg); padding: var(--spacing-lg); border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--bg-surface); }
+.filtros { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--spacing-md); align-items: end; margin-top: var(--spacing-lg); padding: var(--spacing-lg); border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--bg-surface); }
 .filtros__campo { display: grid; gap: 6px; }
 .filtros__campo label { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
 .filtros input[type="search"], .filtros select { width: 100%; min-height: 48px; padding: 0 var(--spacing-sm); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-page); color: var(--text-primary); font: inherit; font-size: 16px; }
 .filtros input[type="search"]:focus-visible, .filtros select:focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 1px; }
 .filtros__opcao { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap; }
 .filtros__opcao input { width: 20px; height: 20px; accent-color: var(--action-primary); }
-@media (max-width: 860px) { .filtros { grid-template-columns: 1fr; } }
+@media (max-width: 1040px) { .filtros { grid-template-columns: 1fr 1fr; } .filtros__campo--busca { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .filtros { grid-template-columns: 1fr; } }
 
 .resultados { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-sm); margin-top: var(--spacing-md); }
 .resultados__resumo { font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
@@ -83,3 +84,7 @@
 .tabela-empresas__linha:hover { background: color-mix(in srgb, var(--action-primary) 5%, transparent); }
 .logo-empresa--pequeno { width: 32px; height: 32px; border-radius: var(--radius-sm); }
 .logo-empresa--pequeno.logo-empresa--iniciais { font-size: 13px; }
+.cartao-empresa__tecnologias { font-size: 13px; font-weight: 600; color: var(--accent-blue); }
+.empresa__tecnologias { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.etiqueta--tecnologia { min-height: 32px; padding: 4px 12px; background: color-mix(in srgb, var(--accent-blue) 12%, transparent); color: var(--accent-blue); text-decoration: none; }
+.etiqueta--tecnologia:hover { color: var(--accent-blue); text-decoration: underline; }

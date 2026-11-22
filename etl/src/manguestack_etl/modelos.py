@@ -20,6 +20,8 @@ class Embarcada:
     area_principal: str
     area_secundaria: str | None
     tipo: str
+    tecnologias: tuple[str, ...] = ()
+    site: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

@@ -28,6 +28,7 @@ export interface Empresa {
   areaPrincipal: string;
   areaSecundaria: string | null;
   tipo: string;
+  tecnologias: string[];
   perfilOficial: string | null;
   fontes: Record<string, OrigemDoDado>;
   links: LinksDaEmpresa;
@@ -41,11 +42,17 @@ export type Visao = 'tabela' | 'cartoes';
 export interface Filtros {
   busca: string;
   area: string;
+  tecnologia: string;
   comVagas: boolean;
 }
 
 export interface ContagemArea {
   area: string;
+  total: number;
+}
+
+export interface ContagemTecnologia {
+  tecnologia: string;
   total: number;
 }
 
@@ -67,6 +74,11 @@ export function linkSeguro(valor: unknown): string | null {
   } catch {
     return null;
   }
+}
+
+function lerTecnologias(valor: unknown): string[] {
+  if (!Array.isArray(valor)) return [];
+  return valor.map(texto).filter((nome): nome is string => nome !== null);
 }
 
 function lerFontes(valor: unknown): Record<string, OrigemDoDado> {
@@ -116,6 +128,7 @@ function lerEmpresa(valor: unknown): Empresa | null {
     areaPrincipal,
     areaSecundaria: texto(r.area_secundaria),
     tipo: texto(r.tipo) ?? 'Empresa',
+    tecnologias: lerTecnologias(r.tecnologias),
     perfilOficial: r.origem === 'porto-digital' && /^\d+$/.test(id) ? `${PERFIL_PORTO_DIGITAL}${id}` : null,
     fontes: lerFontes(r.fontes),
     links: lerLinks(r.links),
@@ -136,9 +149,12 @@ export function filtrarEmpresas(empresas: readonly Empresa[], filtros: Filtros):
   const termos = normalizar(filtros.busca).split(/\s+/).filter(Boolean);
   return empresas.filter((empresa) => {
     if (filtros.area && empresa.areaPrincipal !== filtros.area && empresa.areaSecundaria !== filtros.area) return false;
+    if (filtros.tecnologia && !empresa.tecnologias.includes(filtros.tecnologia)) return false;
     if (filtros.comVagas && !empresa.links.vagas) return false;
     if (termos.length === 0) return true;
-    const alvo = normalizar(`${empresa.nome} ${empresa.descricao} ${empresa.areaPrincipal} ${empresa.areaSecundaria ?? ''}`);
+    const alvo = normalizar(
+      `${empresa.nome} ${empresa.descricao} ${empresa.areaPrincipal} ${empresa.areaSecundaria ?? ''} ${empresa.tecnologias.join(' ')}`,
+    );
     return termos.every((termo) => alvo.includes(termo));
   });
 }
@@ -177,10 +193,21 @@ export function ordenacaoDaUrl(parametros: URLSearchParams): { ordenacao: Ordena
   return { ordenacao, direcao, visao };
 }
 
+export function contarTecnologias(empresas: readonly Empresa[]): ContagemTecnologia[] {
+  const contagem = new Map<string, number>();
+  for (const empresa of empresas) {
+    for (const tecnologia of empresa.tecnologias) contagem.set(tecnologia, (contagem.get(tecnologia) ?? 0) + 1);
+  }
+  return [...contagem.entries()]
+    .map(([tecnologia, total]) => ({ tecnologia, total }))
+    .sort((a, b) => b.total - a.total || a.tecnologia.localeCompare(b.tecnologia, 'pt-BR'));
+}
+
 export function filtrosDaUrl(parametros: URLSearchParams): Filtros {
   return {
     busca: parametros.get('busca') ?? '',
     area: parametros.get('area') ?? '',
+    tecnologia: parametros.get('tecnologia') ?? '',
     comVagas: parametros.get('vagas') === '1',
   };
 }
@@ -189,6 +216,7 @@ export function urlDosFiltros(filtros: Filtros): URLSearchParams {
   const parametros = new URLSearchParams();
   if (filtros.busca.trim()) parametros.set('busca', filtros.busca);
   if (filtros.area) parametros.set('area', filtros.area);
+  if (filtros.tecnologia) parametros.set('tecnologia', filtros.tecnologia);
   if (filtros.comVagas) parametros.set('vagas', '1');
   return parametros;
 }

@@ -35,6 +35,8 @@ PORTO_DIGITAL_CAMPOS: Final = (
     "primary_area",
     "secondary_area",
     "company_type",
+    "technologies_names_list",
+    "website",
 )
 PORTO_DIGITAL_VARIAVEL_CHAVE: Final = "PORTO_DIGITAL_CHAVE"
 PORTO_DIGITAL_LOGOS: Final = "https://pemmecmqvyeidrdisrza.supabase.co/storage/v1/object/public/logos/"

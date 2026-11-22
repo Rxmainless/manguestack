@@ -46,6 +46,8 @@ def _ficha_da_curadoria(entrada: EntradaCuradoria, hoje: str) -> dict[str, Any]:
         "area_principal": entrada.area_principal,
         "area_secundaria": entrada.area_secundaria,
         "tipo": entrada.tipo or "Empresa",
+        "tecnologias": [],
+        "links": {},
         "origem": "curadoria",
         "fontes": {campo: origem for campo in ("nome", "descricao", "areas", "tipo")},
     }
@@ -58,7 +60,7 @@ def _completar(
     hoje: str,
 ) -> dict[str, Any]:
     fontes = dict(ficha["fontes"])
-    links: dict[str, str] = {}
+    links: dict[str, str] = dict(ficha.get("links", {}))
     verificacao: dict[str, Any] | None = None
 
     if entrada is not None:
@@ -67,9 +69,12 @@ def _completar(
             ("linkedin", entrada.linkedin),
             ("vagas", entrada.pagina_de_vagas),
         )
-        links = {chave: valor for chave, valor in candidatos if valor}
-        if links:
+        curados = {chave: valor for chave, valor in candidatos if valor}
+        if curados:
             fontes["links"] = {"fonte": FONTE_CURADORIA, "data": hoje}
+            if "site" in curados:
+                fontes.pop("site", None)
+        links.update(curados)
         encontrada = verificacoes.get(entrada.cnpj) if entrada.cnpj else None
         if encontrada is not None:
             verificacao = {**asdict(encontrada), "data": hoje}

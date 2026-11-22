@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import exemplo from '../../dados-exemplo/empresas.json';
 import {
   contarAreas,
+  contarTecnologias,
   dataBrasileira,
   filtrarEmpresas,
   filtrosDaUrl,
@@ -18,7 +19,7 @@ import {
 } from './empresas';
 
 const empresas = lerEmpresas(exemplo) as Empresa[];
-const semFiltro = { busca: '', area: '', comVagas: false };
+const semFiltro = { busca: '', area: '', tecnologia: '', comVagas: false };
 
 describe('lerEmpresas', () => {
   it('lê o arquivo publicado pelo pipeline', () => {
@@ -81,7 +82,7 @@ describe('filtrarEmpresas', () => {
   });
 
   it('combina os filtros', () => {
-    expect(filtrarEmpresas(empresas, { busca: 'plataforma', area: 'Educação', comVagas: true }).map((e) => e.id)).toEqual([
+    expect(filtrarEmpresas(empresas, { busca: 'plataforma', area: 'Educação', tecnologia: '', comVagas: true }).map((e) => e.id)).toEqual([
       '1',
     ]);
   });
@@ -101,7 +102,7 @@ describe('ordenação e contagem', () => {
 describe('filtros na URL', () => {
   it('lê e escreve os filtros sem parâmetros vazios', () => {
     const filtros = filtrosDaUrl(new URLSearchParams('busca=jogos&area=Sa%C3%BAde&vagas=1'));
-    expect(filtros).toEqual({ busca: 'jogos', area: 'Saúde', comVagas: true });
+    expect(filtros).toEqual({ busca: 'jogos', area: 'Saúde', tecnologia: '', comVagas: true });
     expect(urlDosFiltros(filtros).toString()).toBe('busca=jogos&area=Sa%C3%BAde&vagas=1');
     expect(urlDosFiltros(semFiltro).toString()).toBe('');
   });
@@ -157,5 +158,28 @@ describe('ordenação por coluna', () => {
       direcao: 'asc',
       visao: 'cartoes',
     });
+  });
+});
+
+describe('tecnologias', () => {
+  it('lê a lista de tecnologias e ignora itens vazios', () => {
+    expect(empresas[0]?.tecnologias).toEqual(['Inteligência Artificial (IA)', 'Mobile', 'Web']);
+    const [semLista] = lerEmpresas([{ id: 9, nome: 'X', area_principal: 'Y', tecnologias: ['Web', '', 3] }]) as Empresa[];
+    expect(semLista?.tecnologias).toEqual(['Web']);
+  });
+
+  it('filtra pela tecnologia exata e também encontra pela busca', () => {
+    expect(filtrarEmpresas(empresas, { ...semFiltro, tecnologia: 'Mobile' }).map((e) => e.id)).toEqual(['1', '5']);
+    expect(filtrarEmpresas(empresas, { ...semFiltro, busca: 'cloud' }).map((e) => e.id)).toEqual(['3']);
+  });
+
+  it('conta empresas por tecnologia, da mais comum para a menos comum', () => {
+    expect(contarTecnologias(empresas)[0]).toEqual({ tecnologia: 'Mobile', total: 2 });
+  });
+
+  it('guarda a tecnologia na URL', () => {
+    const filtros = { ...semFiltro, tecnologia: 'Cloud Computing' };
+    expect(urlDosFiltros(filtros).toString()).toBe('tecnologia=Cloud+Computing');
+    expect(filtrosDaUrl(urlDosFiltros(filtros)).tecnologia).toBe('Cloud Computing');
   });
 });

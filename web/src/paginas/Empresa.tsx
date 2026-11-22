@@ -14,6 +14,8 @@ const ROTULOS_DOS_CAMPOS: Record<string, string> = {
   areas: 'Áreas',
   tipo: 'Tipo',
   links: 'Site, LinkedIn e vagas',
+  site: 'Site',
+  tecnologias: 'Tecnologias',
   verificacao: 'Verificação cadastral',
 };
 
@@ -72,6 +74,21 @@ function Detalhes({ empresa }: { empresa: DadosEmpresa }) {
         </div>
       ) : (
         <p className="empresa__sem-links">Os links oficiais desta empresa ainda não passaram pela curadoria.</p>
+      )}
+
+      {empresa.tecnologias.length > 0 && (
+        <section className="empresa__bloco" aria-labelledby="tecnologias-titulo">
+          <h2 id="tecnologias-titulo" className="empresa__subtitulo">Tecnologias e metodologias</h2>
+          <ul className="empresa__tecnologias">
+            {empresa.tecnologias.map((nome) => (
+              <li key={nome}>
+                <Link to={`/empresas?tecnologia=${encodeURIComponent(nome)}`} className="etiqueta etiqueta--tecnologia">
+                  {nome}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {verificacao && (

@@ -2,6 +2,8 @@ import { Link } from 'react-router';
 import { verificadaAtiva, type Empresa } from '../../lib/empresas';
 import { LogoEmpresa } from './LogoEmpresa';
 
+const TECNOLOGIAS_NO_CARTAO = 3;
+
 interface Props {
   empresa: Empresa;
 }
@@ -23,6 +25,13 @@ export function CartaoEmpresa({ empresa }: Props) {
         </div>
       </div>
       {empresa.descricao && <p className="cartao-empresa__descricao">{empresa.descricao}</p>}
+      {empresa.tecnologias.length > 0 && (
+        <p className="cartao-empresa__tecnologias">
+          <span className="visualmente-oculto">Tecnologias: </span>
+          {empresa.tecnologias.slice(0, TECNOLOGIAS_NO_CARTAO).join(' · ')}
+          {empresa.tecnologias.length > TECNOLOGIAS_NO_CARTAO && ` +${empresa.tecnologias.length - TECNOLOGIAS_NO_CARTAO}`}
+        </p>
+      )}
       <ul className="cartao-empresa__selos" aria-label="Destaques">
         <li className="etiqueta">{empresa.tipo}</li>
         {empresa.links.vagas && <li className="etiqueta etiqueta--vagas">Página de vagas</li>}
