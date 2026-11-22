@@ -5,6 +5,7 @@ from typing import Any
 
 from .curadoria import EntradaCuradoria
 from .disponibilidade import SiteVerificado
+from .pessoas import sem_pessoas
 from .transformacao import sem_contatos
 from .verificacao import Verificacao
 
@@ -64,7 +65,7 @@ def _ficha_da_curadoria(entrada: EntradaCuradoria, hoje: str) -> dict[str, Any]:
         "id": entrada.id,
         "nome": entrada.nome,
         "logo": None,
-        "descricao": sem_contatos(entrada.descricao or ""),
+        "descricao": sem_pessoas(sem_contatos(entrada.descricao or "")),
         "area_principal": entrada.area_principal,
         "area_secundaria": entrada.area_secundaria,
         "tipo": entrada.tipo or "Empresa",

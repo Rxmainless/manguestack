@@ -11,13 +11,14 @@ from typing import Any
 from . import config
 from .cliente_http import ClienteHttp, ClienteRequests
 from .curadoria import EntradaCuradoria, ler_curadoria
-from .diretorio import aplicar_pendencias, montar_diretorio
+from .diretorio import FONTE_CURADORIA, FONTE_VERIFICACAO, aplicar_pendencias, montar_diretorio
 from .disponibilidade import SiteVerificado, verificar_sites
 from .erros import ErroPipeline
 from .fontes.porto_digital import buscar_embarcadas
 from .fontes.prefeitura import ColetaPrefeitura, ModoColeta, coletar_empresas
 from .logos import LogosOtimizados, escrever_logos, otimizar_logos
 from .modelos import Fonte
+from .pessoas import cita_pessoa
 from .privacidade import verificar_publicacao
 from .publicacao import embarcadas_publicadas, escrever
 from .salvaguardas import verificar_queda
@@ -95,6 +96,9 @@ def gerar_publicacao(
     empresas = aplicar_pendencias(diretorio.empresas, sites)
 
     avisos = list(diretorio.avisos)
+    com_pessoas = sum(1 for e in embarcadas if cita_pessoa(e.descricao))
+    if com_pessoas:
+        avisos.append(f"{com_pessoas} descrição(ões) tinham nomes de pessoas; esses trechos foram removidos.")
     if verificacao.falhas:
         avisos.append(f"{verificacao.falhas} CNPJ(s) da curadoria não puderam ser verificados nesta coleta.")
     if coleta["aviso"]:
@@ -133,10 +137,14 @@ def executar(
     return publicacao
 
 
+def _tem_fonte_da_curadoria(empresa: dict[str, Any]) -> bool:
+    return any(f["fonte"] in (FONTE_CURADORIA, FONTE_VERIFICACAO) for f in empresa["fontes"].values())
+
+
 def resumo(publicacao: Publicacao, destino: Path) -> list[str]:
     panorama = publicacao.arquivos["panorama.json"]
     empresas = publicacao.arquivos["empresas.json"]
-    curadas = sum(1 for e in empresas if e["origem"] == "curadoria" or "links" in e["fontes"])
+    curadas = sum(1 for e in empresas if e["origem"] == "curadoria" or _tem_fonte_da_curadoria(e))
     com_tecnologias = sum(1 for e in empresas if e["tecnologias"])
     com_site = sum(1 for e in empresas if e["links"].get("site"))
     fora_do_ar = sum(1 for e in empresas if "site_fora_do_ar" in e["pendencias"])
