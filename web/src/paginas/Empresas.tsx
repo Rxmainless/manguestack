@@ -48,6 +48,7 @@ export function Empresas() {
   const completude = filtros.completude ?? '';
   const { ordenacao, direcao, visao } = ordenacaoDaUrl(parametros);
   const [busca, setBusca] = useState(filtros.busca);
+  const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const buscaAdiada = useDeferredValue(busca);
 
   const ordenadas = useMemo(
@@ -90,6 +91,7 @@ export function Empresas() {
   };
 
   const temFiltro = Boolean(busca.trim() || area || tecnologia || comVagas || completude);
+  const filtrosAtivos = [area, tecnologia, completude, comVagas].filter(Boolean).length;
 
   return (
     <section className="conteudo pagina pagina--larga">
@@ -100,7 +102,11 @@ export function Empresas() {
         MangueStack. Cada página mostra de onde veio cada informação.
       </p>
 
-      <form className="filtros" role="search" onSubmit={(evento) => evento.preventDefault()}>
+      <form
+        className={filtrosAbertos ? 'filtros filtros--abertos' : 'filtros'}
+        role="search"
+        onSubmit={(evento) => evento.preventDefault()}
+      >
         <div className="filtros__campo filtros__campo--busca">
           <label htmlFor="busca">Buscar</label>
           <input
@@ -115,53 +121,65 @@ export function Empresas() {
             }}
           />
         </div>
-        <div className="filtros__campo">
-          <label htmlFor="area">Área</label>
-          <select id="area" value={area} onChange={(evento) => atualizar({ area: evento.target.value || null })}>
-            <option value="">Todas as áreas</option>
-            {areas.map(({ area: nome, total }) => (
-              <option key={nome} value={nome}>
-                {nome} ({total})
-              </option>
-            ))}
-          </select>
+        <button
+          type="button"
+          className="filtros__alternar"
+          aria-expanded={filtrosAbertos}
+          aria-controls="filtros-extras"
+          onClick={() => setFiltrosAbertos((aberto) => !aberto)}
+        >
+          {filtrosAbertos ? 'Esconder filtros' : 'Filtrar'}
+          {filtrosAtivos > 0 && ` (${filtrosAtivos})`}
+        </button>
+        <div id="filtros-extras" className="filtros__extras">
+          <div className="filtros__campo">
+            <label htmlFor="area">Área</label>
+            <select id="area" value={area} onChange={(evento) => atualizar({ area: evento.target.value || null })}>
+              <option value="">Todas</option>
+              {areas.map(({ area: nome, total }) => (
+                <option key={nome} value={nome}>
+                  {nome} ({total})
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="filtros__campo">
+            <label htmlFor="tecnologia">Tecnologia</label>
+            <select
+              id="tecnologia"
+              value={tecnologia}
+              disabled={tecnologias.length === 0}
+              onChange={(evento) => atualizar({ tecnologia: evento.target.value || null })}
+            >
+              <option value="">Todas</option>
+              {tecnologias.map(({ tecnologia: nome, total }) => (
+                <option key={nome} value={nome}>
+                  {nome} ({total})
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="filtros__campo">
+            <label htmlFor="completude">Completude</label>
+            <select
+              id="completude"
+              value={completude}
+              onChange={(evento) => atualizar({ completude: (evento.target.value as Completude) || null })}
+            >
+              <option value="">Todas</option>
+              <option value="completas">Dados completos ({ordenadas.length - totalParciais})</option>
+              <option value="parciais">Dados parciais ({totalParciais})</option>
+            </select>
+          </div>
+          <label className="filtros__opcao">
+            <input
+              type="checkbox"
+              checked={comVagas}
+              onChange={(evento) => atualizar({ vagas: evento.target.checked ? '1' : null })}
+            />
+            Com página de vagas ({totalComVagas})
+          </label>
         </div>
-        <div className="filtros__campo">
-          <label htmlFor="tecnologia">Tecnologia</label>
-          <select
-            id="tecnologia"
-            value={tecnologia}
-            disabled={tecnologias.length === 0}
-            onChange={(evento) => atualizar({ tecnologia: evento.target.value || null })}
-          >
-            <option value="">Todas as tecnologias</option>
-            {tecnologias.map(({ tecnologia: nome, total }) => (
-              <option key={nome} value={nome}>
-                {nome} ({total})
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="filtros__campo">
-          <label htmlFor="completude">Completude</label>
-          <select
-            id="completude"
-            value={completude}
-            onChange={(evento) => atualizar({ completude: (evento.target.value as Completude) || null })}
-          >
-            <option value="">Todas</option>
-            <option value="completas">Dados completos ({ordenadas.length - totalParciais})</option>
-            <option value="parciais">Dados parciais ({totalParciais})</option>
-          </select>
-        </div>
-        <label className="filtros__opcao">
-          <input
-            type="checkbox"
-            checked={comVagas}
-            onChange={(evento) => atualizar({ vagas: evento.target.checked ? '1' : null })}
-          />
-          Com página de vagas ({totalComVagas})
-        </label>
       </form>
 
       {carregando && <ListaCarregando />}

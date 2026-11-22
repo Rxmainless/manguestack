@@ -95,6 +95,14 @@ function texto(valor: unknown): string | null {
   return typeof valor === 'string' && valor.trim() !== '' ? valor.trim() : null;
 }
 
+const LOGO_LOCAL = /^\/data\/logos\/[\w-]+\.webp$/;
+
+export function enderecoDoLogo(valor: unknown): string | null {
+  const endereco = texto(valor);
+  if (endereco && LOGO_LOCAL.test(endereco)) return endereco;
+  return linkSeguro(valor);
+}
+
 export function linkSeguro(valor: unknown): string | null {
   const endereco = texto(valor);
   if (!endereco) return null;
@@ -170,7 +178,7 @@ function lerEmpresa(valor: unknown): Empresa | null {
   return {
     id,
     nome,
-    logo: linkSeguro(r.logo),
+    logo: enderecoDoLogo(r.logo),
     descricao: texto(r.descricao) ?? '',
     areaPrincipal,
     areaSecundaria: texto(r.area_secundaria),
