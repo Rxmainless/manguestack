@@ -1,7 +1,15 @@
+- id: 1501
+  cnpj: "04.752.237/0001-80"
+  linkedin: https://www.linkedin.com/company/1616270
+
 - id: 1816
   cnpj: "38.043.411/0001-37"
   linkedin: https://www.linkedin.com/company/mexxai
   pagina_de_vagas: https://mexx.ai/trabalhe-conosco/
+
+- id: 1832
+  cnpj: "30.340.866/0001-02"
+  linkedin: https://www.linkedin.com/company/di2win
 
 - id: 1994
   linkedin: https://www.linkedin.com/company/avantiatecnologiaeseguranca
@@ -20,9 +28,18 @@
   cnpj: "54.138.304/0001-49"
   linkedin: https://www.linkedin.com/company/saudecinco
 
+- id: 2643
+  cnpj: "29.562.317/0001-01"
+
 - id: 2699
   cnpj: "10.525.441/0001-60"
   pagina_de_vagas: https://www.bisaweb.com.br/trabalhe-conosco/
+
+- id: 2726
+  cnpj: "56.844.435/0001-77"
+
+- id: 2773
+  cnpj: "51.646.410/0001-45"
 
 - id: 2862
   linkedin: https://www.linkedin.com/company/accenture
@@ -87,6 +104,9 @@
   linkedin: https://www.linkedin.com/company/sigacmtech
   pagina_de_vagas: https://cmtech.com.br/trabalhe-conosco/
 
+- id: 2925
+  cnpj: "01.077.145/0022-88"
+
 - id: 2944
   cnpj: "70.080.460/0001-52"
   linkedin: https://www.linkedin.com/company/%C3%AAnfase
@@ -103,6 +123,9 @@
   cnpj: "12.868.281/0001-88"
   linkedin: https://www.linkedin.com/company/fbr-digital
 
+- id: 2963
+  cnpj: "23.592.362/0001-14"
+
 - id: 2966
   cnpj: "20.263.110/0001-53"
   linkedin: https://www.linkedin.com/company/fsbr
@@ -110,6 +133,10 @@
 
 - id: 2973
   ocultar: pessoa_fisica
+
+- id: 2978
+  cnpj: "08.363.354/0001-02"
+  linkedin: https://www.linkedin.com/company/gw-sistemas
 
 - id: 2982
   cnpj: "07.960.929/0001-01"
@@ -123,6 +150,10 @@
   cnpj: "69.901.460/0001-97"
   linkedin: https://www.linkedin.com/company/in-forma-software
   pagina_de_vagas: https://www.informa.com.br/trabalhe-conosco/
+
+- id: 2994
+  cnpj: "10.667.467/0001-43"
+  linkedin: https://www.linkedin.com/company/informata-consultoria-de-dados-ltda
 
 - id: 3007
   cnpj: "22.535.786/0001-84"
@@ -139,6 +170,16 @@
 - id: 3011
   ocultar: cnpj_baixado
 
+- id: 3015
+  cnpj: "10.951.376/0001-35"
+  linkedin: https://www.linkedin.com/company/kuriertecnologia
+  pagina_de_vagas: https://kurier.vagas.solides.com.br/
+
+- id: 3018
+  cnpj: "19.877.300/0001-81"
+  linkedin: https://www.linkedin.com/company/lanlink-inform-tica-ltda-
+  pagina_de_vagas: https://vempralanlink.gupy.io/
+
 - id: 3032
   cnpj: "37.037.799/0001-09"
   linkedin: https://www.linkedin.com/company/mesatech
@@ -146,6 +187,16 @@
 - id: 3037
   cnpj: "06.190.779/0001-31"
   linkedin: https://www.linkedin.com/company/mobilicidade
+
+- id: 3041
+  cnpj: "28.861.061/0001-62"
+  linkedin: https://www.linkedin.com/company/moodar
+
+- id: 3042
+  cnpj: "05.808.812/0001-81"
+
+- id: 3045
+  cnpj: "09.288.681/0001-00"
 
 - id: 3050
   cnpj: "04.203.075/0001-20"
@@ -168,6 +219,14 @@
   cnpj: "40.849.143/0001-97"
   linkedin: https://www.linkedin.com/company/pronet-tecnologia-e-engenharia
 
+- id: 3080
+  cnpj: "39.920.490/0001-80"
+
+- id: 3081
+  cnpj: "31.896.969/0001-16"
+  linkedin: https://www.linkedin.com/company/recrut-ai
+  pagina_de_vagas: https://vempra.jobs.recrut.ai/
+
 - id: 3091
   cnpj: "03.914.917/0001-90"
   linkedin: https://www.linkedin.com/company/segsat
@@ -179,6 +238,9 @@
 - id: 3097
   cnpj: "52.179.945/0001-16"
   linkedin: https://www.linkedin.com/company/socontec
+
+- id: 3111
+  cnpj: "60.913.053/0001-25"
 
 - id: 3113
   cnpj: "58.519.081/0001-10"
@@ -193,6 +255,20 @@
   linkedin: https://www.linkedin.com/company/totvs
   pagina_de_vagas: https://www.totvs.com/trabalhe-conosco/
 
+- id: 3128
+  cnpj: "11.844.663/0001-09"
+  linkedin: https://www.linkedin.com/company/umtelecom
+  pagina_de_vagas: https://umtelecom.gupy.io/
+
+- id: 3132
+  cnpj: "07.774.077/0001-68"
+  linkedin: https://www.linkedin.com/company/verdanatech
+  pagina_de_vagas: https://verdanatech.com/trabalhe-conosco/
+
+- id: 3137
+  cnpj: "08.076.873/0001-90"
+  linkedin: https://www.linkedin.com/company/vr-software
+
 - id: 3144
   cnpj: "46.009.161/0001-47"
   linkedin: https://www.linkedin.com/company/yolocoliving
@@ -206,13 +282,70 @@
   linkedin: https://www.linkedin.com/company/zhaz
   pagina_de_vagas: https://www.zhaz.com.br/trabalhe-conosco
 
+- id: 3156
+  cnpj: "11.384.036/0001-32"
+
 - id: 3158
   cnpj: "07.094.346/0001-45"
   linkedin: https://www.linkedin.com/company/g4fbr
   pagina_de_vagas: https://g4f.com.br/carreiras/
 
+- id: 3159
+  cnpj: "15.464.263/0001-29"
+
+- id: 3160
+  cnpj: "07.237.373/0001-20"
+  linkedin: https://www.linkedin.com/company/bancodonordeste
+
+- id: 3162
+  cnpj: "60.293.159/0001-73"
+  linkedin: https://www.linkedin.com/company/meuscottclub
+
+- id: 3448
+  cnpj: "02.877.566/0001-21"
+  linkedin: https://www.linkedin.com/company/ibrowse-consultoria-e-inform-tica
+  pagina_de_vagas: https://www.ibrowse.com.br/vagas/
+
+- id: 3689
+  cnpj: "65.790.812/0001-23"
+
+- id: 3826
+  cnpj: "65.889.169/0001-90"
+
 - id: 3946
   ocultar: pessoa_fisica
 
+- id: 3974
+  cnpj: "23.565.630/0001-09"
+
 - id: 3975
   ocultar: pessoa_fisica
+
+- id: 3976
+  cnpj: "58.224.506/0001-64"
+  linkedin: https://www.linkedin.com/company/justlegaltech
+
+- id: 4054
+  linkedin: https://www.linkedin.com/company/1wokibi
+
+- id: 4055
+  cnpj: "67.912.906/0001-53"
+
+- id: 4060
+  cnpj: "67.842.432/0001-10"
+
+- id: 4222
+  cnpj: "67.730.688/0001-36"
+
+- id: 4321
+  cnpj: "36.226.284/0001-86"
+  linkedin: https://www.linkedin.com/company/proposito-digital
+
+- id: 4337
+  cnpj: "52.085.997/0001-23"
+
+- id: 4380
+  cnpj: "69.094.907/0001-63"
+
+- id: 4388
+  cnpj: "41.829.872/0001-44"
