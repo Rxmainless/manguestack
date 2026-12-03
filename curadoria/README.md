@@ -61,20 +61,36 @@ O que a ferramenta faz sozinha:
 
 O que fica com quem revisa: confirmar que o CNPJ é da empresa, que o LinkedIn é a página oficial e que a página de vagas é da própria empresa. Cada lote, de 20 a 50 empresas, entra por PR.
 
-## Curadoria semanal
+## Curadoria automática
 
-Toda segunda, o workflow de publicação roda `manguestack-sugerir --aplicar --lote 50` sobre as empresas publicadas no site:
+Toda segunda, o workflow de publicação roda `manguestack-curar` (Proposta 002). Para cada empresa do diretório com algum campo faltando, ele lê o site oficial e decide **cada campo sozinho**:
 
-1. Sugestões **prontas** (CNPJ ativo, razão social igual ao nome da empresa e nada a conferir) são acrescentadas no fim de `empresas.yaml` e vão direto para a `main`, num commit do `github-actions[bot]`. A coleta da mesma execução já as publica.
-2. As demais vão para o PR **Curadoria: sugestões da semana para revisão**, no ramo `curadoria/revisao`, com o relatório no corpo. Confira cada linha, corrija ou apague o que estiver errado e faça o merge.
-3. Enquanto esse PR estiver aberto, as novas sugestões para revisão esperam. As prontas continuam entrando toda semana.
+| Campo | Aprovado quando | Na dúvida |
+|---|---|---|
+| LinkedIn | O endereço `/company/` cita uma palavra marcante do nome da empresa e é o único assim | Omite |
+| Página de vagas | Responde e fica no domínio da empresa, ou numa plataforma conhecida (Gupy, Solides…) com o nome da empresa | Omite |
+| CNPJ | Ativo, não é MEI nem empresário individual, razão social ou nome fantasia confere, e não pertence a outra empresa | Omite |
 
-Cada entrada só é incluída se `empresas.yaml` continuar passando em todas as regras acima. Uma pronta que quebre alguma regra (CNPJ repetido, link sem `https://`) cai na revisão com o motivo.
+Antes de procurar, ele descarta os links de crédito de terceiros ("desenvolvido por Agência X") e respeita o `robots.txt` de cada site. Campos omitidos são procurados de novo na semana seguinte.
 
-**Para recusar uma sugestão** (no PR ou uma que entrou automaticamente e estava errada), apague a entrada de `empresas.yaml` e ponha o id em [`ignorar.yaml`](ignorar.yaml). Sem isso, ela volta a ser sugerida na semana seguinte.
+### Três arquivos
 
-Para rodar o mesmo processo localmente, sem commit nem PR:
+| Arquivo | Quem escreve | Para quê |
+|---|---|---|
+| `empresas.yaml` | Pessoas, por PR | Correções, empresas `md-`, ocultações. **Sempre vence** o que o bot encontrou |
+| `automatica.yaml` | Só o bot | O que as regras aprovaram, com a data da verificação. Não edite à mão |
+| `ignorar.yaml` | Pessoas, por PR | O que o bot não deve preencher |
+
+- **O bot errou um campo?** Escreva o valor certo em `empresas.yaml`, que vence. Na execução seguinte o bot tira o campo dele do arquivo.
+- **O bot não deve preencher algo?** Ponha em `ignorar.yaml` o id (empresa toda) ou `{id, campos: [linkedin]}` (só alguns campos).
+- **Desfazer uma semana inteira:** `git revert` do commit `chore(curadoria): curadoria automática da semana`.
+
+Na página da empresa, os links do bot aparecem como "Site oficial da empresa (verificação automática)" e os da curadoria como "Curadoria MangueStack".
+
+Para rodar localmente (grava só `automatica.yaml`), na pasta `etl`, depois de uma coleta:
 
 ```
-.venv\Scripts\manguestack-sugerir.exe --aplicar --lote 50
+.venv\Scripts\manguestack-curar.exe
 ```
+
+A ferramenta `manguestack-sugerir`, descrita acima, continua disponível para montar lotes revisados à mão.

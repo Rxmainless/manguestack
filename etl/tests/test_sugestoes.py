@@ -1,24 +1,15 @@
-import json
-from pathlib import Path
 from typing import Any
 
-import pytest
 import yaml
 
 from manguestack_etl import config
-from manguestack_etl import sugestoes as sugestoes_mod
 from manguestack_etl.curadoria import validar_curadoria
-from manguestack_etl.erros import ErroCuradoria
 from manguestack_etl.sugestoes import (
-    AvaliacaoCnpj,
     Pagina,
-    Sugestao,
     avaliar_cnpj,
     extrair_sinais,
-    ler_ignoradas,
     nomes_conferem,
     relatorio_das_sugestoes,
-    separar,
     sugerir,
     yaml_das_sugestoes,
 )
@@ -160,111 +151,3 @@ def test_relatorio_aponta_o_que_conferir_sem_nome_de_pessoa(cliente: ClienteFals
     assert "mais de um LinkedIn" in relatorio
     assert "Pessoa Fictícia" not in relatorio
     assert yaml_das_sugestoes(sugestoes) == ""
-
-
-def _avaliada(id_: int, nome: str, cnpj: str, *, confere: bool = True, **campos: Any) -> Sugestao:
-    avaliacao = AvaliacaoCnpj(cnpj, True, "ativa", nome.upper(), confere)
-    return Sugestao(id=id_, nome=nome, site="https://x.test", site_responde=True, cnpj=avaliacao, **campos)
-
-
-CURADORIA = """# comentário que precisa ficar
-- id: 10
-  cnpj: "11.222.333/0001-81"
-  linkedin: https://www.linkedin.com/company/dez
-"""
-
-
-def test_separa_prontas_das_que_precisam_de_revisao() -> None:
-    pronta = _avaliada(1, "Alfa", CNPJ_B, linkedin="https://www.linkedin.com/company/alfa")
-    nome_diferente = _avaliada(2, "Beta", "33444555000181", confere=False)
-    dois_linkedins = _avaliada(
-        3, "Gama", "44555666000181", linkedin_opcoes=("https://a.test", "https://b.test")
-    )
-
-    separacao = separar(CURADORIA, [dois_linkedins, nome_diferente, pronta])
-
-    assert [s.id for s in separacao.prontas] == [1]
-    assert [s.id for s in separacao.revisar] == [2, 3]
-    assert separacao.curadoria.startswith(CURADORIA.rstrip())
-    assert [e.id for e in validar_curadoria(yaml.safe_load(separacao.curadoria))] == [10, 1]
-    assert [e.id for e in validar_curadoria(yaml.safe_load(separacao.com_revisao))] == [10, 1, 2, 3]
-
-
-def test_pronta_que_quebra_a_curadoria_vai_para_revisao_com_o_motivo() -> None:
-    cnpj_repetido = _avaliada(1, "Alfa", CNPJ_A)
-    vagas_sem_https = _avaliada(2, "Beta", CNPJ_B, vagas="http://beta.test/vagas", vagas_responde=True)
-
-    separacao = separar(CURADORIA, [cnpj_repetido, vagas_sem_https])
-
-    assert separacao.prontas == []
-    assert separacao.curadoria == CURADORIA
-    assert separacao.com_revisao == CURADORIA
-    for s in separacao.revisar:
-        assert any("não passou nas regras" in a for a in s.conferir)
-
-
-def test_sem_sugestoes_nada_muda() -> None:
-    separacao = separar(CURADORIA, [])
-    assert separacao.curadoria == separacao.com_revisao == CURADORIA
-
-
-def test_le_os_ids_ignorados(tmp_path: Path) -> None:
-    arquivo = tmp_path / "ignorar.yaml"
-    assert ler_ignoradas(arquivo) == set()
-    arquivo.write_text("[]\n", encoding="utf-8")
-    assert ler_ignoradas(arquivo) == set()
-    arquivo.write_text("- 12\n- md-001\n", encoding="utf-8")
-    assert ler_ignoradas(arquivo) == {"12", "md-001"}
-    arquivo.write_text("- id: 12\n", encoding="utf-8")
-    with pytest.raises(ErroCuradoria):
-        ler_ignoradas(arquivo)
-
-
-def test_aplicar_grava_prontas_e_prepara_o_pr(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, cliente: ClienteFalso
-) -> None:
-    cliente.cnpjs[CNPJ_A] = resposta_brasilapi(razao_social="EMPRESA A TECNOLOGIA LTDA")
-    cliente.cnpjs[CNPJ_B] = resposta_brasilapi(razao_social="VIACAO PROGRESSO LTDA")
-    paginas = {
-        "https://empresa-a.com.br": Pagina("https://empresa-a.com.br/", 200, HTML_COMPLETO),
-        "https://empresa-a.gupy.io/": Pagina("https://empresa-a.gupy.io/", 200, ""),
-        "https://b.test": Pagina("https://b.test/", 200, "CNPJ 22.333.444/0001-81"),
-        "https://ignorada.test": Pagina("https://ignorada.test/", 200, HTML_COMPLETO),
-    }
-    monkeypatch.setattr(sugestoes_mod, "ler_pagina", paginas.get)
-    monkeypatch.setattr(sugestoes_mod, "ClienteRequests", lambda: cliente)
-    monkeypatch.setattr("time.sleep", lambda _: None)
-    empresas = tmp_path / "empresas.json"
-    empresas.write_text(
-        json.dumps(
-            [
-                empresa(1, "Empresa A", "https://empresa-a.com.br"),
-                empresa(2, "Borabus", "https://b.test"),
-                empresa(3, "Ignorada", "https://ignorada.test"),
-            ]
-        ),
-        encoding="utf-8",
-    )
-    curadoria = tmp_path / "curadoria.yaml"
-    curadoria.write_text("- id: 9\n  linkedin: https://www.linkedin.com/company/nove\n", encoding="utf-8")
-    ignorar = tmp_path / "ignorar.yaml"
-    ignorar.write_text("- 3\n", encoding="utf-8")
-    saida = tmp_path / "saida"
-
-    codigo = sugestoes_mod.main(
-        [
-            "--empresas", str(empresas),
-            "--curadoria", str(curadoria),
-            "--ignorar", str(ignorar),
-            "--saida", str(saida),
-            "--aplicar",
-        ]
-    )  # fmt: skip
-
-    assert codigo == 0
-    assert [e.id for e in validar_curadoria(yaml.safe_load(curadoria.read_text("utf-8")))] == [9, 1]
-    revisao = validar_curadoria(yaml.safe_load((saida / "empresas-com-revisao.yaml").read_text("utf-8")))
-    assert [e.id for e in revisao] == [9, 1, 2]
-    relatorio = (saida / "sugestoes.md").read_text("utf-8")
-    assert "Borabus" in relatorio and "Empresa A" not in relatorio
-    assert "**1** empresas incluídas" in (saida / "resumo.md").read_text("utf-8")

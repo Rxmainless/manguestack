@@ -25,16 +25,12 @@ env:
 
 jobs:
   curadoria:
-    name: Curadoria semanal
+    name: Curadoria automática
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: write
-      pull-requests: write
-    env:
-      RAMO_REVISAO: curadoria/revisao
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -60,48 +56,26 @@ jobs:
             echo "::warning::Não foi possível baixar $site/data/empresas.json; a curadoria fica para a próxima semana."
           fi
 
-      - name: Sugerir e incluir as empresas prontas
+      - name: Descobrir, decidir e registrar
         if: steps.empresas.outputs.ok == 'true'
         working-directory: etl
         run: |
-          manguestack-sugerir --aplicar --lote 50 --empresas "$RUNNER_TEMP/empresas.json"
-          cat ../curadoria/sugestoes/resumo.md >> "$GITHUB_STEP_SUMMARY"
+          manguestack-curar --empresas "$RUNNER_TEMP/empresas.json" --resumo "$RUNNER_TEMP/resumo.md"
+          cat "$RUNNER_TEMP/resumo.md" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Publicar na main as empresas prontas
+      - name: Gravar na main o que o bot aprovou
         if: steps.empresas.outputs.ok == 'true'
         run: |
-          if git diff --quiet -- curadoria/empresas.yaml; then
-            echo "Nenhuma empresa pronta nesta semana."
+          if git diff --quiet -- curadoria/automatica.yaml; then
+            echo "Nenhum campo novo nesta semana."
             exit 0
           fi
-          prontas=$(git diff -U0 -- curadoria/empresas.yaml | grep -c '^+- id:' || true)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add curadoria/empresas.yaml
-          git commit --quiet --file - <<MENSAGEM
-          feat(curadoria): $prontas empresas verificadas automaticamente
-
-          CNPJ ativo, razão social igual ao nome e nada a conferir.
-          Gerado pela curadoria semanal.
-          MENSAGEM
+          git add curadoria/automatica.yaml
+          { echo "chore(curadoria): curadoria automática da semana"; echo; grep '^- ' "$RUNNER_TEMP/resumo.md"; } > "$RUNNER_TEMP/mensagem.txt"
+          git commit --quiet --file "$RUNNER_TEMP/mensagem.txt"
           git push origin "HEAD:${GITHUB_REF_NAME}"
-
-      - name: Abrir o PR de revisão
-        if: steps.empresas.outputs.ok == 'true' && hashFiles('curadoria/sugestoes/empresas-com-revisao.yaml') != ''
-        run: |
-          abertos=$(gh pr list --head "$RAMO_REVISAO" --state open --json number --jq length)
-          if [ "$abertos" != "0" ]; then
-            echo "Já há um PR de revisão aberto; as novas sugestões esperam ele ser fechado." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          git switch --create "$RAMO_REVISAO"
-          cp curadoria/sugestoes/empresas-com-revisao.yaml curadoria/empresas.yaml
-          git add curadoria/empresas.yaml
-          git commit --quiet --message "feat(curadoria): sugestões da semana para revisão"
-          git push --force origin "$RAMO_REVISAO"
-          if ! gh pr create --base "$GITHUB_REF_NAME" --head "$RAMO_REVISAO"             --title "Curadoria: sugestões da semana para revisão"             --body-file curadoria/sugestoes/sugestoes.md; then
-            echo "::warning::O ramo $RAMO_REVISAO foi enviado, mas o PR não pôde ser aberto. Ative 'Allow GitHub Actions to create and approve pull requests' em Settings → Actions → General."
-          fi
 
   publicar:
     name: Coletar, construir e publicar

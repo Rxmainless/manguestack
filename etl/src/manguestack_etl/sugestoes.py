@@ -14,12 +14,11 @@ from typing import Any
 from urllib.parse import urljoin, urlparse
 
 import requests
-import yaml
 
 from . import config
 from .cliente_http import ClienteHttp, ClienteRequests
-from .curadoria import cnpj_valido, ler_curadoria, normalizar_cnpj, validar_curadoria
-from .erros import ErroCuradoria, ErroFonte, ErroPipeline
+from .curadoria import cnpj_valido, ler_curadoria, normalizar_cnpj
+from .erros import ErroFonte, ErroPipeline
 
 _LINKEDIN = re.compile(r"https?://(?:[a-z]{2,3}\.)?linkedin\.com/company/([A-Za-z0-9_\-%.]+)", re.IGNORECASE)
 _CNPJ_FORMATADO = re.compile(r"\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b")
@@ -108,12 +107,6 @@ class Sugestao:
     vagas_responde: bool = False
     cnpj: AvaliacaoCnpj | None = None
     cnpjs_descartados: list[AvaliacaoCnpj] = field(default_factory=list)
-    avisos: list[str] = field(default_factory=list)
-
-    @property
-    def pronta(self) -> bool:
-        """CNPJ ativo, razão social igual ao nome e nada a conferir: pode entrar sem revisão."""
-        return self.cnpj is not None and self.cnpj.nome_confere and not self.conferir
 
     @property
     def pontos(self) -> int:
@@ -130,18 +123,7 @@ class Sugestao:
         if self.vagas and not self.vagas_responde:
             itens.append("página de vagas não respondeu")
         itens.extend(f"CNPJ descartado: {d.motivo}" for d in self.cnpjs_descartados)
-        itens.extend(self.avisos)
         return itens
-
-
-@dataclass(frozen=True, slots=True)
-class Separacao:
-    curadoria: str
-    """Curadoria com as sugestões prontas já incluídas."""
-    com_revisao: str
-    """Curadoria com as prontas e as que precisam de revisão, para o PR."""
-    prontas: list[Sugestao]
-    revisar: list[Sugestao]
 
 
 def normalizar_texto(valor: str) -> str:
@@ -208,131 +190,28 @@ def ordenar_candidatas(sugestoes: Iterable[Sugestao]) -> list[Sugestao]:
 
 
 def yaml_das_sugestoes(sugestoes: Sequence[Sugestao]) -> str:
-    blocos = [b for s in sorted(sugestoes, key=lambda s: str(s.id)) if (b := _bloco_yaml(s))]
-    return "\n".join(blocos)
-
-
-def _bloco_yaml(s: Sugestao) -> str:
-    if not (s.cnpj or s.linkedin or (s.vagas and s.vagas_responde)):
-        return ""
-    linhas = [f"- id: {s.id}"]
-    if s.cnpj:
-        linhas.append(f'  cnpj: "{_formatar_cnpj(s.cnpj.cnpj)}"')
-    if s.linkedin:
-        linhas.append(f"  linkedin: {s.linkedin}")
-    if s.vagas and s.vagas_responde:
-        linhas.append(f"  pagina_de_vagas: {s.vagas}")
-    return "\n".join(linhas) + "\n"
-
-
-def _juntar(texto: str, bloco: str) -> str:
-    base = texto.rstrip()
-    return f"{base}\n\n{bloco}" if base else bloco
-
-
-def _cabe_na_curadoria(texto: str) -> str | None:
-    """Devolve o problema que impede o texto de ser uma curadoria válida, ou None."""
-    try:
-        validar_curadoria(yaml.safe_load(texto))
-    except (ErroCuradoria, yaml.YAMLError) as erro:
-        return str(erro).splitlines()[-1].removeprefix("- ")
-    return None
-
-
-def separar(texto_da_curadoria: str, sugestoes: Sequence[Sugestao]) -> Separacao:
-    """Inclui na curadoria as sugestões prontas e prepara as demais para revisão.
-
-    Cada bloco só entra se a curadoria continuar válida com ele (CNPJ repetido, link sem
-    https e afins vão para revisão com o motivo). O texto original é preservado e as
-    entradas novas vão no fim, uma a uma.
-    """
-    curadoria = texto_da_curadoria
-    prontas: list[Sugestao] = []
-    revisar: list[Sugestao] = []
+    linhas: list[str] = []
     for s in sorted(sugestoes, key=lambda s: str(s.id)):
-        if not s.pronta:
-            revisar.append(s)
+        if not (s.cnpj or s.linkedin or (s.vagas and s.vagas_responde)):
             continue
-        candidata = _juntar(curadoria, _bloco_yaml(s))
-        problema = _cabe_na_curadoria(candidata)
-        if problema:
-            s.avisos.append(f"não passou nas regras da curadoria: {problema}")
-            revisar.append(s)
-        else:
-            curadoria = candidata
-            prontas.append(s)
-
-    com_revisao = curadoria
-    for s in revisar:
-        bloco = _bloco_yaml(s)
-        if not bloco:
-            continue
-        candidata = _juntar(com_revisao, bloco)
-        problema = _cabe_na_curadoria(candidata)
-        if problema:
-            if not any(a.startswith("não passou") for a in s.avisos):
-                s.avisos.append(f"ficou fora do PR, corrija à mão: {problema}")
-        else:
-            com_revisao = candidata
-    return Separacao(curadoria, com_revisao, prontas, revisar)
+        linhas.append(f"- id: {s.id}")
+        if s.cnpj:
+            linhas.append(f'  cnpj: "{_formatar_cnpj(s.cnpj.cnpj)}"')
+        if s.linkedin:
+            linhas.append(f"  linkedin: {s.linkedin}")
+        if s.vagas and s.vagas_responde:
+            linhas.append(f"  pagina_de_vagas: {s.vagas}")
+        linhas.append("")
+    return "\n".join(linhas).rstrip() + "\n" if linhas else ""
 
 
-def ler_ignoradas(caminho: Path) -> set[str]:
-    """Ids que a curadoria semanal não deve sugerir de novo (sugestões recusadas na revisão)."""
-    if not caminho.exists():
-        return set()
-    try:
-        conteudo = yaml.safe_load(caminho.read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError) as erro:
-        raise ErroCuradoria(f"Não foi possível ler {caminho}: {erro}") from erro
-    if conteudo is None:
-        return set()
-    if not isinstance(conteudo, list) or not all(
-        isinstance(i, int | str) and not isinstance(i, bool) for i in conteudo
-    ):
-        raise ErroCuradoria(f"{caminho} precisa ser uma lista de ids.")
-    return {str(i) for i in conteudo}
-
-
-def resumo_da_separacao(separacao: Separacao, gerado_em: str) -> str:
-    linhas = [
-        f"## Curadoria semanal · {gerado_em}",
-        "",
-        f"- **{len(separacao.prontas)}** empresas incluídas automaticamente "
-        "(CNPJ ativo, razão social igual ao nome e nada a conferir)",
-        f"- **{len(separacao.revisar)}** sugestões aguardando revisão",
-    ]
-    if separacao.prontas:
-        linhas += ["", "| id | Empresa | Razão social | LinkedIn | Vagas |", "|---|---|---|---|---|"]
-        for s in separacao.prontas:
-            razao = s.cnpj.razao_social or "" if s.cnpj else ""
-            vagas = s.vagas if s.vagas and s.vagas_responde else ""
-            celulas = [str(s.id), _celula(s.nome), _celula(razao), s.linkedin or "", vagas]
-            linhas.append("| " + " | ".join(celulas) + " |")
-    return "\n".join(linhas) + "\n"
-
-
-def relatorio_das_sugestoes(
-    sugestoes: Sequence[Sugestao], gerado_em: str, *, para_pull_request: bool = False
-) -> str:
-    if para_pull_request:
-        instrucoes = [
-            "Estas sugestões já estão em `curadoria/empresas.yaml` neste PR.",
-            "Confira cada linha no site da empresa: o CNPJ é dela, o LinkedIn é a página oficial",
-            "e a página de vagas é da própria empresa. Corrija ou apague o que estiver errado",
-            "e, para não receber a mesma sugestão de novo, ponha o id em `curadoria/ignorar.yaml`.",
-            "Ao fazer o merge, o site é publicado com as mudanças.",
-        ]
-    else:
-        instrucoes = [
-            "Revise cada linha antes de copiar o trecho de `sugestoes.yaml` para `curadoria/empresas.yaml`.",
-            "Confira no site da empresa se o LinkedIn é a página oficial",
-            "e se a página de vagas é da própria empresa.",
-        ]
+def relatorio_das_sugestoes(sugestoes: Sequence[Sugestao], gerado_em: str) -> str:
     linhas = [
         f"# Sugestões de curadoria · {gerado_em}",
         "",
-        *instrucoes,
+        "Revise cada linha antes de copiar o trecho de `sugestoes.yaml` para `curadoria/empresas.yaml`.",
+        "Confira no site da empresa se o LinkedIn é a página oficial",
+        "e se a página de vagas é da própria empresa.",
         "",
         "| id | Empresa | LinkedIn | Vagas | CNPJ | Razão social | Conferir |",
         "|---|---|---|---|---|---|---|",
@@ -426,7 +305,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         empresas = json.loads(argumentos.empresas.read_text(encoding="utf-8"))
         curadoria = ler_curadoria(argumentos.curadoria)
-        ignoradas = ler_ignoradas(argumentos.ignorar)
     except (OSError, json.JSONDecodeError, ErroPipeline) as erro:
         print(f"Não foi possível começar: {erro}", file=sys.stderr)
         return 1
@@ -434,41 +312,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("O arquivo de empresas precisa ser uma lista.", file=sys.stderr)
         return 1
 
-    ja_curadas = {str(e.id) for e in curadoria} | ignoradas
-    pendentes = sum(1 for e in empresas if str(e.get("id")) not in ja_curadas)
-    print(f"Varrendo os sites das empresas ainda sem curadoria ({pendentes})...")
-    sugestoes = sugerir(empresas, ja_curadas, argumentos.lote, ClienteRequests(), ler_pagina, time.sleep)
+    ja_curadas = {str(e.id) for e in curadoria}
+    print(f"Varrendo os sites das empresas ainda sem curadoria ({len(empresas) - len(ja_curadas)})...")
+    sugestoes = sugerir(empresas, ja_curadas, argumentos.lote, ClienteRequests())
 
     argumentos.saida.mkdir(parents=True, exist_ok=True)
     hoje = datetime.now(UTC).date().isoformat()
-    if argumentos.aplicar:
-        return _aplicar(argumentos, sugestoes, hoje)
-
     (argumentos.saida / "sugestoes.yaml").write_text(yaml_das_sugestoes(sugestoes), encoding="utf-8")
     (argumentos.saida / "sugestoes.md").write_text(relatorio_das_sugestoes(sugestoes, hoje), encoding="utf-8")
-    prontas = sum(1 for s in sugestoes if s.pronta)
+    prontas = sum(1 for s in sugestoes if s.cnpj and s.cnpj.nome_confere and not s.conferir)
     print(f"{len(sugestoes)} sugestões, {prontas} sem pontos a conferir.")
     print(f"Revise {argumentos.saida / 'sugestoes.md'} e copie o que aprovar de sugestoes.yaml.")
-    return 0
-
-
-def _aplicar(argumentos: argparse.Namespace, sugestoes: Sequence[Sugestao], hoje: str) -> int:
-    """Grava as prontas na curadoria e prepara, em `saida`, o material do PR de revisão."""
-    texto = argumentos.curadoria.read_text(encoding="utf-8")
-    separacao = separar(texto, sugestoes)
-    if separacao.prontas:
-        argumentos.curadoria.write_text(separacao.curadoria, encoding="utf-8")
-
-    saida: Path = argumentos.saida
-    revisao = saida / "empresas-com-revisao.yaml"
-    if separacao.com_revisao != separacao.curadoria:
-        revisao.write_text(separacao.com_revisao, encoding="utf-8")
-    else:
-        revisao.unlink(missing_ok=True)
-    relatorio = relatorio_das_sugestoes(separacao.revisar, hoje, para_pull_request=True)
-    (saida / "sugestoes.md").write_text(relatorio, encoding="utf-8")
-    (saida / "resumo.md").write_text(resumo_da_separacao(separacao, hoje), encoding="utf-8")
-    print(f"{len(separacao.prontas)} incluídas na curadoria, {len(separacao.revisar)} para revisão.")
     return 0
 
 
@@ -478,12 +332,6 @@ def _argumentos() -> argparse.ArgumentParser:
     parser.add_argument("--curadoria", type=Path, default=Path(config.CURADORIA_PADRAO))
     parser.add_argument("--lote", type=int, default=30, choices=range(1, 51), metavar="1-50")
     parser.add_argument("--saida", type=Path, default=Path("../curadoria/sugestoes"))
-    parser.add_argument("--ignorar", type=Path, default=Path("../curadoria/ignorar.yaml"))
-    parser.add_argument(
-        "--aplicar",
-        action="store_true",
-        help="grava as sugestões prontas na curadoria e prepara as demais para um PR de revisão",
-    )
     return parser
 
 

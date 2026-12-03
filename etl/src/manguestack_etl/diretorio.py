@@ -10,6 +10,7 @@ from .transformacao import sem_contatos
 from .verificacao import Verificacao
 
 FONTE_CURADORIA = "Curadoria MangueStack"
+FONTE_AUTOMATICA = "Site oficial da empresa (verificação automática)"
 FONTE_VERIFICACAO = "BrasilAPI (dados da Receita Federal)"
 
 
@@ -26,6 +27,7 @@ def montar_diretorio(
     verificacoes: Mapping[str, Verificacao],
     hoje: str,
     ocultar_cnpjs: Mapping[str, str] | None = None,
+    origem_bot: Mapping[str, set[str]] | None = None,
 ) -> Diretorio:
     ids_no_diretorio = {ficha["id"] for ficha in fichas}
     avisos = [
@@ -36,6 +38,7 @@ def montar_diretorio(
 
     por_id = {entrada.id: entrada for entrada in curadoria}
     bloqueados = ocultar_cnpjs or {}
+    do_bot = origem_bot or {}
     ocultadas: Counter[str] = Counter()
 
     def motivo(entrada: EntradaCuradoria | None) -> str | None:
@@ -49,7 +52,8 @@ def montar_diretorio(
         if razao := motivo(entrada):
             ocultadas[razao] += 1
             continue
-        empresas.append(_completar(ficha, entrada, verificacoes, hoje))
+        automaticos = do_bot.get(str(ficha["id"]), set())
+        empresas.append(_completar(ficha, entrada, verificacoes, hoje, automaticos))
     proprias = sorted((e for e in curadoria if e.fora_do_diretorio), key=lambda e: str(e.id))
     for entrada in proprias:
         if razao := motivo(entrada):
@@ -81,6 +85,7 @@ def _completar(
     entrada: EntradaCuradoria | None,
     verificacoes: Mapping[str, Verificacao],
     hoje: str,
+    automaticos: set[str] | frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
     fontes = dict(ficha["fontes"])
     links: dict[str, str] = dict(ficha.get("links", {}))
@@ -93,10 +98,13 @@ def _completar(
             ("vagas", entrada.pagina_de_vagas),
         )
         curados = {chave: valor for chave, valor in candidatos if valor}
-        if curados:
+        do_bot = {"vagas" if c == "pagina_de_vagas" else c for c in automaticos}
+        if any(chave not in do_bot for chave in curados):
             fontes["links"] = {"fonte": FONTE_CURADORIA, "data": hoje}
-            if "site" in curados:
-                fontes.pop("site", None)
+        if any(chave in do_bot for chave in curados):
+            fontes["links_automaticos"] = {"fonte": FONTE_AUTOMATICA, "data": hoje}
+        if "site" in curados:
+            fontes.pop("site", None)
         links.update(curados)
         encontrada = verificacoes.get(entrada.cnpj) if entrada.cnpj else None
         if encontrada is not None:
@@ -138,7 +146,7 @@ def aplicar_pendencias(
                     pendencias.append(PENDENCIA_SITE_SEM_HTTPS)
         if not empresa["tecnologias"]:
             pendencias.append(PENDENCIA_SEM_TECNOLOGIAS)
-        if "links" not in fontes:
+        if "links" not in fontes and "links_automaticos" not in fontes:
             pendencias.append(PENDENCIA_LINKS_NAO_REVISADOS)
         elif not (links.get("linkedin") or links.get("vagas")):
             pendencias.append(PENDENCIA_SEM_LINK_DIRETO)
