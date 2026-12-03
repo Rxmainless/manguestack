@@ -215,8 +215,8 @@ def ler_registradas(caminho: Path) -> list[Registrada]:
             raise ErroCuradoria(f"{rotulo}: id precisa ter o formato rg-0001.")
         cnpj = normalizar_cnpj(str(item.get("cnpj") or ""))
         nome = str(item.get("nome") or "").strip()
-        if not cnpj_valido(cnpj) or not nome or nome_de_pessoa(nome):
-            raise ErroCuradoria(f"{rotulo}: CNPJ inválido ou nome ausente ou com nome de pessoa.")
+        if not cnpj_valido(cnpj) or not nome:
+            raise ErroCuradoria(f"{rotulo}: CNPJ inválido ou nome ausente.")
         abertura = item.get("abertura")
         registradas.append(
             Registrada(
@@ -303,7 +303,9 @@ def escolher_lote(
     for cnpj in candidatos:
         chave = codigo(cnpj, segredo)
         if (r := por_cnpj.get(cnpj)) is not None:
-            if r.ativa and r.verificado_em <= limite_registrada:
+            if r.ativa and nome_de_pessoa(r.nome):
+                vencidos.append(("", cnpj))  # o filtro de nomes cresceu: reavaliar logo
+            elif r.ativa and r.verificado_em <= limite_registrada:
                 vencidos.append((r.verificado_em, cnpj))
         elif chave in recusadas:
             if recusadas[chave] <= limite_recusada:
@@ -486,8 +488,13 @@ def ficha_registrada(registrada: Registrada) -> dict[str, Any]:
 
 
 def publicaveis(registradas: Sequence[Registrada], ignoradas: Iterable[str]) -> list[Registrada]:
+    """Ativas, fora de ignorar.yaml e com nome que ainda passa no filtro de pessoas.
+
+    O filtro de nomes cresce com o tempo; quem foi aprovada antes de uma palavra entrar na lista
+    sai do site na hora, sem travar a publicação, e é reavaliada na próxima conferência.
+    """
     fora = set(ignoradas)
-    return [r for r in registradas if r.ativa and r.id not in fora]
+    return [r for r in registradas if r.ativa and r.id not in fora and not nome_de_pessoa(r.nome)]
 
 
 # ---------------------------------------------------------------------------
