@@ -4,6 +4,7 @@ import { Logo } from './Logo';
 
 const LINKS = [
   { para: '/empresas', rotulo: 'Empresas' },
+  { para: '/novidades', rotulo: 'Novidades' },
   { para: '/sobre', rotulo: 'Sobre' },
 ];
 

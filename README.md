@@ -78,6 +78,13 @@ A variável `RAMO_PUBLICACAO` define o endereço: sem ela, o site vai para a pr�
 
 Os cabeçalhos de segurança e de cache ficam em [`web/public/_headers`](web/public/_headers).
 
+## O que há de novo
+
+A página [`/novidades`](https://manguestack.pages.dev/novidades) junta duas trilhas, geradas sem trabalho manual:
+
+- **Dados:** a cada publicação, o pipeline compara as empresas com as publicadas antes e acrescenta a semana a `data/novidades.json`, que fica só no site (nunca no git). Chegadas ao diretório do Porto Digital, selos de verificada, páginas de vagas e LinkedIn novos citam as empresas pelo nome; empresas registradas e saídas aparecem só como número.
+- **Site:** no build, o script `web/scripts/novidades-site.mjs` lê do git os commits `feat(web): …` e `feat(dados): …`. O título do commit vira a frase publicada, então escreva-o pensando em quem visita o site. Um commit com `[interno]` no título fica de fora. Entregas anteriores a essa convenção estão em `web/novidades-manuais.json`.
+
 ## O que há aqui
 
 | Caminho | Conteúdo |

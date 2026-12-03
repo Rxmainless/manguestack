@@ -128,6 +128,8 @@ jobs:
         with:
           # Depois da curadoria, publica a ponta do ramo, que já tem as empresas incluídas.
           ref: ${{ github.event_name == 'push' && github.sha || github.ref }}
+          # O histórico completo alimenta as novidades do site (commits feat(web) e feat(dados)).
+          fetch-depth: 0
 
       - uses: actions/setup-python@v6
         with:
@@ -148,6 +150,9 @@ jobs:
           curl --fail --silent --show-error --location --max-time 60 \
             "$site/data/empresas.json" --output anterior-empresas.json \
             || rm -f anterior-empresas.json
+          curl --fail --silent --show-error --location --max-time 30 \
+            "$site/data/novidades.json" --output anterior-novidades.json \
+            || rm -f anterior-novidades.json
 
       - name: Coletar os dados
         working-directory: etl
@@ -159,6 +164,7 @@ jobs:
           opcoes=(--saida ../web/public/data --excecoes "$RUNNER_TEMP/excecoes/publicacao.md")
           if [ -f ../anterior.json ]; then opcoes+=(--anterior ../anterior.json); fi
           if [ -f ../anterior-empresas.json ]; then opcoes+=(--anterior-empresas ../anterior-empresas.json); fi
+          if [ -f ../anterior-novidades.json ]; then opcoes+=(--anterior-novidades ../anterior-novidades.json); fi
           if [ -n "$ACEITAR_MUDANCAS" ]; then opcoes+=(--aceitar-mudancas); fi
           manguestack-etl "${opcoes[@]}"
 
