@@ -1,6 +1,6 @@
 # MangueStack · Proposta 003 — Empresas registradas: além do Porto Digital
 
-> Status: **em revisão** · Ciclo: inovar → planejar → melhorar → consolidar
+> Status: **aprovada em 2026-12-03** · Ciclo: inovar → planejar → melhorar → consolidar
 > Depende de: [Proposta 002](002-pipeline-autonomo-e-novidades.md) · Baseada em: [Auditoria 003 — empresas de TI da Prefeitura](../auditorias/003-empresas-da-prefeitura.md)
 
 ## 1. Objetivo
@@ -177,11 +177,15 @@ Cada etapa vira uma branch e um PR, depois da etapa 1 da Proposta 002 (PR #18):
 - **Empresas de outros CNAEs** (como comércio de informática ou telecomunicações): a camada segue a mesma definição de TI do panorama, CNAE 62 e 63.
 - **Empresas de fora do Recife** (região metropolitana): proposta própria.
 
-## 12. Decisões que preciso de você
+## 12. Decisões
 
-1. **Filtro de empresa de verdade.** "2 ou mais sócios, ou porte acima de microempresa", como medido na auditoria. (Recomendado.)
-2. **Bairro na página.** Mostrar o bairro das registradas, que pelo filtro já não são empresas de uma pessoa só. (Recomendado: mostrar.)
-3. **Diretório misturado.** Registradas e embarcadas na mesma lista, com etiqueta e filtro de origem, em vez de uma página separada. (Recomendado.)
-4. **Recusadas como código irreversível no git.** Guardar as recusadas em `curadoria/recusadas.txt`, só como HMAC, porque o cache do GitHub Actions some após 7 dias sem uso. Exige criar um segredo no repositório (`REGISTRO_SEGREDO`), que você cadastra. (Recomendado.)
-6. **Área "Dados e Internet".** Criar essa área nova para as empresas de CNAE 63, em vez de colocá-las em "Consultoria e Desenvolvimento de Sistemas". (Recomendado.)
-5. **Post semanal.** Não citar registradas pelo nome no post do LinkedIn enquanto não tiverem site ou LinkedIn confirmado, porque a empresa pode nem saber que está no hub. (Recomendado.)
+Aprovadas em 2026-12-03, todas como recomendado:
+
+1. **Filtro de empresa de verdade:** 2 ou mais sócios, ou porte acima de microempresa.
+2. **Bairro na página:** mostrado para as registradas, que pelo filtro já não são empresas de uma pessoa só.
+3. **Diretório misturado:** registradas e embarcadas na mesma lista, com etiqueta "Registro oficial" e filtro de origem.
+4. **Recusadas como código irreversível no git:** `curadoria/recusadas.txt`, só com HMAC e data. Quem mantém o projeto cadastra o segredo `REGISTRO_SEGREDO` no repositório antes da etapa 2.
+5. **Post semanal:** registradas não são citadas pelo nome enquanto não tiverem site ou LinkedIn confirmado.
+6. **Área "Dados e Internet":** criada para as empresas de CNAE 63.
+
+Depois que esta proposta e a 002 estiverem implementadas, o escopo total do projeto será revisto como uma atualização geral, antes das fases seguintes.
