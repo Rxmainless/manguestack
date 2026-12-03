@@ -87,6 +87,24 @@ Antes de procurar, ele descarta os links de crédito de terceiros ("desenvolvido
 
 Na página da empresa, os links do bot aparecem como "Site oficial da empresa (verificação automática)" e os da curadoria como "Curadoria MangueStack".
 
+### Autocorreção
+
+Antes de procurar campos novos, `manguestack-rechecar` testa de novo os links já publicados. Só **erros definitivos** contam como falha:
+
+| Resposta | Conta como |
+|---|---|
+| Página não existe (404, 410), domínio sumiu, desvio para outro site sem o nome da empresa | Falha |
+| Recusa (401, 403), limite de acessos (429), anti-robô, demora, erro do servidor (5xx) | Não deu para saber: nada muda |
+| Página responde no próprio site | Ok, e a memória do link zera |
+
+- Um link **do bot** com falha em **2 semanas seguidas** sai de `automatica.yaml` e, com isso, do site.
+- O **LinkedIn** nunca sai por teste de resposta, porque o LinkedIn bloqueia robôs: ele só sai quando o site oficial da empresa deixa de citá-lo por 2 semanas.
+- Um link escrito por pessoas em `empresas.yaml` **nunca é apagado**: depois de 2 semanas com erro, vira aviso na issue "Exceções da semana".
+- Um link que fica 8 semanas sem resposta clara também vira aviso.
+- Se mais de 30% dos links falharem na mesma semana, o problema provavelmente é a rede do GitHub Actions: nada é removido, a memória não muda e a issue avisa.
+
+A memória entre semanas fica em `saude.yaml`, escrito só pelo bot.
+
 Para rodar localmente (grava só `automatica.yaml`), na pasta `etl`, depois de uma coleta:
 
 ```

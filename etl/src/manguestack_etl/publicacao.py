@@ -20,3 +20,13 @@ def embarcadas_publicadas(panorama: Path | None) -> int | None:
         return None
     valor = dados.get("ecossistema", {}).get("embarcadas_no_diretorio")
     return valor if isinstance(valor, int) else None
+
+
+def empresas_publicadas(arquivo: Path | None) -> list[dict[str, Any]] | None:
+    if arquivo is None or not arquivo.is_file():
+        return None
+    try:
+        dados = json.loads(arquivo.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return [e for e in dados if isinstance(e, dict)] if isinstance(dados, list) else None

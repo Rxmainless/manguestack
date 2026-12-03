@@ -15,6 +15,7 @@ dev = ["pytest>=8.3", "ruff>=0.6", "mypy>=1.11", "types-requests>=2.32", "types-
 manguestack-etl = "manguestack_etl.pipeline:main"
 manguestack-sugerir = "manguestack_etl.sugestoes:main"
 manguestack-curar = "manguestack_etl.automatica:main"
+manguestack-rechecar = "manguestack_etl.saude:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
