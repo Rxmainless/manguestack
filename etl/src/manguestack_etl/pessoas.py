@@ -1,4 +1,5 @@
 import re
+import unicodedata
 
 _PRIMEIROS_NOMES = frozenset(
     {
@@ -217,3 +218,168 @@ def cita_pessoa(frase: str) -> bool:
 def sem_pessoas(texto: str) -> str:
     frases = _FIM_DE_FRASE.split(texto.strip())
     return " ".join(frase for frase in frases if frase and not cita_pessoa(frase))
+
+
+_SOBRENOMES_COMUNS = frozenset(
+    [
+        "SILVA",
+        "SANTOS",
+        "OLIVEIRA",
+        "SOUZA",
+        "SOUSA",
+        "RODRIGUES",
+        "FERREIRA",
+        "ALVES",
+        "PEREIRA",
+        "LIMA",
+        "GOMES",
+        "COSTA",
+        "RIBEIRO",
+        "MARTINS",
+        "CARVALHO",
+        "ALMEIDA",
+        "LOPES",
+        "SOARES",
+        "FERNANDES",
+        "VIEIRA",
+        "BARBOSA",
+        "ROCHA",
+        "DIAS",
+        "NASCIMENTO",
+        "ANDRADE",
+        "MOREIRA",
+        "NUNES",
+        "MARQUES",
+        "MACHADO",
+        "MENDES",
+        "FREITAS",
+        "CARDOSO",
+        "RAMOS",
+        "GONCALVES",
+        "SANTANA",
+        "TEIXEIRA",
+        "ARAUJO",
+        "CAVALCANTI",
+        "CAVALCANTE",
+        "ALBUQUERQUE",
+        "BARROS",
+        "MELO",
+        "MELLO",
+        "CORREIA",
+        "CORREA",
+        "MONTEIRO",
+        "PINTO",
+        "BATISTA",
+        "CAMPOS",
+        "SIQUEIRA",
+        "TAVARES",
+        "VASCONCELOS",
+        "VASCONCELLOS",
+        "LINS",
+        "BEZERRA",
+        "FARIAS",
+        "FARIA",
+        "LEITE",
+        "QUEIROZ",
+        "BRITO",
+        "TORRES",
+        "DUARTE",
+        "MOURA",
+        "PIMENTEL",
+        "MACEDO",
+        "NOGUEIRA",
+        "PESSOA",
+        "AZEVEDO",
+        "CUNHA",
+        "ARRUDA",
+        "MAIA",
+        "GUIMARAES",
+        "MEDEIROS",
+        "XAVIER",
+        "JESUS",
+        "MIRANDA",
+        "FONSECA",
+        "AGUIAR",
+        "BRANDAO",
+        "MATOS",
+        "MATTOS",
+        "PAIVA",
+        "COUTINHO",
+        "VILELA",
+        "LACERDA",
+        "SALES",
+        "SALLES",
+        "BORGES",
+        "FIGUEIREDO",
+    ]
+)
+# Só para nomes de empresa: ampliar _PRIMEIROS_NOMES mudaria também a limpeza das descrições.
+_OUTROS_PRIMEIROS_NOMES = frozenset(
+    [
+        "ADRIANO",
+        "AGATHA",
+        "ANTONELLA",
+        "AURORA",
+        "BENJAMIN",
+        "BENTO",
+        "BIA",
+        "CAUA",
+        "CECILIA",
+        "CLARICE",
+        "DUDA",
+        "ELISA",
+        "ELOA",
+        "EMANUELLY",
+        "ERICK",
+        "ESTER",
+        "ESTHER",
+        "GABBIE",
+        "GABI",
+        "HELOISA",
+        "ISABELLA",
+        "ISADORA",
+        "IVAN",
+        "JOAQUIM",
+        "KAIQUE",
+        "LARA",
+        "LIA",
+        "LIVIA",
+        "LORENA",
+        "LORENZO",
+        "LUCCA",
+        "LUNA",
+        "MAITE",
+        "MALU",
+        "MARINA",
+        "MEL",
+        "MELISSA",
+        "NICOLAS",
+        "NINA",
+        "NOAH",
+        "PIETRO",
+        "RAVI",
+        "REBECA",
+        "SOPHIA",
+        "THEO",
+        "VICENTE",
+        "WILLIAM",
+        "YASMIN",
+    ]
+)
+_PRIMEIROS_EM_MAIUSCULAS = (
+    frozenset(
+        unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().upper() for n in _PRIMEIROS_NOMES
+    )
+    | _OUTROS_PRIMEIROS_NOMES
+)
+
+
+def nome_de_pessoa(nome: str) -> bool:
+    """O nome (de empresa) contém um primeiro nome ou sobrenome comum de pessoa.
+
+    Usado para decidir se um nome vindo da Receita pode ser exibido. Erra para o lado
+    seguro: "Silva Consultoria" e "Ana Tech" contam como nome de pessoa.
+    """
+    limpo = unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode().upper()
+    palavras = {p for p in re.split(r"[^A-Z]+", limpo) if p}
+    return bool(palavras & (_PRIMEIROS_EM_MAIUSCULAS | _SOBRENOMES_COMUNS))

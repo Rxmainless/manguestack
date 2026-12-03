@@ -12,6 +12,7 @@ from .erros import ErroCuradoria
 
 _CNPJ = re.compile(r"^[A-Z0-9]{12}\d{2}$")
 _ID_PROPRIO = re.compile(r"^md-\d{3,}$")
+_ID_REGISTRADA = re.compile(r"^rg-\d{4,}$")
 _SEPARADORES_CNPJ = re.compile(r"[.\-/\s]")
 
 CAMPOS_LINK = ("site", "linkedin", "pagina_de_vagas")
@@ -37,7 +38,7 @@ class EntradaCuradoria:
 
     @property
     def fora_do_diretorio(self) -> bool:
-        return isinstance(self.id, str)
+        return isinstance(self.id, str) and self.id.startswith("md-")
 
 
 def normalizar_cnpj(valor: str) -> str:
@@ -101,8 +102,12 @@ def _validar_item(item: Mapping[str, Any], rotulo: str) -> tuple[list[str], Entr
     if isinstance(identificador, bool) or not (
         (isinstance(identificador, int) and identificador > 0)
         or (isinstance(identificador, str) and _ID_PROPRIO.match(identificador))
+        or (isinstance(identificador, str) and _ID_REGISTRADA.match(identificador))
     ):
-        problemas.append(f"{rotulo}: id precisa ser o número do diretório ou o formato 'md-001'.")
+        problemas.append(
+            f"{rotulo}: id precisa ser o número do diretório, o formato 'md-001' "
+            "ou o de uma registrada ('rg-0001')."
+        )
         return problemas, None
 
     textos: dict[str, str | None] = {}
@@ -117,7 +122,8 @@ def _validar_item(item: Mapping[str, Any], rotulo: str) -> tuple[list[str], Entr
     if ocultar is not None and ocultar not in MOTIVOS_PARA_OCULTAR:
         problemas.append(f"{rotulo}: ocultar aceita só {sorted(MOTIVOS_PARA_OCULTAR)}.")
         ocultar = None
-    if ocultar is not None and isinstance(identificador, str):
+    proprio = isinstance(identificador, str) and identificador.startswith("md-")
+    if ocultar is not None and proprio:
         problemas.append(f"{rotulo}: ocultar só vale para empresas do diretório.")
 
     cnpj = textos.pop("cnpj")
@@ -131,7 +137,7 @@ def _validar_item(item: Mapping[str, Any], rotulo: str) -> tuple[list[str], Entr
         if problema:
             problemas.append(f"{rotulo}: {problema}")
 
-    if isinstance(identificador, str):
+    if proprio:
         faltando = [campo for campo in OBRIGATORIOS_SEM_DIRETORIO if not textos[campo]]
         if faltando:
             problemas.append(f"{rotulo}: empresa fora do diretório precisa de {', '.join(faltando)}.")

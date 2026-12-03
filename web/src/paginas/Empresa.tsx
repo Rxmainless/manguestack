@@ -22,6 +22,9 @@ const ROTULOS_DOS_CAMPOS: Record<string, string> = {
   tipo: 'Tipo',
   links: 'Site, LinkedIn e vagas',
   links_automaticos: 'Links encontrados no site oficial',
+  atividade: 'O que faz',
+  bairro: 'Bairro',
+  abertura: 'Ano de abertura',
   site: 'Site',
   tecnologias: 'Tecnologias',
   verificacao: 'Verificação cadastral',
@@ -63,12 +66,35 @@ function Detalhes({ empresa }: { empresa: DadosEmpresa }) {
           <h1 className="pagina__titulo">{empresa.nome}</h1>
           <p className="empresa__areas">
             {[empresa.areaPrincipal, empresa.areaSecundaria].filter(Boolean).join(' · ')}
-            <span className="etiqueta">{empresa.tipo}</span>
+            <span className="etiqueta">{empresa.origem === 'registro' ? 'Registro oficial' : empresa.tipo}</span>
           </p>
         </div>
       </header>
 
       {empresa.descricao && <p className="empresa__descricao">{empresa.descricao}</p>}
+
+      {empresa.origem === 'registro' && (
+        <dl className="empresa__registro">
+          {empresa.atividade && (
+            <div>
+              <dt>O que faz</dt>
+              <dd>{empresa.atividade}</dd>
+            </div>
+          )}
+          {empresa.bairro && (
+            <div>
+              <dt>Bairro</dt>
+              <dd>{empresa.bairro}</dd>
+            </div>
+          )}
+          {empresa.abertura && (
+            <div>
+              <dt>Desde</dt>
+              <dd>{empresa.abertura}</dd>
+            </div>
+          )}
+        </dl>
+      )}
 
       {temLinks ? (
         <div className="empresa__acoes">
@@ -84,6 +110,15 @@ function Detalhes({ empresa }: { empresa: DadosEmpresa }) {
           )}
           {links.linkedin && <LinkExterno href={links.linkedin}>LinkedIn da empresa</LinkExterno>}
           {empresa.perfilOficial && <LinkExterno href={empresa.perfilOficial}>Perfil no Porto Digital</LinkExterno>}
+        </div>
+      ) : empresa.origem === 'registro' ? (
+        <div className="empresa__convite">
+          <p>
+            <strong>Esta é a sua empresa?</strong> Envie o site oficial e ela passa a aparecer com LinkedIn e página de vagas.
+          </p>
+          <LinkExterno href={linkDePedido({ tipo: 'Correção de dados', empresa: empresa.nome, perfil: window.location.href })}>
+            Enviar o site oficial
+          </LinkExterno>
         </div>
       ) : (
         <p className="empresa__sem-links">Os links oficiais desta empresa ainda não passaram pela curadoria.</p>

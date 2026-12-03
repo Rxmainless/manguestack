@@ -112,3 +112,21 @@ Para rodar localmente (grava só `automatica.yaml`), na pasta `etl`, depois de u
 ```
 
 A ferramenta `manguestack-sugerir`, descrita acima, continua disponível para montar lotes revisados à mão.
+
+## Empresas registradas
+
+Além das empresas do Porto Digital, o diretório mostra empresas de tecnologia com registro oficial no Recife ([Proposta 003](../docs/propostas/003-empresas-registradas.md)). Toda segunda, `manguestack-registrar` confere até **500 CNPJs** do cadastro de TI da Prefeitura na BrasilAPI, uma consulta por segundo: primeiro os nunca consultados, depois as registradas com conferência de mais de 12 semanas.
+
+Uma empresa entra quando é pessoa jurídica ativa no Recife, com atividade principal de TI na Receita (CNAE 62 ou 63), sem MEI nem empresário individual, com um nome que não tem nome nem sobrenome comum de pessoa, com **2 ou mais sócios ou porte acima de microempresa**, e quando ainda não está no diretório do Porto Digital (mesmo CNPJ ou uma palavra forte do nome em comum).
+
+| Arquivo | Quem escreve | Para quê |
+|---|---|---|
+| `registradas.yaml` | Só o bot | As empresas aprovadas, com id `rg-0001`, nome, atividade, bairro, ano e data da conferência. Quem sai fica com a data de saída, e o id nunca é reaproveitado |
+| `recusadas.txt` | Só o bot | Os CNPJs recusados, **só como código irreversível** (HMAC com o segredo `REGISTRO_SEGREDO`) e a data. Sem o segredo, nenhum código leva a um CNPJ |
+
+- **Tirar uma registrada do site:** ponha o id dela (`rg-0001`) em `ignorar.yaml`.
+- **Dar o site oficial a uma registrada:** acrescente em `empresas.yaml` uma entrada com o id dela e o `site`. Na semana seguinte, a curadoria automática procura LinkedIn e vagas.
+- **Empresa de uma pessoa só que quer aparecer:** entra pela curadoria humana, como `md-`.
+- Se mais de 10% das registradas saírem numa execução, nada muda e a issue "Exceções da semana" avisa.
+
+Os sócios são contados e descartados na hora: nenhum nome de sócio é gravado em lugar nenhum.

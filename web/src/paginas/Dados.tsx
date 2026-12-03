@@ -35,23 +35,42 @@ export function Dados() {
             </li>
           ))}
           <li>Curadoria da MangueStack, feita a partir do site oficial de cada empresa</li>
+          <li>Cadastro de empresas da Prefeitura do Recife, para indicar as empresas registradas</li>
           <li>BrasilAPI, com dados da Receita Federal, para conferir o cadastro pelo CNPJ</li>
         </ul>
         <p>
-          A coleta roda toda semana. Cada perfil de empresa mostra a fonte e a data de cada informação. Os números agregados da
-          Prefeitura seguem a licença ODbL e são publicados com a mesma licença.
+          A coleta roda toda semana. Cada perfil de empresa mostra a fonte e a data de cada informação. Os dados que vêm da
+          Prefeitura, tanto os números agregados quanto o bairro e o ano das empresas registradas, seguem a licença ODbL e são
+          publicados com a mesma licença.
         </p>
       </section>
 
       <section aria-labelledby="dados-curadoria">
         <h2 id="dados-curadoria">Como funciona a curadoria</h2>
         <p>
-          O diretório do Porto Digital não traz LinkedIn nem página de vagas. A curadoria busca esses links no site oficial de cada
-          empresa e confere o CNPJ na Receita. Cada lote é revisado por uma pessoa antes de entrar no site.
+          O diretório do Porto Digital não traz LinkedIn nem página de vagas. Toda semana, a curadoria automática lê o site
+          oficial de cada empresa e só aprova um link quando ele cita o nome da própria empresa; na dúvida, o link fica de fora
+          e é procurado de novo na semana seguinte. Links que deixam de funcionar saem do site sozinhos. Correções feitas por
+          pessoas sempre têm prioridade sobre o que a máquina encontrou.
         </p>
         <p>
           Quando faltam dados, o perfil diz o que falta e por quê, na seção “O que ainda falta”. Uma empresa sem CNPJ publicado
           continua listada, com o aviso de cadastro não verificado.
+        </p>
+      </section>
+
+      <section aria-labelledby="dados-registradas">
+        <h2 id="dados-registradas">Empresas registradas</h2>
+        <p>
+          Além das empresas do Porto Digital, o diretório mostra empresas de tecnologia com registro oficial no Recife. O
+          cadastro da Prefeitura indica as candidatas e cada uma é conferida na Receita Federal. Só entram empresas ativas, com
+          sede no Recife, com atividade principal de tecnologia na Receita, com um nome que não é nome de pessoa e com dois
+          ou mais sócios ou porte acima de microempresa.
+        </p>
+        <p>
+          Ficam de fora MEIs, empresários individuais e empresas de uma pessoa só, para não expor profissionais como se fossem
+          empresas. Os sócios são contados e descartados na hora, e o CNPJ não aparece no site. Uma empresa pode pedir para
+          sair a qualquer momento, e uma empresa de uma pessoa só pode pedir para entrar.
         </p>
       </section>
 

@@ -186,7 +186,7 @@ def vagas_aceitavel(endereco: str, site: str, nome: str) -> bool:
 
 @dataclass(frozen=True, slots=True)
 class EntradaAutomatica:
-    id: int
+    id: int | str
     cnpj: str | None = None
     linkedin: str | None = None
     pagina_de_vagas: str | None = None
@@ -221,7 +221,7 @@ def validar_automatica(conteudo: Any) -> list[EntradaAutomatica]:
     if not isinstance(conteudo, list):
         raise ErroCuradoria("A curadoria automática precisa ser uma lista de empresas.")
     problemas: list[str] = []
-    datas: dict[int, str | None] = {}
+    datas: dict[str, str | None] = {}
     sem_data: list[dict[str, Any]] = []
     for indice, item in enumerate(conteudo):
         if not isinstance(item, Mapping):
@@ -230,22 +230,25 @@ def validar_automatica(conteudo: Any) -> list[EntradaAutomatica]:
         extras = set(item) - {"id", "verificado_em", *CAMPOS_AUTOMATICOS}
         if extras:
             problemas.append(f"automatica[{indice}]: campos não permitidos {sorted(extras)}.")
-        if not isinstance(item.get("id"), int) or isinstance(item.get("id"), bool):
-            problemas.append(f"automatica[{indice}]: o bot só preenche empresas do diretório (id numérico).")
+        if not _id_do_bot(item.get("id")):
+            problemas.append(
+                f"automatica[{indice}]: o bot só preenche empresas do diretório "
+                "(id numérico) ou registradas (rg-)."
+            )
             continue
         quando = item.get("verificado_em")
-        datas[item["id"]] = str(quando) if quando is not None else None
+        datas[str(item["id"])] = str(quando) if quando is not None else None
         sem_data.append({k: v for k, v in item.items() if k != "verificado_em"})
     if problemas:
         raise ErroCuradoria("Curadoria automática inválida:\n- " + "\n- ".join(problemas))
     entradas = validar_curadoria(sem_data)
     return [
         EntradaAutomatica(
-            id=int(e.id),
+            id=e.id,
             cnpj=e.cnpj,
             linkedin=e.linkedin,
             pagina_de_vagas=e.pagina_de_vagas,
-            verificado_em=datas.get(int(e.id)),
+            verificado_em=datas.get(str(e.id)),
         )
         for e in entradas
     ]
@@ -318,9 +321,19 @@ def combinar(
     return efetivas, origem_bot
 
 
+def _id_do_bot(valor: Any) -> bool:
+    if isinstance(valor, bool):
+        return False
+    return isinstance(valor, int) or (isinstance(valor, str) and valor.startswith("rg-"))
+
+
+def _ordem(entrada: "EntradaAutomatica") -> tuple[int, int, str]:
+    return (0, entrada.id, "") if isinstance(entrada.id, int) else (1, 0, entrada.id)
+
+
 def yaml_da_automatica(entradas: Sequence[EntradaAutomatica]) -> str:
     blocos: list[str] = []
-    for e in sorted(entradas, key=lambda e: e.id):
+    for e in sorted(entradas, key=_ordem):
         if not e.campos():
             continue
         linhas = [f"- id: {e.id}"]
@@ -391,7 +404,7 @@ def ler_pagina(endereco: str) -> Pagina | None:
 
 @dataclass(slots=True)
 class Descoberta:
-    id: int
+    id: int | str
     nome: str
     linkedin: str | None = None
     pagina_de_vagas: str | None = None
@@ -427,7 +440,7 @@ def descobrir(
 
     def faltando(empresa: Mapping[str, Any]) -> list[str]:
         chave = str(empresa.get("id"))
-        if not isinstance(empresa.get("id"), int) or chave in ocultas:
+        if not _id_do_bot(empresa.get("id")) or chave in ocultas:
             return []
         atual = por_id.get(chave)
         return [
@@ -531,7 +544,7 @@ def _registrar(
         atual = por_id.get(d.id) or EntradaAutomatica(id=d.id)
         por_id[d.id] = replace(atual, **achados, verificado_em=hoje)
     return ResultadoDaCuradoria(
-        sorted(por_id.values(), key=lambda e: e.id), novos, list(descobertas), varridas, bloqueadas
+        sorted(por_id.values(), key=_ordem), novos, list(descobertas), varridas, bloqueadas
     )
 
 

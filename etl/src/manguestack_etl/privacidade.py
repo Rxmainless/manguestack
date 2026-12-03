@@ -3,6 +3,7 @@ from collections.abc import Iterator, Mapping
 from typing import Any
 
 from .erros import DadoPessoalEncontrado
+from .pessoas import nome_de_pessoa
 
 PADROES = {
     "CPF": re.compile(r"\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b"),
@@ -27,6 +28,9 @@ CAMPOS_EMPRESA = frozenset(
         "verificacao",
         "tecnologias",
         "pendencias",
+        "atividade",
+        "bairro",
+        "abertura",
     }
 )
 
@@ -47,6 +51,10 @@ def verificar_publicacao(arquivos: Mapping[str, Any]) -> None:
         if extras:
             raise DadoPessoalEncontrado(
                 f"Campos não permitidos em empresas.json[{indice}]: {sorted(extras)}. Nada foi publicado."
+            )
+        if empresa.get("origem") == "registro" and nome_de_pessoa(str(empresa.get("nome") or "")):
+            raise DadoPessoalEncontrado(
+                f"Nome de pessoa em empresas.json[{indice}] (empresa registrada). Nada foi publicado."
             )
 
 
