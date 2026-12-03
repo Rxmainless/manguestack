@@ -150,7 +150,12 @@ def executar(
         verificar_mudancas(anteriores, publicacao.arquivos["empresas.json"])
     historico = ler_historico(anterior_novidades)
     semana = (
-        calcular(anteriores, publicacao.arquivos["empresas.json"], hoje.isoformat())
+        calcular(
+            anteriores,
+            publicacao.arquivos["empresas.json"],
+            hoje.isoformat(),
+            {str(e.id) for e in curadoria if e.citar is False},
+        )
         if anteriores is not None
         else None
     )

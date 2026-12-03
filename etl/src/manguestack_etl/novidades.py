@@ -6,7 +6,7 @@ registradas aparecem como número, e saídas também só como número.
 """
 
 import json
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -33,25 +33,37 @@ def _tem(empresa: Mapping[str, Any] | None, campo: str) -> bool:
 
 
 def calcular(
-    anteriores: Sequence[Mapping[str, Any]], novas: Sequence[Mapping[str, Any]], hoje: str
+    anteriores: Sequence[Mapping[str, Any]],
+    novas: Sequence[Mapping[str, Any]],
+    hoje: str,
+    nao_citar: Iterable[str] = (),
 ) -> dict[str, Any] | None:
-    """O que mudou desde a última publicação; None se nada mudou."""
+    """O que mudou desde a última publicação; None se nada mudou.
+
+    Empresas com `citar: false` na curadoria nunca aparecem pelo nome (Proposta 002, seção 8.5).
+    """
+    sem_nome = {str(i) for i in nao_citar}
     antes = {str(e["id"]): e for e in anteriores if "id" in e}
     depois = {str(e["id"]): e for e in novas if "id" in e}
     ordem = sorted(depois.values(), key=lambda e: str(e.get("nome", "")).lower())
 
     entrada: dict[str, Any] = {"data": hoje}
-    entrada["chegaram"] = [_citacao(e) for e in ordem if str(e["id"]) not in antes and not _registrada(e)]
+    entrada["chegaram"] = [
+        _citacao(e)
+        for e in ordem
+        if str(e["id"]) not in antes and not _registrada(e) and str(e["id"]) not in sem_nome
+    ]
     entrada["registradas"] = sum(1 for e in ordem if str(e["id"]) not in antes and _registrada(e))
     ficaram = [e for e in ordem if str(e["id"]) in antes]
+    citaveis = [e for e in ficaram if str(e["id"]) not in sem_nome]
     entrada["verificadas"] = [
         _citacao(e)
-        for e in ficaram
+        for e in citaveis
         if not _registrada(e) and _tem(e, "verificacao") and not _tem(antes[str(e["id"])], "verificacao")
     ]
     for campo in ("vagas", "linkedin"):
         entrada[campo] = [
-            _citacao(e) for e in ficaram if _tem(e, campo) and not _tem(antes[str(e["id"])], campo)
+            _citacao(e) for e in citaveis if _tem(e, campo) and not _tem(antes[str(e["id"])], campo)
         ]
     entrada["sairam_empresas"] = sum(1 for i in antes if i not in depois)
     entrada["sairam_links"] = sum(

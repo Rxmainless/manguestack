@@ -49,6 +49,13 @@ def test_conta_o_que_mudou_e_cita_so_boas_noticias() -> None:
     verificar_publicacao({"novidades.json": [semana]})
 
 
+def test_empresa_que_pediu_para_nao_ser_citada_fica_sem_nome() -> None:
+    antes = [empresa(1, "Alfa")]
+    depois = [empresa(1, "Alfa", verificada=True), empresa(2, "Beta")]
+    semana = calcular(antes, depois, HOJE, {"1", "2"})
+    assert semana is None or ("Alfa" not in repr(semana) and "Beta" not in repr(semana))
+
+
 def test_semana_sem_mudanca_nao_gera_entrada() -> None:
     lista = [empresa(1, "Alfa")]
     assert calcular(lista, lista, HOJE) is None

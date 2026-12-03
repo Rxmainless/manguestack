@@ -168,6 +168,43 @@ jobs:
           if [ -n "$ACEITAR_MUDANCAS" ]; then opcoes+=(--aceitar-mudancas); fi
           manguestack-etl "${opcoes[@]}"
 
+      - name: Gerar imagens de compartilhamento e o post da semana
+        working-directory: etl
+        run: |
+          fontes="$RUNNER_TEMP/fontes"
+          mkdir -p "$fontes"
+          base="https://raw.githubusercontent.com/google/fonts/main/ofl"
+          curl --fail --silent --location --max-time 60 \
+            "$base/bricolagegrotesque/BricolageGrotesque%5Bopsz,wdth,wght%5D.ttf" --output "$fontes/titulo.ttf" \
+            || rm -f "$fontes/titulo.ttf"
+          curl --fail --silent --location --max-time 60 \
+            "$base/inter/Inter%5Bopsz,wght%5D.ttf" --output "$fontes/texto.ttf" \
+            || rm -f "$fontes/texto.ttf"
+          if [ "$RAMO" = "main" ]; then site="https://$PROJETO.pages.dev"; else site="https://$RAMO.$PROJETO.pages.dev"; fi
+          manguestack-divulgar --dados ../web/public/data --site "$site" \
+            --fonte-titulo "$fontes/titulo.ttf" --fonte-texto "$fontes/texto.ttf" --post "$RUNNER_TEMP/post.md" \
+            || echo "::warning::As imagens de compartilhamento não foram geradas; o site é publicado mesmo assim."
+          mkdir -p "$RUNNER_TEMP/post"
+          if [ -s "$RUNNER_TEMP/post.md" ]; then
+            cp "$RUNNER_TEMP/post.md" ../web/public/data/og/novidades.png "$RUNNER_TEMP/post/"
+            {
+              echo "## Post da semana para o LinkedIn"
+              echo
+              echo "Copie o texto abaixo e anexe a imagem do artefato **post-da-semana** desta execução."
+              echo
+              echo '```text'
+              cat "$RUNNER_TEMP/post.md"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Guardar o post da semana
+        uses: actions/upload-artifact@v4
+        with:
+          name: post-da-semana
+          path: ${{ runner.temp }}/post/
+          if-no-files-found: ignore
+
       - uses: actions/setup-node@v5
         with:
           node-version: "24"
@@ -177,6 +214,7 @@ jobs:
       - name: Construir o site
         working-directory: web
         run: |
+          if [ "$RAMO" = "main" ]; then export SITE_URL="https://$PROJETO.pages.dev"; else export SITE_URL="https://$RAMO.$PROJETO.pages.dev"; fi
           npm ci
           npm run build
 

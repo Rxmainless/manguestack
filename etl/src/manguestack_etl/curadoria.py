@@ -17,7 +17,7 @@ _SEPARADORES_CNPJ = re.compile(r"[.\-/\s]")
 
 CAMPOS_LINK = ("site", "linkedin", "pagina_de_vagas")
 CAMPOS_DESCRITIVOS = ("nome", "descricao", "area_principal", "area_secundaria", "tipo")
-CAMPOS_PERMITIDOS = frozenset({"id", "cnpj", "ocultar", *CAMPOS_LINK, *CAMPOS_DESCRITIVOS})
+CAMPOS_PERMITIDOS = frozenset({"id", "cnpj", "ocultar", "citar", *CAMPOS_LINK, *CAMPOS_DESCRITIVOS})
 MOTIVOS_PARA_OCULTAR = frozenset({"pessoa_fisica", "cnpj_baixado"})
 OBRIGATORIOS_SEM_DIRETORIO = ("nome", "area_principal")
 
@@ -35,6 +35,7 @@ class EntradaCuradoria:
     area_secundaria: str | None = None
     tipo: str | None = None
     ocultar: str | None = None
+    citar: bool | None = None
 
     @property
     def fora_do_diretorio(self) -> bool:
@@ -118,6 +119,10 @@ def _validar_item(item: Mapping[str, Any], rotulo: str) -> tuple[list[str], Entr
             valor = None
         textos[campo] = valor.strip() if isinstance(valor, str) and valor.strip() else None
 
+    citar = item.get("citar")
+    if citar is not None and not isinstance(citar, bool):
+        problemas.append(f"{rotulo}: citar aceita só true ou false.")
+        citar = None
     ocultar = item.get("ocultar")
     if ocultar is not None and ocultar not in MOTIVOS_PARA_OCULTAR:
         problemas.append(f"{rotulo}: ocultar aceita só {sorted(MOTIVOS_PARA_OCULTAR)}.")
@@ -148,7 +153,7 @@ def _validar_item(item: Mapping[str, Any], rotulo: str) -> tuple[list[str], Entr
                 f"{rotulo}: {', '.join(preenchidos)} já vêm do diretório e não podem ser alterados aqui."
             )
 
-    return problemas, EntradaCuradoria(id=identificador, cnpj=cnpj, ocultar=ocultar, **textos)
+    return problemas, EntradaCuradoria(id=identificador, cnpj=cnpj, ocultar=ocultar, citar=citar, **textos)
 
 
 def _problema_no_link(campo: str, valor: str | None) -> str | None:

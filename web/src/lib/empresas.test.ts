@@ -3,6 +3,8 @@ import exemplo from '../../dados-exemplo/empresas.json';
 import {
   contarAreas,
   contarRegistradas,
+  codigoDoSelo,
+  linksDaPropriaEmpresa,
   contarTecnologias,
   dataBrasileira,
   enderecoDoLogo,
@@ -287,5 +289,27 @@ describe('empresas registradas', () => {
     const [pendencia] = pendenciasExplicadas(beta!);
     expect(pendencia?.texto).toContain('cadastro oficial');
     expect(pendencia?.texto).not.toContain('Porto Digital');
+  });
+});
+
+describe('selo e crédito', () => {
+  it('gera o código do selo com link para o perfil', () => {
+    const codigo = codigoDoSelo('rg-0001', 'https://manguestack.pages.dev/');
+    expect(codigo).toContain('href="https://manguestack.pages.dev/empresas/rg-0001"');
+    expect(codigo).toContain('src="https://manguestack.pages.dev/selo.svg"');
+    expect(codigoDoSelo('1', 'http://localhost:5173')).toContain('https://manguestack.pages.dev/empresas/1');
+  });
+
+  it('reconhece links que vieram do site oficial da própria empresa', () => {
+    const [empresa] = lerEmpresas([
+      {
+        id: 1,
+        nome: 'Alfa',
+        area_principal: 'X',
+        links: { linkedin: 'https://www.linkedin.com/company/alfa' },
+        fontes: { links_automaticos: { fonte: 'Site oficial da empresa (verificação automática)', data: '2026-12-03' } },
+      },
+    ]) ?? [];
+    expect(linksDaPropriaEmpresa(empresa!)).toBe(true);
   });
 });

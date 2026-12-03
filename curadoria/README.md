@@ -27,6 +27,7 @@
 | `site`, `linkedin`, `pagina_de_vagas` | Links oficiais da empresa |
 | `nome`, `area_principal`, `area_secundaria`, `tipo`, `descricao` | Só para empresas `md-`. As do diretório mantêm os dados da fonte |
 | `ocultar` | Tira a empresa do site. Aceita `pessoa_fisica` (CNPJ de MEI ou empresário individual) e `cnpj_baixado`. Não guarde o CNPJ nesses casos |
+| `citar` | `false` para a empresa não aparecer pelo nome nas novidades nem no post semanal do LinkedIn. Ela continua no diretório |
 
 ## Regras
 

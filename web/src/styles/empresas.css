@@ -104,3 +104,11 @@
   .filtros--abertos .filtros__extras { display: grid; gap: var(--spacing-md); }
 }
 .empresa__pedido { font-size: 15px; color: var(--text-muted); }
+.empresa__credito { color: var(--text-secondary); font-size: 15px; }
+.empresa__sua { padding: var(--spacing-md); border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--bg-surface); }
+.empresa__sua summary { cursor: pointer; font-weight: 700; }
+.empresa__sua[open] { display: grid; gap: var(--spacing-sm); justify-items: start; }
+.empresa__sua p { color: var(--text-secondary); }
+.empresa__selo-codigo { width: 100%; }
+.empresa__selo-codigo textarea { width: 100%; padding: var(--spacing-xs); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-subtle); color: var(--text-primary); font: 13px/1.4 ui-monospace, monospace; resize: vertical; }
+.empresa__selo-nota { font-size: 14px; }

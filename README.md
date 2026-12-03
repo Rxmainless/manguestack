@@ -85,6 +85,13 @@ A página [`/novidades`](https://manguestack.pages.dev/novidades) junta duas tri
 - **Dados:** a cada publicação, o pipeline compara as empresas com as publicadas antes e acrescenta a semana a `data/novidades.json`, que fica só no site (nunca no git). Chegadas ao diretório do Porto Digital, selos de verificada, páginas de vagas e LinkedIn novos citam as empresas pelo nome; empresas registradas e saídas aparecem só como número.
 - **Site:** no build, o script `web/scripts/novidades-site.mjs` lê do git os commits `feat(web): …` e `feat(dados): …`. O título do commit vira a frase publicada, então escreva-o pensando em quem visita o site. Um commit com `[interno]` no título fica de fora. Entregas anteriores a essa convenção estão em `web/novidades-manuais.json`.
 
+## Visibilidade
+
+- **Páginas de compartilhamento:** depois do build, `web/scripts/paginas-estaticas.mjs` gera uma página por empresa (`/empresas/<id>`) com título, descrição e imagem próprios, para o LinkedIn, o WhatsApp e os buscadores mostrarem a empresa, e não o título genérico. As imagens (1200 x 627) são desenhadas pelo pipeline em `data/og/`, sem serviço pago.
+- **Post da semana:** quando a publicação tem novidades, o resumo da execução no GitHub Actions traz um post pronto para o LinkedIn, com as páginas de empresa para marcar (só empresas, nunca pessoas) e o link com parâmetros de campanha. A imagem fica no artefato **post-da-semana**. A publicação no LinkedIn é manual.
+- **Selo "Estamos no MangueStack":** a página de cada empresa, em "Esta é a sua empresa?", oferece o código do selo com link para o perfil. O selo não diz "verificada" nem "parceira".
+- **Não citar:** uma empresa que pedir para não aparecer pelo nome nas novidades e no post recebe `citar: false` em `curadoria/empresas.yaml`. Ela continua no diretório.
+
 ## O que há aqui
 
 | Caminho | Conteúdo |

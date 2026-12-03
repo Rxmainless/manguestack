@@ -17,6 +17,7 @@ manguestack-sugerir = "manguestack_etl.sugestoes:main"
 manguestack-curar = "manguestack_etl.automatica:main"
 manguestack-rechecar = "manguestack_etl.saude:main"
 manguestack-registrar = "manguestack_etl.registradas:main"
+manguestack-divulgar = "manguestack_etl.divulgacao:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

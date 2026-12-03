@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { LogoEmpresa } from '../componentes/empresas/LogoEmpresa';
+import { SuaEmpresa } from '../componentes/empresas/SuaEmpresa';
 import { Esqueleto } from '../componentes/Esqueleto';
 import { useEmpresas } from '../hooks/useEmpresas';
 import { linkDePedido } from '../lib/pedidos';
@@ -10,6 +11,7 @@ import {
   pendenciasExplicadas,
   siteSemConexaoSegura,
   verificadaAtiva,
+  linksDaPropriaEmpresa,
   type Empresa as DadosEmpresa,
 } from '../lib/empresas';
 import '../styles/empresas.css';
@@ -124,6 +126,12 @@ function Detalhes({ empresa }: { empresa: DadosEmpresa }) {
         <p className="empresa__sem-links">Os links oficiais desta empresa ainda não passaram pela curadoria.</p>
       )}
 
+      {temLinks && linksDaPropriaEmpresa(empresa) && (
+        <p className="empresa__credito">
+          Links publicados pela própria {empresa.nome} no site oficial e conferidos pela MangueStack.
+        </p>
+      )}
+
       {empresa.tecnologias.length > 0 && (
         <section className="empresa__bloco" aria-labelledby="tecnologias-titulo">
           <h2 id="tecnologias-titulo" className="empresa__subtitulo">Tecnologias e metodologias</h2>
@@ -164,6 +172,8 @@ function Detalhes({ empresa }: { empresa: DadosEmpresa }) {
           </ul>
         </section>
       )}
+
+      <SuaEmpresa empresa={empresa} />
 
       <p className="empresa__pedido">
         Algo errado nesta página?{' '}
