@@ -18,7 +18,9 @@
     "typecheck": "npm run tokens && tsc -b",
     "test": "vitest run",
     "verificar": "npm run lint && npm run typecheck && npm run test && npm run build",
-    "novidades": "node scripts/novidades-site.mjs"
+    "novidades": "node scripts/novidades-site.mjs",
+    "paginas": "node scripts/paginas-estaticas.mjs",
+    "postbuild": "npm run paginas"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

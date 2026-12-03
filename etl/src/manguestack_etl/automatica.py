@@ -315,7 +315,13 @@ def combinar(
         if not novos:
             continue
         origem_bot[chave] = set(novos)
-        por_id[chave] = replace(humana, **novos) if humana else EntradaCuradoria(id=auto.id, **novos)
+        base = humana or EntradaCuradoria(id=auto.id)
+        por_id[chave] = replace(
+            base,
+            cnpj=novos.get("cnpj", base.cnpj),
+            linkedin=novos.get("linkedin", base.linkedin),
+            pagina_de_vagas=novos.get("pagina_de_vagas", base.pagina_de_vagas),
+        )
     efetivas = [e for e in humanas if str(e.id) not in origem_bot]
     efetivas += [por_id[k] for k in origem_bot]
     return efetivas, origem_bot

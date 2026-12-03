@@ -106,6 +106,13 @@ def test_recusa_yaml_quebrado(tmp_path: Path) -> None:
         ler_curadoria(arquivo)
 
 
+def test_citar_aceita_so_booleano() -> None:
+    [entrada] = validar_curadoria([{"id": 1, "citar": False}])
+    assert entrada.citar is False
+    with pytest.raises(ErroCuradoria, match="citar"):
+        validar_curadoria([{"id": 1, "citar": "não"}])
+
+
 def test_curadoria_do_repositorio_e_valida() -> None:
     arquivo = Path(__file__).resolve().parents[2] / "curadoria" / "empresas.yaml"
     ler_curadoria(arquivo)

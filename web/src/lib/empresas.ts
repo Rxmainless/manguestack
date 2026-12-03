@@ -347,3 +347,18 @@ export function temDadosParciais(empresa: Empresa): boolean {
 export function siteSemConexaoSegura(empresa: Empresa): boolean {
   return empresa.pendencias.includes('site_sem_https');
 }
+
+export const SITE_PUBLICO = 'https://manguestack.pages.dev';
+
+/** HTML do selo "Estamos no MangueStack", com link para o perfil da empresa. */
+export function codigoDoSelo(id: string, origem: string = SITE_PUBLICO): string {
+  const base = /^https:\/\//.test(origem) ? origem.replace(/\/$/, '') : SITE_PUBLICO;
+  const perfil = `${base}/empresas/${encodeURIComponent(id)}`;
+  return `<a href="${perfil}" target="_blank" rel="noopener"><img src="${base}/selo.svg" alt="Estamos no MangueStack" width="220" height="44"></a>`;
+}
+
+/** Os links vieram do site oficial da própria empresa (curadoria automática). */
+export function linksDaPropriaEmpresa(empresa: Empresa): boolean {
+  return 'links_automaticos' in empresa.fontes;
+}
+
