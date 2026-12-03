@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { lerNovidadesDoSite, lerSemanas, linhaDoTempo, plural } from './novidades';
+import {
+  agruparPorMes,
+  diaCurto,
+  diaDaSemana,
+  filtroDaUrl,
+  lerNovidadesDoSite,
+  lerSemanas,
+  linhaDoTempo,
+  nomeDoMes,
+  plural,
+} from './novidades';
 
 describe('novidades', () => {
   it('lê as semanas de dados e descarta o que está fora do formato', () => {
@@ -45,5 +55,37 @@ describe('novidades', () => {
   it('escreve singular e plural', () => {
     expect(plural(1, 'empresa', 'empresas')).toBe('1 empresa');
     expect(plural(1500, 'empresa', 'empresas')).toBe('1.500 empresas');
+  });
+});
+
+describe('agrupamento da linha do tempo', () => {
+  const linha = linhaDoTempo(
+    lerNovidadesDoSite([
+      { data: '2026-12-03', texto: 'Aba nova' },
+      { data: '2026-12-03', texto: 'Selo' },
+      { data: '2026-11-22', texto: 'Apoio por Pix' },
+    ]),
+    lerSemanas([{ data: '2026-12-07', registradas: 150 }]),
+  );
+
+  it('agrupa por mês e por dia, mais recente primeiro', () => {
+    const meses = agruparPorMes(linha);
+    expect(meses.map((m) => m.mes)).toEqual(['2026-12', '2026-11']);
+    expect(meses[0]?.dias.map((d) => [d.data, d.itens.length])).toEqual([
+      ['2026-12-07', 1],
+      ['2026-12-03', 2],
+    ]);
+  });
+
+  it('filtra por tipo e lê o filtro da URL com padrão seguro', () => {
+    expect(agruparPorMes(linha, 'dados').flatMap((m) => m.dias).length).toBe(1);
+    expect(filtroDaUrl('site')).toBe('site');
+    expect(filtroDaUrl('outro')).toBe('');
+  });
+
+  it('escreve mês e dia em português', () => {
+    expect(nomeDoMes('2026-12')).toBe('Dezembro de 2026');
+    expect(diaCurto('2026-12-03')).toBe('03 dez');
+    expect(diaDaSemana('2026-12-03')).toBe('quinta-feira');
   });
 });

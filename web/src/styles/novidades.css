@@ -1,8 +1,99 @@
-.novidades__lista { display: grid; gap: var(--spacing-md); margin: var(--spacing-lg) 0 0; padding: 0; list-style: none; max-width: 760px; }
-.novidade { display: grid; gap: var(--spacing-xs); padding: var(--spacing-md); border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--bg-surface); }
-.novidade__cabeca { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm); color: var(--text-secondary); font-size: 14px; font-weight: 600; }
-.novidade__texto { color: var(--text-primary); }
-.novidade__itens { display: grid; gap: var(--spacing-xs); margin: 0; padding-left: 1.1rem; color: var(--text-secondary); }
-.novidade__itens strong { color: var(--text-primary); }
-.novidade__saidas { color: var(--text-muted); }
-.novidades__vazio { margin-top: var(--spacing-lg); color: var(--text-muted); }
+/* Novidades: linha do tempo editorial, agrupada por mês e por dia.
+   Sem cartões: a estrutura vem da tipografia, dos filetes e da coluna de datas. */
+
+.novidades { max-width: 960px; gap: 0; }
+.novidades__cabeca { display: grid; gap: var(--spacing-md); justify-items: start; max-width: 640px; }
+.novidades__atualizado { font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+.novidades__filtros {
+  display: flex;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+  width: 100%;
+  border-bottom: 1px solid var(--border-default);
+}
+.novidades__filtros button {
+  padding: 0 0 12px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.novidades__filtros button:hover { color: var(--text-primary); }
+.novidades__filtros button[aria-pressed="true"] { color: var(--text-primary); font-weight: 600; border-bottom-color: var(--brand-casario); }
+
+.novidades__mes { width: 100%; padding-top: var(--spacing-2xl); }
+.novidades__mes h2 { font-size: clamp(24px, 3vw, 30px); font-weight: 700; padding-bottom: var(--spacing-sm); }
+
+.novidades__dia {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  gap: var(--spacing-xl);
+  padding-block: var(--spacing-lg) var(--spacing-xl);
+  border-top: 1px solid var(--border-default);
+}
+.novidades__quando {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 88px);
+  align-self: start;
+  display: grid;
+  gap: 2px;
+}
+.novidades__data { font-family: var(--fonte-display); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.novidades__semana { font-size: 14px; color: var(--text-muted); }
+.novidades__tipos { display: flex; gap: var(--spacing-sm); margin-top: var(--spacing-xs); }
+.novidades__tipo { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+.novidades__tipo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.novidades__tipo--site { color: var(--accent-blue); }
+.novidades__tipo--dados { color: var(--action-primary); }
+
+.novidades__itens { display: grid; gap: var(--spacing-md); }
+.novidade__frase {
+  font-family: var(--fonte-display);
+  font-size: clamp(18px, 1.8vw, 20px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+.novidade__frase + .novidade__frase { padding-top: var(--spacing-md); border-top: 1px dashed var(--border-default); }
+
+.boletim { display: grid; gap: var(--spacing-md); }
+.boletim__titulo { font-family: var(--fonte-texto); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.boletim__numeros { display: flex; flex-wrap: wrap; margin: 0; }
+.boletim__numero {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 128px;
+  padding: 0 var(--spacing-lg) 0 0;
+  margin: 0 var(--spacing-lg) var(--spacing-sm) 0;
+  border-right: 1px solid var(--border-default);
+}
+.boletim__numero:last-child { border-right: 0; }
+.boletim__numero dd { order: -1; margin: 0; font-family: var(--fonte-display); font-size: clamp(36px, 5vw, 48px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--action-primary); }
+.boletim__numero dt { font-size: 14px; color: var(--text-secondary); max-width: 16ch; }
+.boletim__numero dt a { color: inherit; text-decoration-color: var(--border-strong); }
+.boletim__nomes { color: var(--text-secondary); max-width: 68ch; }
+.boletim__rotulo { font-weight: 600; color: var(--text-primary); }
+.boletim__nomes a { color: var(--text-primary); text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.boletim__saidas { font-size: 14px; color: var(--text-muted); }
+
+.novidades__vazio { padding-top: var(--spacing-xl); color: var(--text-muted); max-width: 60ch; }
+.novidades__carregando { display: grid; gap: var(--spacing-sm); width: 100%; max-width: 640px; padding-top: var(--spacing-2xl); }
+
+@media (max-width: 720px) {
+  .novidades__dia { grid-template-columns: 1fr; gap: var(--spacing-sm); }
+  .novidades__quando { position: static; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--spacing-sm); }
+  .novidades__data { font-size: 18px; }
+  .novidades__tipos { margin-top: 0; }
+  .boletim__numero { min-width: 0; flex: 1 1 40%; padding-right: var(--spacing-md); margin-right: var(--spacing-md); }
+  .boletim__numero:nth-child(2n) { border-right: 0; }
+}

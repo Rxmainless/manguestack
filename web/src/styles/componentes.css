@@ -49,6 +49,8 @@
 .rodape a { color: var(--brand-gold); }
 
 @media (max-width: 560px) { .logo__nome { display: none; } }
+@media (max-width: 420px) { .cabecalho__nav { gap: 0; } .cabecalho__link { padding: 10px 8px; font-size: 14px; } }
+@media (max-width: 359px) { .cabecalho__link { padding: 10px 5px; font-size: 13px; } }
 .rodape__links { display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-lg); margin-top: var(--spacing-xs); }
 
 .apoio { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-lg); margin-top: var(--spacing-lg); padding-top: var(--spacing-lg); border-top: 1px solid color-mix(in srgb, var(--text-on-band) 14%, transparent); }
