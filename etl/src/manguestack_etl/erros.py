@@ -16,3 +16,7 @@ class QuedaBrusca(ErroPipeline):
 
 class ErroCuradoria(ErroPipeline):
     pass
+
+
+class MudancaBrusca(ErroPipeline):
+    pass

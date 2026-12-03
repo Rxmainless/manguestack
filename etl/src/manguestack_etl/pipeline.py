@@ -27,8 +27,8 @@ from .logos import LogosOtimizados, escrever_logos, otimizar_logos
 from .modelos import Fonte
 from .pessoas import cita_pessoa
 from .privacidade import verificar_publicacao
-from .publicacao import embarcadas_publicadas, escrever
-from .salvaguardas import verificar_queda
+from .publicacao import embarcadas_publicadas, empresas_publicadas, escrever
+from .salvaguardas import verificar_mudancas, verificar_queda
 from .transformacao import (
     contar_por_area,
     contar_por_bairro,
@@ -131,10 +131,14 @@ def executar(
     checar_sites: Callable[[list[str]], dict[str, SiteVerificado]] | None = None,
     preparar_logos: Callable[[list[dict[str, Any]]], LogosOtimizados] | None = None,
     origem_bot: Mapping[str, set[str]] | None = None,
+    anterior_empresas: Path | None = None,
+    aceitar_mudancas: bool = False,
 ) -> Publicacao:
     publicacao = gerar_publicacao(cliente, chave, hoje, curadoria, esperar, checar_sites, origem_bot)
     embarcadas = publicacao.arquivos["panorama.json"]["ecossistema"]["embarcadas_no_diretorio"]
     verificar_queda(embarcadas, embarcadas_publicadas(anterior))
+    if not aceitar_mudancas:
+        verificar_mudancas(empresas_publicadas(anterior_empresas), publicacao.arquivos["empresas.json"])
     logos = preparar_logos(publicacao.arquivos["empresas.json"]) if preparar_logos else None
     if logos:
         publicacao.arquivos["empresas.json"] = logos.empresas
@@ -213,9 +217,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             checar_sites=verificar_sites,
             preparar_logos=otimizar_logos,
             origem_bot=origem_bot,
+            anterior_empresas=argumentos.anterior_empresas,
+            aceitar_mudancas=argumentos.aceitar_mudancas,
         )
     except ErroPipeline as erro:
         print(f"Pipeline interrompido: {erro}", file=sys.stderr)
+        if argumentos.excecoes:
+            with argumentos.excecoes.open("a", encoding="utf-8") as arquivo:
+                arquivo.write(f"- Publicação bloqueada: {erro}\n")
         return 1
     print("\n".join(resumo(publicacao, argumentos.saida)))
     return 0
@@ -228,6 +237,9 @@ def _argumentos() -> argparse.ArgumentParser:
     parser.add_argument("--curadoria", type=Path, default=Path(config.CURADORIA_PADRAO))
     parser.add_argument("--automatica", type=Path, default=Path(config.CURADORIA_AUTOMATICA_PADRAO))
     parser.add_argument("--ignorar", type=Path, default=Path(config.CURADORIA_IGNORAR_PADRAO))
+    parser.add_argument("--anterior-empresas", type=Path, default=None)
+    parser.add_argument("--aceitar-mudancas", action="store_true")
+    parser.add_argument("--excecoes", type=Path, default=None)
     return parser
 
 

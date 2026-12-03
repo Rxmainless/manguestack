@@ -50,3 +50,6 @@ INTERVALO_BRASILAPI: Final = 1.0
 CURADORIA_PADRAO: Final = "../curadoria/empresas.yaml"
 CURADORIA_AUTOMATICA_PADRAO: Final = "../curadoria/automatica.yaml"
 CURADORIA_IGNORAR_PADRAO: Final = "../curadoria/ignorar.yaml"
+CURADORIA_SAUDE_PADRAO: Final = "../curadoria/saude.yaml"
+MUDANCA_MAXIMA_EMPRESAS: Final = 0.15
+MINIMO_PARA_LIMITE_DE_MUDANCAS: Final = 50
