@@ -111,7 +111,11 @@ def _completar(
             verificacao = {**asdict(encontrada), "data": hoje}
             fontes["verificacao"] = {"fonte": FONTE_VERIFICACAO, "data": hoje}
 
-    return {**ficha, "fontes": fontes, "links": links, "verificacao": verificacao}
+    if verificacao is None:
+        verificacao = ficha.get("verificacao_registro")
+    resultado = {**ficha, "fontes": fontes, "links": links, "verificacao": verificacao}
+    resultado.pop("verificacao_registro", None)
+    return resultado
 
 
 PENDENCIA_SEM_SITE = "sem_site"
@@ -121,6 +125,7 @@ PENDENCIA_SEM_TECNOLOGIAS = "sem_tecnologias"
 PENDENCIA_SEM_LINK_DIRETO = "sem_link_direto"
 PENDENCIA_LINKS_NAO_REVISADOS = "links_nao_revisados"
 PENDENCIA_CADASTRO_NAO_VERIFICADO = "cadastro_nao_verificado"
+PENDENCIA_REGISTRO_SEM_SITE = "registro_sem_site"
 
 
 def aplicar_pendencias(
@@ -132,8 +137,9 @@ def aplicar_pendencias(
         fontes = dict(empresa["fontes"])
         pendencias: list[str] = []
         site = links.get("site")
+        registro = empresa.get("origem") == "registro"
         if not site:
-            pendencias.append(PENDENCIA_SEM_SITE)
+            pendencias.append(PENDENCIA_REGISTRO_SEM_SITE if registro else PENDENCIA_SEM_SITE)
         elif sites is not None and site in sites:
             verificado = sites[site]
             if not verificado.responde:
@@ -144,10 +150,11 @@ def aplicar_pendencias(
                 links["site"] = verificado.endereco
                 if not verificado.seguro:
                     pendencias.append(PENDENCIA_SITE_SEM_HTTPS)
-        if not empresa["tecnologias"]:
+        if not empresa["tecnologias"] and not registro:
             pendencias.append(PENDENCIA_SEM_TECNOLOGIAS)
         if "links" not in fontes and "links_automaticos" not in fontes:
-            pendencias.append(PENDENCIA_LINKS_NAO_REVISADOS)
+            if not registro:
+                pendencias.append(PENDENCIA_LINKS_NAO_REVISADOS)
         elif not (links.get("linkedin") or links.get("vagas")):
             pendencias.append(PENDENCIA_SEM_LINK_DIRETO)
         if empresa["verificacao"] is None:

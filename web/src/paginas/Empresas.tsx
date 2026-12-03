@@ -14,6 +14,8 @@ import {
   ordenarEmpresas,
   temDadosParciais,
   type Completude,
+  type FiltroDeOrigem,
+  contarRegistradas,
   type Ordenacao,
   type Visao,
 } from '../lib/empresas';
@@ -46,6 +48,7 @@ export function Empresas() {
   const filtros = filtrosDaUrl(parametros);
   const { area, tecnologia, comVagas } = filtros;
   const completude = filtros.completude ?? '';
+  const origem = filtros.origem ?? '';
   const { ordenacao, direcao, visao } = ordenacaoDaUrl(parametros);
   const [busca, setBusca] = useState(filtros.busca);
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);
@@ -59,9 +62,10 @@ export function Empresas() {
   const tecnologias = useMemo(() => contarTecnologias(ordenadas), [ordenadas]);
   const totalComVagas = useMemo(() => ordenadas.filter((e) => e.links.vagas).length, [ordenadas]);
   const totalParciais = useMemo(() => ordenadas.filter(temDadosParciais).length, [ordenadas]);
+  const totalRegistradas = useMemo(() => contarRegistradas(ordenadas), [ordenadas]);
   const filtradas = useMemo(
-    () => filtrarEmpresas(ordenadas, { busca: buscaAdiada, area, tecnologia, comVagas, completude }),
-    [ordenadas, buscaAdiada, area, tecnologia, comVagas, completude],
+    () => filtrarEmpresas(ordenadas, { busca: buscaAdiada, area, tecnologia, comVagas, completude, origem }),
+    [ordenadas, buscaAdiada, area, tecnologia, comVagas, completude, origem],
   );
 
   const atualizar = (mudancas: Record<string, string | null>) => {
@@ -87,19 +91,20 @@ export function Empresas() {
 
   const limpar = () => {
     setBusca('');
-    atualizar({ busca: null, area: null, tecnologia: null, vagas: null, completude: null });
+    atualizar({ busca: null, area: null, tecnologia: null, vagas: null, completude: null, origem: null });
   };
 
-  const temFiltro = Boolean(busca.trim() || area || tecnologia || comVagas || completude);
-  const filtrosAtivos = [area, tecnologia, completude, comVagas].filter(Boolean).length;
+  const temFiltro = Boolean(busca.trim() || area || tecnologia || comVagas || completude || origem);
+  const filtrosAtivos = [area, tecnologia, completude, comVagas, origem].filter(Boolean).length;
 
   return (
     <section className="conteudo pagina pagina--larga">
       <p className="sobretitulo">Conhecer</p>
       <h1 className="pagina__titulo">Empresas</h1>
       <p className="pagina__texto">
-        As empresas do ecossistema de tecnologia do Recife, a partir do diretório público do Porto Digital e da curadoria da
-        MangueStack. Cada página mostra de onde veio cada informação.
+        As empresas do ecossistema de tecnologia do Recife: as do diretório público do Porto Digital e as empresas de
+        tecnologia com registro oficial na cidade, conferidas na Receita Federal. Cada página mostra de onde veio cada
+        informação.
       </p>
 
       <form
@@ -157,6 +162,18 @@ export function Empresas() {
                   {nome} ({total})
                 </option>
               ))}
+            </select>
+          </div>
+          <div className="filtros__campo">
+            <label htmlFor="origem">Origem</label>
+            <select
+              id="origem"
+              value={origem}
+              onChange={(evento) => atualizar({ origem: (evento.target.value as FiltroDeOrigem) || null })}
+            >
+              <option value="">Todas</option>
+              <option value="porto-digital">Porto Digital ({ordenadas.length - totalRegistradas})</option>
+              <option value="registro">Registro oficial ({totalRegistradas})</option>
             </select>
           </div>
           <div className="filtros__campo">

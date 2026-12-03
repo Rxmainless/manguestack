@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import exemplo from '../../dados-exemplo/empresas.json';
 import {
   contarAreas,
+  contarRegistradas,
   contarTecnologias,
   dataBrasileira,
   enderecoDoLogo,
@@ -106,7 +107,7 @@ describe('ordenação e contagem', () => {
 describe('filtros na URL', () => {
   it('lê e escreve os filtros sem parâmetros vazios', () => {
     const filtros = filtrosDaUrl(new URLSearchParams('busca=jogos&area=Sa%C3%BAde&vagas=1'));
-    expect(filtros).toEqual({ busca: 'jogos', area: 'Saúde', tecnologia: '', comVagas: true, completude: '' });
+    expect(filtros).toEqual({ busca: 'jogos', area: 'Saúde', tecnologia: '', comVagas: true, completude: '', origem: '' });
     expect(urlDosFiltros(filtros).toString()).toBe('busca=jogos&area=Sa%C3%BAde&vagas=1');
     expect(urlDosFiltros(semFiltro).toString()).toBe('');
   });
@@ -234,5 +235,57 @@ describe('enderecoDoLogo', () => {
     expect(enderecoDoLogo('/data/../segredo.webp')).toBeNull();
     expect(enderecoDoLogo('/outro/1.webp')).toBeNull();
     expect(enderecoDoLogo('javascript:alert(1)')).toBeNull();
+  });
+});
+
+describe('empresas registradas', () => {
+  const dados = [
+    {
+      id: 10,
+      nome: 'Alfa Sistemas',
+      area_principal: 'Consultoria e Desenvolvimento de Sistemas',
+      origem: 'porto-digital',
+    },
+    {
+      id: 'rg-0001',
+      nome: 'Beta Software',
+      area_principal: 'Consultoria e Desenvolvimento de Sistemas',
+      origem: 'registro',
+      atividade: 'Desenvolvimento de programas de computador sob encomenda',
+      bairro: 'Boa Viagem',
+      abertura: 2019,
+      pendencias: ['registro_sem_site'],
+    },
+  ];
+
+  it('lê a origem, a atividade, o bairro e o ano', () => {
+    const [alfa, beta] = lerEmpresas(dados) ?? [];
+    expect(alfa?.origem).toBe('porto-digital');
+    expect(alfa?.atividade).toBeNull();
+    expect(beta).toMatchObject({ origem: 'registro', bairro: 'Boa Viagem', abertura: 2019 });
+  });
+
+  it('filtra pela origem e acha pela atividade ou pelo bairro', () => {
+    const empresas = lerEmpresas(dados) ?? [];
+    const base = { busca: '', area: '', tecnologia: '', comVagas: false };
+    expect(filtrarEmpresas(empresas, { ...base, origem: 'registro' }).map((e) => e.id)).toEqual(['rg-0001']);
+    expect(filtrarEmpresas(empresas, { ...base, origem: 'porto-digital' }).map((e) => e.id)).toEqual(['10']);
+    expect(filtrarEmpresas(empresas, { ...base, busca: 'sob encomenda' }).map((e) => e.id)).toEqual(['rg-0001']);
+    expect(filtrarEmpresas(empresas, { ...base, busca: 'boa viagem' }).map((e) => e.id)).toEqual(['rg-0001']);
+    expect(contarRegistradas(empresas)).toBe(1);
+  });
+
+  it('guarda o filtro de origem na URL', () => {
+    const filtros = filtrosDaUrl(new URLSearchParams('origem=registro'));
+    expect(filtros.origem).toBe('registro');
+    expect(urlDosFiltros(filtros).get('origem')).toBe('registro');
+    expect(filtrosDaUrl(new URLSearchParams('origem=outra')).origem).toBe('');
+  });
+
+  it('explica a falta de site sem citar o Porto Digital', () => {
+    const [, beta] = lerEmpresas(dados) ?? [];
+    const [pendencia] = pendenciasExplicadas(beta!);
+    expect(pendencia?.texto).toContain('cadastro oficial');
+    expect(pendencia?.texto).not.toContain('Porto Digital');
   });
 });

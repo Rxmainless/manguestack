@@ -1,0 +1,2 @@
+# CNPJs consultados e recusados (Proposta 003), só como código irreversível
+# (HMAC com o segredo REGISTRO_SEGREDO) e a data da consulta. Gerado pelo bot.

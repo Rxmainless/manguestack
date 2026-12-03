@@ -33,7 +33,7 @@ jobs:
     name: Curadoria automática
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
@@ -80,20 +80,31 @@ jobs:
           manguestack-curar --empresas "$RUNNER_TEMP/empresas.json" --resumo "$RUNNER_TEMP/resumo.md"
           cat "$RUNNER_TEMP/resumo.md" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Conferir o lote de empresas registradas
+        if: steps.empresas.outputs.ok == 'true'
+        working-directory: etl
+        env:
+          REGISTRO_SEGREDO: ${{ secrets.REGISTRO_SEGREDO }}
+        run: |
+          : > "$RUNNER_TEMP/registradas.md"
+          manguestack-registrar --empresas "$RUNNER_TEMP/empresas.json" \
+            --resumo "$RUNNER_TEMP/registradas.md" --excecoes "$RUNNER_TEMP/excecoes/curadoria.md"
+          cat "$RUNNER_TEMP/registradas.md" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Gravar na main o que o bot decidiu
         if: steps.empresas.outputs.ok == 'true'
         run: |
-          if git diff --quiet -- curadoria/automatica.yaml curadoria/saude.yaml; then
+          if git diff --quiet -- curadoria/automatica.yaml curadoria/saude.yaml curadoria/registradas.yaml curadoria/recusadas.txt; then
             echo "Nada mudou nesta semana."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add curadoria/automatica.yaml curadoria/saude.yaml
+          git add curadoria/automatica.yaml curadoria/saude.yaml curadoria/registradas.yaml curadoria/recusadas.txt
           {
             echo "chore(curadoria): curadoria automática da semana"
             echo
-            grep -h '^- ' "$RUNNER_TEMP/saude.md" "$RUNNER_TEMP/resumo.md"
+            grep -h '^- ' "$RUNNER_TEMP/saude.md" "$RUNNER_TEMP/resumo.md" "$RUNNER_TEMP/registradas.md" || true
           } > "$RUNNER_TEMP/mensagem.txt"
           git commit --quiet --file "$RUNNER_TEMP/mensagem.txt"
           git push origin "HEAD:${GITHUB_REF_NAME}"

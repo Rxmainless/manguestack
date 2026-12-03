@@ -72,6 +72,7 @@ Segredos do repositório (Settings → Secrets and variables → Actions):
 | `PORTO_DIGITAL_CHAVE` | Chave pública do diretório de embarcadas |
 | `CLOUDFLARE_API_TOKEN` | Token com permissão só de Cloudflare Pages: Edit |
 | `CLOUDFLARE_ACCOUNT_ID` | Identificador da conta no Cloudflare |
+| `REGISTRO_SEGREDO` | Texto longo e aleatório que gera os códigos irreversíveis dos CNPJs recusados das empresas registradas. Sem ele, a coleta de registradas fica parada e a issue "Exceções da semana" avisa |
 
 A variável `RAMO_PUBLICACAO` define o endereço: sem ela, o site vai para a prévia protegida `validacao.manguestack.pages.dev`; com `main`, para `manguestack.pages.dev`.
 

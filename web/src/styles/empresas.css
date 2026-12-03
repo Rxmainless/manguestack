@@ -53,6 +53,12 @@
 .empresa__descricao { font-size: 19px; color: var(--text-primary); }
 .empresa__acoes { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
 .empresa__sem-links { color: var(--text-muted); font-size: 15px; }
+.empresa__registro { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--spacing-sm); margin: 0; }
+.empresa__registro div { display: grid; align-content: start; gap: 2px; padding: var(--spacing-sm); border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--bg-surface); }
+.empresa__registro dt { font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+.empresa__registro dd { margin: 0; color: var(--text-primary); }
+.empresa__convite { display: grid; gap: var(--spacing-sm); justify-items: start; padding: var(--spacing-md); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); }
+.empresa__convite p { color: var(--text-secondary); }
 .empresa__bloco { display: grid; gap: var(--spacing-xs); padding-top: var(--spacing-lg); border-top: 1px solid var(--border-default); }
 .empresa__bloco p { color: var(--text-secondary); }
 .empresa__subtitulo { font-size: 20px; }

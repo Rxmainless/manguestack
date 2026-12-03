@@ -20,8 +20,15 @@ export interface LinksDaEmpresa {
   vagas?: string;
 }
 
+export type Origem = 'porto-digital' | 'curadoria' | 'registro';
+export type FiltroDeOrigem = '' | 'porto-digital' | 'registro';
+
 export interface Empresa {
   id: string;
+  origem: Origem;
+  atividade: string | null;
+  bairro: string | null;
+  abertura: number | null;
   nome: string;
   logo: string | null;
   descricao: string;
@@ -48,6 +55,7 @@ export interface Filtros {
   tecnologia: string;
   comVagas: boolean;
   completude?: Completude;
+  origem?: FiltroDeOrigem;
 }
 
 export interface ExplicacaoPendencia {
@@ -61,11 +69,16 @@ const PENDENCIAS: Record<string, ExplicacaoPendencia> = {
   sem_tecnologias: { rotulo: 'Sem tecnologias', texto: 'A empresa não informou ao diretório as tecnologias que usa.' },
   sem_link_direto: {
     rotulo: 'Sem link direto',
-    texto: 'A empresa não publica LinkedIn nem página de vagas no site oficial. Use o site ou o perfil no Porto Digital.',
+    texto: 'A empresa não publica LinkedIn nem página de vagas no site oficial. Use o site para conhecer a empresa.',
   },
   links_nao_revisados: {
     rotulo: 'Links não revisados',
     texto: 'O LinkedIn e a página de vagas desta empresa ainda não passaram pela curadoria.',
+  },
+  registro_sem_site: {
+    rotulo: 'Sem site',
+    texto:
+      'O cadastro oficial não informa o site desta empresa. Se ela for sua, envie o site oficial e ela passa a aparecer com LinkedIn e vagas.',
   },
   cadastro_nao_verificado: {
     rotulo: 'Cadastro não verificado',
@@ -175,8 +188,13 @@ function lerEmpresa(valor: unknown): Empresa | null {
   const nome = texto(r.nome);
   const areaPrincipal = texto(r.area_principal);
   if (!id || !nome || !areaPrincipal) return null;
+  const origem: Origem = r.origem === 'registro' || r.origem === 'curadoria' ? r.origem : 'porto-digital';
   return {
     id,
+    origem,
+    atividade: texto(r.atividade),
+    bairro: texto(r.bairro),
+    abertura: typeof r.abertura === 'number' && Number.isInteger(r.abertura) ? r.abertura : null,
     nome,
     logo: enderecoDoLogo(r.logo),
     descricao: texto(r.descricao) ?? '',
@@ -209,9 +227,11 @@ export function filtrarEmpresas(empresas: readonly Empresa[], filtros: Filtros):
     if (filtros.comVagas && !empresa.links.vagas) return false;
     if (filtros.completude === 'completas' && temDadosParciais(empresa)) return false;
     if (filtros.completude === 'parciais' && !temDadosParciais(empresa)) return false;
+    if (filtros.origem === 'registro' && empresa.origem !== 'registro') return false;
+    if (filtros.origem === 'porto-digital' && empresa.origem === 'registro') return false;
     if (termos.length === 0) return true;
     const alvo = normalizar(
-      `${empresa.nome} ${empresa.descricao} ${empresa.areaPrincipal} ${empresa.areaSecundaria ?? ''} ${empresa.tecnologias.join(' ')}`,
+      `${empresa.nome} ${empresa.descricao} ${empresa.areaPrincipal} ${empresa.areaSecundaria ?? ''} ${empresa.tecnologias.join(' ')} ${empresa.atividade ?? ''} ${empresa.bairro ?? ''}`,
     );
     return termos.every((termo) => alvo.includes(termo));
   });
@@ -268,7 +288,16 @@ export function filtrosDaUrl(parametros: URLSearchParams): Filtros {
     tecnologia: parametros.get('tecnologia') ?? '',
     comVagas: parametros.get('vagas') === '1',
     completude: lerCompletude(parametros.get('completude')),
+    origem: lerOrigem(parametros.get('origem')),
   };
+}
+
+function lerOrigem(valor: string | null): FiltroDeOrigem {
+  return valor === 'porto-digital' || valor === 'registro' ? valor : '';
+}
+
+export function contarRegistradas(empresas: readonly Empresa[]): number {
+  return empresas.filter((empresa) => empresa.origem === 'registro').length;
 }
 
 function lerCompletude(valor: string | null): Completude {
@@ -282,6 +311,7 @@ export function urlDosFiltros(filtros: Filtros): URLSearchParams {
   if (filtros.tecnologia) parametros.set('tecnologia', filtros.tecnologia);
   if (filtros.comVagas) parametros.set('vagas', '1');
   if (filtros.completude) parametros.set('completude', filtros.completude);
+  if (filtros.origem) parametros.set('origem', filtros.origem);
   return parametros;
 }
 

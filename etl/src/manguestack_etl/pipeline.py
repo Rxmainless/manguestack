@@ -28,6 +28,7 @@ from .modelos import Fonte
 from .pessoas import cita_pessoa
 from .privacidade import verificar_publicacao
 from .publicacao import embarcadas_publicadas, empresas_publicadas, escrever
+from .registradas import Registrada, ficha_registrada, ler_registradas, publicaveis
 from .salvaguardas import verificar_mudancas, verificar_queda
 from .transformacao import (
     contar_por_area,
@@ -57,6 +58,7 @@ def gerar_publicacao(
     esperar: Callable[[float], None] = time.sleep,
     checar_sites: Callable[[list[str]], dict[str, SiteVerificado]] | None = None,
     origem_bot: Mapping[str, set[str]] | None = None,
+    registradas: Sequence[Registrada] = (),
 ) -> Publicacao:
     coletado_em = hoje.isoformat()
     prefeitura = Fonte(
@@ -93,6 +95,7 @@ def gerar_publicacao(
     }
 
     fichas = [ficha_empresa(e, porto_digital) for e in sorted(embarcadas, key=lambda e: e.id)]
+    fichas += [ficha_registrada(r) for r in registradas]
     verificacao = verificar_cnpjs(
         cliente, (e.cnpj for e in curadoria if e.cnpj), (r.cnpj for r in ativas), esperar
     )
@@ -133,8 +136,11 @@ def executar(
     origem_bot: Mapping[str, set[str]] | None = None,
     anterior_empresas: Path | None = None,
     aceitar_mudancas: bool = False,
+    registradas: Sequence[Registrada] = (),
 ) -> Publicacao:
-    publicacao = gerar_publicacao(cliente, chave, hoje, curadoria, esperar, checar_sites, origem_bot)
+    publicacao = gerar_publicacao(
+        cliente, chave, hoje, curadoria, esperar, checar_sites, origem_bot, registradas
+    )
     embarcadas = publicacao.arquivos["panorama.json"]["ecossistema"]["embarcadas_no_diretorio"]
     verificar_queda(embarcadas, embarcadas_publicadas(anterior))
     if not aceitar_mudancas:
@@ -161,6 +167,7 @@ def resumo(publicacao: Publicacao, destino: Path) -> list[str]:
     panorama = publicacao.arquivos["panorama.json"]
     empresas = publicacao.arquivos["empresas.json"]
     curadas = sum(1 for e in empresas if e["origem"] == "curadoria" or _tem_fonte_da_curadoria(e))
+    registradas = sum(1 for e in empresas if e["origem"] == "registro")
     com_tecnologias = sum(1 for e in empresas if e["tecnologias"])
     com_site = sum(1 for e in empresas if e["links"].get("site"))
     fora_do_ar = sum(1 for e in empresas if "site_fora_do_ar" in e["pendencias"])
@@ -175,6 +182,7 @@ def resumo(publicacao: Publicacao, destino: Path) -> list[str]:
         f"    {publicacao.logos} logos otimizados, {publicacao.logos_com_falha} não puderam ser baixados",
         f"  Prefeitura do Recife: {panorama['empresas_ti']['ativas']} empresas de TI ativas ({modo})",
         f"  Curadoria: {curadas} empresas, {verificadas} verificadas pelo CNPJ",
+        f"  Empresas registradas (Proposta 003): {registradas}",
         f"Arquivos gravados em {destino}.",
     ]
     linhas.extend(f"Aviso: {aviso}" for aviso in publicacao.avisos)
@@ -202,11 +210,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Defina a variável de ambiente {config.PORTO_DIGITAL_VARIAVEL_CHAVE}.", file=sys.stderr)
         return 2
     try:
+        ignoradas = ler_ignoradas(argumentos.ignorar)
         curadoria, origem_bot = combinar(
             ler_curadoria(argumentos.curadoria),
             ler_automatica(argumentos.automatica),
-            ler_ignoradas(argumentos.ignorar),
+            ignoradas,
         )
+        registradas = publicaveis(ler_registradas(argumentos.registradas), ignoradas.empresas)
         publicacao = executar(
             argumentos.saida,
             argumentos.anterior,
@@ -219,6 +229,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             origem_bot=origem_bot,
             anterior_empresas=argumentos.anterior_empresas,
             aceitar_mudancas=argumentos.aceitar_mudancas,
+            registradas=registradas,
         )
     except ErroPipeline as erro:
         print(f"Pipeline interrompido: {erro}", file=sys.stderr)
@@ -238,6 +249,7 @@ def _argumentos() -> argparse.ArgumentParser:
     parser.add_argument("--automatica", type=Path, default=Path(config.CURADORIA_AUTOMATICA_PADRAO))
     parser.add_argument("--ignorar", type=Path, default=Path(config.CURADORIA_IGNORAR_PADRAO))
     parser.add_argument("--anterior-empresas", type=Path, default=None)
+    parser.add_argument("--registradas", type=Path, default=Path(config.CURADORIA_REGISTRADAS_PADRAO))
     parser.add_argument("--aceitar-mudancas", action="store_true")
     parser.add_argument("--excecoes", type=Path, default=None)
     return parser

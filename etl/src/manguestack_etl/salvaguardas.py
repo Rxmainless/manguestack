@@ -28,8 +28,9 @@ def contar_mudancas(
     anteriores: Sequence[Mapping[str, Any]], novas: Sequence[Mapping[str, Any]]
 ) -> tuple[int, int]:
     """Quantas empresas entraram, saíram ou mudaram de links ou selo; e a base de comparação."""
-    antes = {str(e.get("id")): _assinatura(e) for e in anteriores}
-    depois = {str(e.get("id")): _assinatura(e) for e in novas}
+    # Empresas registradas (Proposta 003) entram em lotes e têm disjuntor próprio.
+    antes = {str(e.get("id")): _assinatura(e) for e in anteriores if not str(e.get("id")).startswith("rg-")}
+    depois = {str(e.get("id")): _assinatura(e) for e in novas if not str(e.get("id")).startswith("rg-")}
     ids = set(antes) | set(depois)
     mudadas = sum(1 for i in ids if antes.get(i) != depois.get(i))
     return mudadas, len(antes)

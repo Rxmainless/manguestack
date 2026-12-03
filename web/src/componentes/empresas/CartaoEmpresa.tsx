@@ -24,7 +24,11 @@ export function CartaoEmpresa({ empresa }: Props) {
           <p className="cartao-empresa__areas">{areas}</p>
         </div>
       </div>
-      {empresa.descricao && <p className="cartao-empresa__descricao">{empresa.descricao}</p>}
+      {empresa.descricao ? (
+        <p className="cartao-empresa__descricao">{empresa.descricao}</p>
+      ) : (
+        empresa.atividade && <p className="cartao-empresa__descricao">{empresa.atividade}</p>
+      )}
       {empresa.tecnologias.length > 0 && (
         <p className="cartao-empresa__tecnologias">
           <span className="visualmente-oculto">Tecnologias: </span>
@@ -33,7 +37,11 @@ export function CartaoEmpresa({ empresa }: Props) {
         </p>
       )}
       <ul className="cartao-empresa__selos" aria-label="Destaques">
-        <li className="etiqueta">{empresa.tipo}</li>
+        {empresa.origem === 'registro' ? (
+          <li className="etiqueta">Registro oficial</li>
+        ) : (
+          <li className="etiqueta">{empresa.tipo}</li>
+        )}
         {empresa.links.vagas && <li className="etiqueta etiqueta--vagas">Página de vagas</li>}
         {verificadaAtiva(empresa) && <li className="etiqueta etiqueta--verificada">Verificada</li>}
       </ul>
