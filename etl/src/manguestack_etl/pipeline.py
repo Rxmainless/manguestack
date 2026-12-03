@@ -2,16 +2,23 @@ import argparse
 import os
 import sys
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
 from . import config
+from .automatica import combinar, ler_automatica, ler_ignoradas
 from .cliente_http import ClienteHttp, ClienteRequests
 from .curadoria import EntradaCuradoria, ler_curadoria
-from .diretorio import FONTE_CURADORIA, FONTE_VERIFICACAO, aplicar_pendencias, montar_diretorio
+from .diretorio import (
+    FONTE_AUTOMATICA,
+    FONTE_CURADORIA,
+    FONTE_VERIFICACAO,
+    aplicar_pendencias,
+    montar_diretorio,
+)
 from .disponibilidade import SiteVerificado, verificar_sites
 from .erros import ErroPipeline
 from .fontes.porto_digital import buscar_embarcadas
@@ -49,6 +56,7 @@ def gerar_publicacao(
     curadoria: Sequence[EntradaCuradoria] = (),
     esperar: Callable[[float], None] = time.sleep,
     checar_sites: Callable[[list[str]], dict[str, SiteVerificado]] | None = None,
+    origem_bot: Mapping[str, set[str]] | None = None,
 ) -> Publicacao:
     coletado_em = hoje.isoformat()
     prefeitura = Fonte(
@@ -89,7 +97,7 @@ def gerar_publicacao(
         cliente, (e.cnpj for e in curadoria if e.cnpj), (r.cnpj for r in ativas), esperar
     )
     diretorio = montar_diretorio(
-        fichas, curadoria, verificacao.verificacoes, coletado_em, verificacao.ocultar
+        fichas, curadoria, verificacao.verificacoes, coletado_em, verificacao.ocultar, origem_bot
     )
     enderecos = [e["links"]["site"] for e in diretorio.empresas if e["links"].get("site")]
     sites = checar_sites(enderecos) if checar_sites else None
@@ -122,8 +130,9 @@ def executar(
     esperar: Callable[[float], None] = time.sleep,
     checar_sites: Callable[[list[str]], dict[str, SiteVerificado]] | None = None,
     preparar_logos: Callable[[list[dict[str, Any]]], LogosOtimizados] | None = None,
+    origem_bot: Mapping[str, set[str]] | None = None,
 ) -> Publicacao:
-    publicacao = gerar_publicacao(cliente, chave, hoje, curadoria, esperar, checar_sites)
+    publicacao = gerar_publicacao(cliente, chave, hoje, curadoria, esperar, checar_sites, origem_bot)
     embarcadas = publicacao.arquivos["panorama.json"]["ecossistema"]["embarcadas_no_diretorio"]
     verificar_queda(embarcadas, embarcadas_publicadas(anterior))
     logos = preparar_logos(publicacao.arquivos["empresas.json"]) if preparar_logos else None
@@ -138,7 +147,10 @@ def executar(
 
 
 def _tem_fonte_da_curadoria(empresa: dict[str, Any]) -> bool:
-    return any(f["fonte"] in (FONTE_CURADORIA, FONTE_VERIFICACAO) for f in empresa["fontes"].values())
+    return any(
+        f["fonte"] in (FONTE_CURADORIA, FONTE_AUTOMATICA, FONTE_VERIFICACAO)
+        for f in empresa["fontes"].values()
+    )
 
 
 def resumo(publicacao: Publicacao, destino: Path) -> list[str]:
@@ -186,7 +198,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Defina a variável de ambiente {config.PORTO_DIGITAL_VARIAVEL_CHAVE}.", file=sys.stderr)
         return 2
     try:
-        curadoria = ler_curadoria(argumentos.curadoria)
+        curadoria, origem_bot = combinar(
+            ler_curadoria(argumentos.curadoria),
+            ler_automatica(argumentos.automatica),
+            ler_ignoradas(argumentos.ignorar),
+        )
         publicacao = executar(
             argumentos.saida,
             argumentos.anterior,
@@ -196,6 +212,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             curadoria,
             checar_sites=verificar_sites,
             preparar_logos=otimizar_logos,
+            origem_bot=origem_bot,
         )
     except ErroPipeline as erro:
         print(f"Pipeline interrompido: {erro}", file=sys.stderr)
@@ -209,6 +226,8 @@ def _argumentos() -> argparse.ArgumentParser:
     parser.add_argument("--saida", type=Path, default=Path("../web/public/data"))
     parser.add_argument("--anterior", type=Path, default=None)
     parser.add_argument("--curadoria", type=Path, default=Path(config.CURADORIA_PADRAO))
+    parser.add_argument("--automatica", type=Path, default=Path(config.CURADORIA_AUTOMATICA_PADRAO))
+    parser.add_argument("--ignorar", type=Path, default=Path(config.CURADORIA_IGNORAR_PADRAO))
     return parser
 
 

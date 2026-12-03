@@ -55,6 +55,8 @@ export PORTO_DIGITAL_CHAVE=...           # chave pública do diretório de embar
 
 O workflow [`publicar.yml`](.github/workflows/publicar.yml) roda toda segunda às 6h (horário de Brasília), a cada mudança na `main` e sob demanda. Ele coleta os dados, constrói o site e publica no Cloudflare Pages. Se a coleta falhar, nada é publicado: o site continua com a última versão boa e o GitHub avisa por e-mail.
 
+Na execução semanal (e na manual), antes de coletar, a **curadoria automática** procura LinkedIn, página de vagas e CNPJ no site oficial das empresas e decide cada campo sozinha, sem revisão humana ([Proposta 002](docs/propostas/002-pipeline-autonomo-e-novidades.md)). O que ela aprova vai para `curadoria/automatica.yaml` num commit do `github-actions[bot]` e sai na publicação da mesma execução. Na dúvida, o campo é omitido e procurado de novo na semana seguinte. Detalhes em [`curadoria/README.md`](curadoria/README.md#curadoria-automática).
+
 Segredos do repositório (Settings → Secrets and variables → Actions):
 
 | Segredo | O que é |
