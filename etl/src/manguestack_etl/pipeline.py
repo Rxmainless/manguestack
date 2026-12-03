@@ -25,6 +25,7 @@ from .fontes.porto_digital import buscar_embarcadas
 from .fontes.prefeitura import ColetaPrefeitura, ModoColeta, coletar_empresas
 from .logos import LogosOtimizados, escrever_logos, otimizar_logos
 from .modelos import Fonte
+from .novidades import acumular, calcular, ler_historico
 from .pessoas import cita_pessoa
 from .privacidade import verificar_publicacao
 from .publicacao import embarcadas_publicadas, empresas_publicadas, escrever
@@ -137,14 +138,23 @@ def executar(
     anterior_empresas: Path | None = None,
     aceitar_mudancas: bool = False,
     registradas: Sequence[Registrada] = (),
+    anterior_novidades: Path | None = None,
 ) -> Publicacao:
     publicacao = gerar_publicacao(
         cliente, chave, hoje, curadoria, esperar, checar_sites, origem_bot, registradas
     )
     embarcadas = publicacao.arquivos["panorama.json"]["ecossistema"]["embarcadas_no_diretorio"]
     verificar_queda(embarcadas, embarcadas_publicadas(anterior))
+    anteriores = empresas_publicadas(anterior_empresas)
     if not aceitar_mudancas:
-        verificar_mudancas(empresas_publicadas(anterior_empresas), publicacao.arquivos["empresas.json"])
+        verificar_mudancas(anteriores, publicacao.arquivos["empresas.json"])
+    historico = ler_historico(anterior_novidades)
+    semana = (
+        calcular(anteriores, publicacao.arquivos["empresas.json"], hoje.isoformat())
+        if anteriores is not None
+        else None
+    )
+    publicacao.arquivos["novidades.json"] = acumular(historico, semana)
     logos = preparar_logos(publicacao.arquivos["empresas.json"]) if preparar_logos else None
     if logos:
         publicacao.arquivos["empresas.json"] = logos.empresas
@@ -230,6 +240,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             anterior_empresas=argumentos.anterior_empresas,
             aceitar_mudancas=argumentos.aceitar_mudancas,
             registradas=registradas,
+            anterior_novidades=argumentos.anterior_novidades,
         )
     except ErroPipeline as erro:
         print(f"Pipeline interrompido: {erro}", file=sys.stderr)
@@ -249,6 +260,7 @@ def _argumentos() -> argparse.ArgumentParser:
     parser.add_argument("--automatica", type=Path, default=Path(config.CURADORIA_AUTOMATICA_PADRAO))
     parser.add_argument("--ignorar", type=Path, default=Path(config.CURADORIA_IGNORAR_PADRAO))
     parser.add_argument("--anterior-empresas", type=Path, default=None)
+    parser.add_argument("--anterior-novidades", type=Path, default=None)
     parser.add_argument("--registradas", type=Path, default=Path(config.CURADORIA_REGISTRADAS_PADRAO))
     parser.add_argument("--aceitar-mudancas", action="store_true")
     parser.add_argument("--excecoes", type=Path, default=None)

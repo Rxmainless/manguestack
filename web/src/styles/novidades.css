@@ -1,0 +1,8 @@
+.novidades__lista { display: grid; gap: var(--spacing-md); margin: var(--spacing-lg) 0 0; padding: 0; list-style: none; max-width: 760px; }
+.novidade { display: grid; gap: var(--spacing-xs); padding: var(--spacing-md); border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--bg-surface); }
+.novidade__cabeca { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm); color: var(--text-secondary); font-size: 14px; font-weight: 600; }
+.novidade__texto { color: var(--text-primary); }
+.novidade__itens { display: grid; gap: var(--spacing-xs); margin: 0; padding-left: 1.1rem; color: var(--text-secondary); }
+.novidade__itens strong { color: var(--text-primary); }
+.novidade__saidas { color: var(--text-muted); }
+.novidades__vazio { margin-top: var(--spacing-lg); color: var(--text-muted); }
