@@ -315,6 +315,12 @@ def test_ignoradas_e_quem_saiu_nao_aparecem() -> None:
     assert [r.id for r in publicaveis(entradas, {"rg-0003"})] == ["rg-0001"]
 
 
+def test_nome_que_passou_a_ser_de_pessoa_sai_do_site_sem_travar() -> None:
+    antiga = registrada("rg-0009", CNPJ_A, nome="Brooman e Viana Solucoes")
+    assert nome_de_pessoa(antiga.nome)
+    assert publicaveis([antiga], set()) == []
+
+
 def test_registradas_nao_contam_no_disjuntor_de_15_por_cento() -> None:
     antes: list[dict[str, Any]] = [{"id": i, "links": {}, "verificacao": None} for i in range(100)]
     novas: list[dict[str, Any]] = [
