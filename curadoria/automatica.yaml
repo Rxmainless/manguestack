@@ -1,4 +1,448 @@
 # Gerado pela curadoria automática (Proposta 002). Não edite à mão:
 # para corrigir, use curadoria/empresas.yaml, que sempre vence;
 # para impedir um campo, use curadoria/ignorar.yaml.
-[]
+
+- id: 742
+  linkedin: https://www.linkedin.com/company/omie
+  pagina_de_vagas: https://www.omie.com.br/carreiras/
+  verificado_em: 2026-12-03
+
+- id: 772
+  linkedin: https://www.linkedin.com/company/elcoma-computadores
+  verificado_em: 2026-12-03
+
+- id: 897
+  linkedin: https://www.linkedin.com/company/navalport
+  verificado_em: 2026-12-03
+
+- id: 1060
+  linkedin: https://www.linkedin.com/company/luniobr
+  pagina_de_vagas: https://luniobr.com/trabalhe-conosco/
+  verificado_em: 2026-12-03
+
+- id: 1525
+  linkedin: https://www.linkedin.com/company/databizz
+  verificado_em: 2026-12-03
+
+- id: 1846
+  linkedin: https://www.linkedin.com/company/useflowapp
+  verificado_em: 2026-12-03
+
+- id: 1858
+  linkedin: https://www.linkedin.com/company/pitang
+  pagina_de_vagas: https://pitang.inhire.app/vagas
+  verificado_em: 2026-12-03
+
+- id: 1864
+  linkedin: https://www.linkedin.com/company/souvtech
+  verificado_em: 2026-12-03
+
+- id: 1990
+  linkedin: https://www.linkedin.com/company/ti-select
+  verificado_em: 2026-12-03
+
+- id: 2140
+  linkedin: https://www.linkedin.com/company/capyba
+  pagina_de_vagas: https://capyba.com/careers
+  verificado_em: 2026-12-03
+
+- id: 2677
+  linkedin: https://www.linkedin.com/company/meetscrm
+  pagina_de_vagas: https://meets.com.br/trabalhe-conosco
+  verificado_em: 2026-12-03
+
+- id: 2687
+  linkedin: https://www.linkedin.com/company/redudigital
+  verificado_em: 2026-12-03
+
+- id: 2820
+  linkedin: https://www.linkedin.com/company/inatec-h
+  verificado_em: 2026-12-03
+
+- id: 2829
+  linkedin: https://www.linkedin.com/company/daus-software-house
+  verificado_em: 2026-12-03
+
+- id: 2855
+  linkedin: https://www.linkedin.com/company/laniakea-technology
+  verificado_em: 2026-12-03
+
+- id: 2861
+  linkedin: https://www.linkedin.com/company/a3-data-consultoria
+  verificado_em: 2026-12-03
+
+- id: 2863
+  cnpj: "33.171.211/0001-46"
+  verificado_em: 2026-12-03
+
+- id: 2874
+  linkedin: https://www.linkedin.com/company/amplacomunicacao
+  verificado_em: 2026-12-03
+
+- id: 2877
+  linkedin: https://www.linkedin.com/company/apptohome
+  verificado_em: 2026-12-03
+
+- id: 2889
+  pagina_de_vagas: https://beehome.company/beehome-talentos
+  verificado_em: 2026-12-03
+
+- id: 2897
+  pagina_de_vagas: https://brvoice.com/trabalhe-conosco
+  verificado_em: 2026-12-03
+
+- id: 2898
+  linkedin: https://www.linkedin.com/company/inovacaobrain
+  pagina_de_vagas: https://inovacaobrain.com.br/carreiras/
+  verificado_em: 2026-12-03
+
+- id: 2906
+  linkedin: https://www.linkedin.com/company/cartello
+  verificado_em: 2026-12-03
+
+- id: 2912
+  linkedin: https://www.linkedin.com/company/cesar
+  pagina_de_vagas: https://www.cesar.org.br/trabalhe-com-a-gente
+  verificado_em: 2026-12-03
+
+- id: 2916
+  linkedin: https://www.linkedin.com/company/cognvox-oficial
+  verificado_em: 2026-12-03
+
+- id: 2919
+  linkedin: https://www.linkedin.com/company/consensotecnologia
+  verificado_em: 2026-12-03
+
+- id: 2926
+  linkedin: https://www.linkedin.com/company/deloitte
+  pagina_de_vagas: https://www.deloitte.com/us/en/careers/careers.html
+  verificado_em: 2026-12-03
+
+- id: 2929
+  linkedin: https://www.linkedin.com/company/dreamxp
+  verificado_em: 2026-12-03
+
+- id: 2932
+  linkedin: https://www.linkedin.com/company/ag%C3%AAnciadyzzi
+  verificado_em: 2026-12-03
+
+- id: 2934
+  linkedin: https://www.linkedin.com/company/e7lab
+  verificado_em: 2026-12-03
+
+- id: 2940
+  linkedin: https://www.linkedin.com/company/edukante
+  verificado_em: 2026-12-03
+
+- id: 2943
+  linkedin: https://www.linkedin.com/company/enacomgroup
+  verificado_em: 2026-12-03
+
+- id: 2945
+  linkedin: https://www.linkedin.com/company/enkode-tech
+  verificado_em: 2026-12-03
+
+- id: 2954
+  linkedin: https://www.linkedin.com/company/extremedigitalsolutions
+  pagina_de_vagas: https://www2.extremedigital.com.br/carreiras
+  verificado_em: 2026-12-03
+
+- id: 2955
+  linkedin: https://www.linkedin.com/company/fab-lab-rec
+  verificado_em: 2026-12-03
+
+- id: 2956
+  linkedin: https://www.linkedin.com/company/facilit-tecnologia
+  pagina_de_vagas: https://facilit.com.br/trabalhe-conosco/
+  verificado_em: 2026-12-03
+
+- id: 2961
+  linkedin: https://www.linkedin.com/company/finduptech
+  pagina_de_vagas: https://www.findup.com.br/carreiras
+  verificado_em: 2026-12-03
+
+- id: 2962
+  linkedin: https://www.linkedin.com/company/fitec
+  verificado_em: 2026-12-03
+
+- id: 2974
+  linkedin: https://www.linkedin.com/company/gritesolucoes
+  verificado_em: 2026-12-03
+
+- id: 2976
+  pagina_de_vagas: https://www.grupoteleport.com.br/trabalhe.html
+  verificado_em: 2026-12-03
+
+- id: 2981
+  linkedin: https://www.linkedin.com/company/hephaenergy
+  verificado_em: 2026-12-03
+
+- id: 2985
+  linkedin: https://www.linkedin.com/company/hubplural
+  verificado_em: 2026-12-03
+
+- id: 2991
+  linkedin: https://www.linkedin.com/company/indra
+  verificado_em: 2026-12-03
+
+- id: 2993
+  linkedin: https://www.linkedin.com/company/incognia
+  pagina_de_vagas: https://www.incognia.com/careers?hsLang=en
+  verificado_em: 2026-12-03
+
+- id: 2995
+  linkedin: https://www.linkedin.com/company/infox-tecnologia-da-informa-o-ltda
+  verificado_em: 2026-12-03
+
+- id: 2998
+  linkedin: https://www.linkedin.com/company/instituto-aurus-de-ci%C3%AAncia-e-tecnologia
+  verificado_em: 2026-12-03
+
+- id: 2999
+  linkedin: https://www.linkedin.com/company/fab-lab-rec
+  verificado_em: 2026-12-03
+
+- id: 3017
+  linkedin: https://www.linkedin.com/company/labcodes
+  pagina_de_vagas: https://labcodes.com.br/careers
+  verificado_em: 2026-12-03
+
+- id: 3021
+  linkedin: https://www.linkedin.com/company/librostudio
+  verificado_em: 2026-12-03
+
+- id: 3024
+  linkedin: https://www.linkedin.com/company/loomi-digital
+  pagina_de_vagas: https://loomi.com.br/carreiras
+  verificado_em: 2026-12-03
+
+- id: 3030
+  linkedin: https://www.linkedin.com/company/mendx-io
+  verificado_em: 2026-12-03
+
+- id: 3039
+  pagina_de_vagas: https://www.komatsu.com/pt-br/carreiras
+  verificado_em: 2026-12-03
+
+- id: 3040
+  linkedin: https://www.linkedin.com/company/moinho-recife-business-life
+  verificado_em: 2026-12-03
+
+- id: 3046
+  linkedin: https://www.linkedin.com/company/neovero
+  verificado_em: 2026-12-03
+
+- id: 3053
+  linkedin: https://www.linkedin.com/company/nuclear-is
+  verificado_em: 2026-12-03
+
+- id: 3054
+  linkedin: https://www.linkedin.com/company/nyx-solucoes-brasil
+  verificado_em: 2026-12-03
+
+- id: 3059
+  linkedin: https://www.linkedin.com/company/paggpix
+  verificado_em: 2026-12-03
+
+- id: 3061
+  pagina_de_vagas: https://paradoxzero.com/vagas/
+  verificado_em: 2026-12-03
+
+- id: 3065
+  linkedin: https://www.linkedin.com/company/pmi-pernambuco-brazil-chapter
+  verificado_em: 2026-12-03
+
+- id: 3068
+  cnpj: "40.468.494/0001-58"
+  linkedin: https://www.linkedin.com/company/primo-capital-br
+  verificado_em: 2026-12-03
+
+- id: 3072
+  linkedin: https://www.linkedin.com/company/provider-solu-es-tecnol-gicas-ltda-
+  pagina_de_vagas: https://grupoprovider.com.br/trabalhe-conosco/
+  verificado_em: 2026-12-03
+
+- id: 3073
+  linkedin: https://www.linkedin.com/company/pss-tecnologia-e-servicos-ltda---me
+  verificado_em: 2026-12-03
+
+- id: 3074
+  linkedin: https://www.linkedin.com/company/qos-tecnologia
+  pagina_de_vagas: https://qostecnologia.vagas.solides.com.br/
+  verificado_em: 2026-12-03
+
+- id: 3077
+  linkedin: https://www.linkedin.com/company/qualcomm
+  verificado_em: 2026-12-03
+
+- id: 3090
+  linkedin: https://www.linkedin.com/company/safetecbr
+  pagina_de_vagas: https://safetec.gupy.io/
+  verificado_em: 2026-12-03
+
+- id: 3092
+  linkedin: https://www.linkedin.com/company/serttel
+  verificado_em: 2026-12-03
+
+- id: 3093
+  linkedin: https://www.linkedin.com/company/siao-governanca
+  verificado_em: 2026-12-03
+
+- id: 3095
+  pagina_de_vagas: https://www.sidi.org.br/pt-br/carreiras
+  verificado_em: 2026-12-03
+
+- id: 3100
+  linkedin: https://www.linkedin.com/company/space-midia
+  verificado_em: 2026-12-03
+
+- id: 3101
+  pagina_de_vagas: https://portal.speedmais.com.br/atualizacao/trabalhe/
+  verificado_em: 2026-12-03
+
+- id: 3103
+  linkedin: https://www.linkedin.com/company/stefanini
+  pagina_de_vagas: https://stefanini.com/en/careers/
+  verificado_em: 2026-12-03
+
+- id: 3105
+  linkedin: https://www.linkedin.com/company/sucesu-pe
+  verificado_em: 2026-12-03
+
+- id: 3106
+  linkedin: https://www.linkedin.com/company/surfixdatacenter
+  verificado_em: 2026-12-03
+
+- id: 3108
+  linkedin: https://www.linkedin.com/company/t-access
+  verificado_em: 2026-12-03
+
+- id: 3112
+  linkedin: https://www.linkedin.com/company/digitalstrategycompany
+  verificado_em: 2026-12-03
+
+- id: 3115
+  pagina_de_vagas: https://telesapiens.com.br/trabalhe-conosco/
+  verificado_em: 2026-12-03
+
+- id: 3119
+  linkedin: https://www.linkedin.com/company/timbeter
+  verificado_em: 2026-12-03
+
+- id: 3120
+  linkedin: https://www.linkedin.com/company/tivit
+  pagina_de_vagas: https://tivit.com/pessoas-e-carreiras/
+  verificado_em: 2026-12-03
+
+- id: 3125
+  linkedin: https://www.linkedin.com/company/true-change-tecnologia
+  verificado_em: 2026-12-03
+
+- id: 3130
+  pagina_de_vagas: https://vdev.gupy.io/
+  verificado_em: 2026-12-03
+
+- id: 3133
+  linkedin: https://www.linkedin.com/company/eucurtoavine
+  verificado_em: 2026-12-03
+
+- id: 3138
+  linkedin: https://www.linkedin.com/company/watechnologyofficial
+  verificado_em: 2026-12-03
+
+- id: 3141
+  linkedin: https://www.linkedin.com/company/workfacilit
+  pagina_de_vagas: https://www.workfacilit.com/vagas/
+  verificado_em: 2026-12-03
+
+- id: 3155
+  linkedin: https://www.linkedin.com/company/capgemini
+  pagina_de_vagas: https://www.capgemini.com/careers/
+  verificado_em: 2026-12-03
+
+- id: 3161
+  linkedin: https://www.linkedin.com/company/incorp-technology
+  verificado_em: 2026-12-03
+
+- id: 3344
+  linkedin: https://www.linkedin.com/company/retechmaistecnologiadainformacao
+  pagina_de_vagas: https://retechmais.com.br/trabalhe-conosco.html
+  verificado_em: 2026-12-03
+
+- id: 3451
+  linkedin: https://www.linkedin.com/company/activecs
+  pagina_de_vagas: https://activecs.vagas.solides.com.br/
+  verificado_em: 2026-12-03
+
+- id: 3454
+  linkedin: https://www.linkedin.com/company/truesec-security-experts
+  verificado_em: 2026-12-03
+
+- id: 3861
+  linkedin: https://www.linkedin.com/company/dupla-comunicacao
+  verificado_em: 2026-12-03
+
+- id: 3867
+  linkedin: https://www.linkedin.com/company/capgemini
+  pagina_de_vagas: https://www.capgemini.com/br-pt/jobs/
+  verificado_em: 2026-12-03
+
+- id: 3869
+  linkedin: https://www.linkedin.com/company/range-web-consultoria-e-sistemas
+  verificado_em: 2026-12-03
+
+- id: 3909
+  linkedin: https://www.linkedin.com/company/trackgains
+  verificado_em: 2026-12-03
+
+- id: 3911
+  linkedin: https://www.linkedin.com/company/una-gest%C3%A3o-empresarial
+  verificado_em: 2026-12-03
+
+- id: 3981
+  cnpj: "29.591.073/0001-87"
+  verificado_em: 2026-12-03
+
+- id: 3984
+  cnpj: "57.084.369/0001-47"
+  linkedin: https://www.linkedin.com/company/vivadobrasil
+  verificado_em: 2026-12-03
+
+- id: 4004
+  linkedin: https://www.linkedin.com/company/zindstrategy
+  pagina_de_vagas: https://zindstrategy.com/careers/
+  verificado_em: 2026-12-03
+
+- id: 4044
+  linkedin: https://www.linkedin.com/company/senacpe
+  pagina_de_vagas: https://www.pe.senac.br/trabalhe-conosco/
+  verificado_em: 2026-12-03
+
+- id: 4087
+  linkedin: https://www.linkedin.com/company/matech-solution
+  verificado_em: 2026-12-03
+
+- id: 4136
+  linkedin: https://www.linkedin.com/company/aiboxlab
+  verificado_em: 2026-12-03
+
+- id: 4168
+  linkedin: https://www.linkedin.com/company/cactoweb
+  verificado_em: 2026-12-03
+
+- id: 4191
+  linkedin: https://www.linkedin.com/company/comeialabs
+  verificado_em: 2026-12-03
+
+- id: 4251
+  linkedin: https://www.linkedin.com/company/sabatech-transportes
+  pagina_de_vagas: https://www.sabatech.com.br/trabalhe-conosco-aqui
+  verificado_em: 2026-12-03
+
+- id: 4319
+  linkedin: https://www.linkedin.com/company/surfixdatacenter
+  verificado_em: 2026-12-03
+
+- id: 4381
+  pagina_de_vagas: https://valcann.com.br/carreiras/
+  verificado_em: 2026-12-03
