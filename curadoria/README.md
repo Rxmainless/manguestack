@@ -60,3 +60,21 @@ O que a ferramenta faz sozinha:
 - marca para revisão quando o site cita mais de um LinkedIn
 
 O que fica com quem revisa: confirmar que o CNPJ é da empresa, que o LinkedIn é a página oficial e que a página de vagas é da própria empresa. Cada lote, de 20 a 50 empresas, entra por PR.
+
+## Curadoria semanal
+
+Toda segunda, o workflow de publicação roda `manguestack-sugerir --aplicar --lote 50` sobre as empresas publicadas no site:
+
+1. Sugestões **prontas** (CNPJ ativo, razão social igual ao nome da empresa e nada a conferir) são acrescentadas no fim de `empresas.yaml` e vão direto para a `main`, num commit do `github-actions[bot]`. A coleta da mesma execução já as publica.
+2. As demais vão para o PR **Curadoria: sugestões da semana para revisão**, no ramo `curadoria/revisao`, com o relatório no corpo. Confira cada linha, corrija ou apague o que estiver errado e faça o merge.
+3. Enquanto esse PR estiver aberto, as novas sugestões para revisão esperam. As prontas continuam entrando toda semana.
+
+Cada entrada só é incluída se `empresas.yaml` continuar passando em todas as regras acima. Uma pronta que quebre alguma regra (CNPJ repetido, link sem `https://`) cai na revisão com o motivo.
+
+**Para recusar uma sugestão** (no PR ou uma que entrou automaticamente e estava errada), apague a entrada de `empresas.yaml` e ponha o id em [`ignorar.yaml`](ignorar.yaml). Sem isso, ela volta a ser sugerida na semana seguinte.
+
+Para rodar o mesmo processo localmente, sem commit nem PR:
+
+```
+.venv\Scripts\manguestack-sugerir.exe --aplicar --lote 50
+```

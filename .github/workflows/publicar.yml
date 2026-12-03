@@ -24,12 +24,96 @@ env:
   RAMO: ${{ vars.RAMO_PUBLICACAO || 'validacao' }}
 
 jobs:
+  curadoria:
+    name: Curadoria semanal
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      RAMO_REVISAO: curadoria/revisao
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: etl/pyproject.toml
+
+      - name: Instalar o pipeline
+        working-directory: etl
+        run: pip install .
+
+      - name: Baixar as empresas publicadas
+        id: empresas
+        run: |
+          if [ "$RAMO" = "main" ]; then site="https://$PROJETO.pages.dev"; else site="https://$RAMO.$PROJETO.pages.dev"; fi
+          if curl --fail --silent --show-error --location --max-time 60             "$site/data/empresas.json" --output "$RUNNER_TEMP/empresas.json"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Não foi possível baixar $site/data/empresas.json; a curadoria fica para a próxima semana."
+          fi
+
+      - name: Sugerir e incluir as empresas prontas
+        if: steps.empresas.outputs.ok == 'true'
+        working-directory: etl
+        run: |
+          manguestack-sugerir --aplicar --lote 50 --empresas "$RUNNER_TEMP/empresas.json"
+          cat ../curadoria/sugestoes/resumo.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publicar na main as empresas prontas
+        if: steps.empresas.outputs.ok == 'true'
+        run: |
+          if git diff --quiet -- curadoria/empresas.yaml; then
+            echo "Nenhuma empresa pronta nesta semana."
+            exit 0
+          fi
+          prontas=$(git diff -U0 -- curadoria/empresas.yaml | grep -c '^+- id:' || true)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add curadoria/empresas.yaml
+          git commit --quiet --file - <<MENSAGEM
+          feat(curadoria): $prontas empresas verificadas automaticamente
+
+          CNPJ ativo, razão social igual ao nome e nada a conferir.
+          Gerado pela curadoria semanal.
+          MENSAGEM
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Abrir o PR de revisão
+        if: steps.empresas.outputs.ok == 'true' && hashFiles('curadoria/sugestoes/empresas-com-revisao.yaml') != ''
+        run: |
+          abertos=$(gh pr list --head "$RAMO_REVISAO" --state open --json number --jq length)
+          if [ "$abertos" != "0" ]; then
+            echo "Já há um PR de revisão aberto; as novas sugestões esperam ele ser fechado." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git switch --create "$RAMO_REVISAO"
+          cp curadoria/sugestoes/empresas-com-revisao.yaml curadoria/empresas.yaml
+          git add curadoria/empresas.yaml
+          git commit --quiet --message "feat(curadoria): sugestões da semana para revisão"
+          git push --force origin "$RAMO_REVISAO"
+          if ! gh pr create --base "$GITHUB_REF_NAME" --head "$RAMO_REVISAO"             --title "Curadoria: sugestões da semana para revisão"             --body-file curadoria/sugestoes/sugestoes.md; then
+            echo "::warning::O ramo $RAMO_REVISAO foi enviado, mas o PR não pôde ser aberto. Ative 'Allow GitHub Actions to create and approve pull requests' em Settings → Actions → General."
+          fi
+
   publicar:
     name: Coletar, construir e publicar
+    needs: curadoria
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
+        with:
+          # Depois da curadoria, publica a ponta do ramo, que já tem as empresas incluídas.
+          ref: ${{ github.event_name == 'push' && github.sha || github.ref }}
 
       - uses: actions/setup-python@v6
         with:

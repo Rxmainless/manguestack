@@ -55,6 +55,13 @@ export PORTO_DIGITAL_CHAVE=...           # chave pública do diretório de embar
 
 O workflow [`publicar.yml`](.github/workflows/publicar.yml) roda toda segunda às 6h (horário de Brasília), a cada mudança na `main` e sob demanda. Ele coleta os dados, constrói o site e publica no Cloudflare Pages. Se a coleta falhar, nada é publicado: o site continua com a última versão boa e o GitHub avisa por e-mail.
 
+Na execução semanal (e na manual), antes de coletar, a **curadoria semanal** procura dados novos para as empresas ainda sem curadoria (veja [`curadoria/README.md`](curadoria/README.md#curadoria-semanal)):
+
+- as sugestões **prontas** (CNPJ ativo, razão social igual ao nome e nada a conferir) entram direto na `main` e já saem na publicação da mesma execução;
+- as demais vão para um PR de revisão (`curadoria/revisao`). Ao fazer o merge, o site é publicado de novo.
+
+Para o PR ser aberto, ative **Allow GitHub Actions to create and approve pull requests** em Settings → Actions → General. Sem isso, o ramo é enviado e o workflow deixa um aviso.
+
 Segredos do repositório (Settings → Secrets and variables → Actions):
 
 | Segredo | O que é |
