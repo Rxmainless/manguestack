@@ -1,6 +1,6 @@
 # MangueStack · Proposta 002 — Pipeline autônomo, "O que há de novo" e crédito às empresas
 
-> Status: **em revisão** · Ciclo: inovar → planejar → melhorar → consolidar
+> Status: **aprovada em 2026-12-03** · Ciclo: inovar → planejar → melhorar → consolidar
 > Depende de: [Proposta 001](001-fase-1-conhecer-e-conectar.md) · Baseada em: [Auditoria 002 — curadoria piloto](../auditorias/002-curadoria-piloto.md)
 > Evolui: PR #18 (curadoria semanal híbrida)
 
@@ -275,13 +275,15 @@ As melhorias do repositório (seção 8.6) podem ser feitas a qualquer momento, 
 - **Descoberta de empresas fora do Porto Digital** a partir do cadastro da Prefeitura: proposta própria, porque mexe com a regra de que empresas individuais só vêm do diretório, da curadoria ou de pedidos.
 - **Vagas abertas (Fase 2).** As páginas de vagas aprovadas aqui são a base dela.
 
-## 12. Decisões que preciso de você
+## 12. Decisões
 
-1. **Na dúvida, omitir.** Prefere omitir (site com menos dados, nunca errado) ou publicar com um aviso de "não verificado"? (Recomendado: omitir.)
-2. **Limites dos disjuntores.** 15% de empresas mudando e 30% de links falhando por execução. (Recomendado começar assim e ajustar com o histórico.)
-3. **Pedidos de remoção.** Manter manuais, com prazo de 2 dias úteis. (Recomendado.)
-4. **PR #18.** Não fazer o merge como está e evoluí-lo na etapa 1 desta proposta, para o fluxo com PR de revisão nunca chegar à `main`. (Recomendado.)
-5. **Nome da aba.** "O que há de novo" no título da página e "Novidades" no menu, por caber melhor no celular.
-6. **Perfil que publica.** O post semanal sai do seu perfil pessoal ou de uma página "MangueStack" no LinkedIn? Uma página própria reforça a identidade independente; o perfil pessoal tem mais alcance no começo. (Recomendado: começar pelo perfil pessoal e criar a página quando houver público.)
-7. **Medição de alcance.** Manter sem nenhuma medição, como hoje, ou abrir exceção para totais agregados sem cookies? (Recomendado: começar só com os parâmetros de campanha nos links e decidir depois.)
-8. **Repositório.** Quer que eu aplique os tópicos e o endereço do site no GitHub (seção 8.6)? É uma mudança de configuração do repositório e só faço com o seu sim.
+Aprovadas em 2026-12-03, todas como recomendado:
+
+1. **Na dúvida, omitir.** O site mostra menos dados, mas nunca um dado errado.
+2. **Limites dos disjuntores.** 15% de empresas mudando e 30% de links falhando por execução, ajustados depois com o histórico.
+3. **Pedidos de remoção.** Seguem manuais, com prazo de 2 dias úteis.
+4. **PR #18.** Não entra como está: é evoluído na etapa 1, e o fluxo com PR de revisão nunca chega à `main`.
+5. **Nome da aba.** "O que há de novo" no título da página e "Novidades" no menu.
+6. **Perfil que publica.** O post semanal começa pelo perfil pessoal; a página "MangueStack" no LinkedIn vem quando houver público.
+7. **Medição de alcance.** Só parâmetros de campanha nos links, sem nenhum rastreio de quem visita. Reavaliar depois.
+8. **Repositório.** Tópicos, endereço do site e imagem de prévia (seção 8.6) ficam a cargo de quem mantém o projeto, aplicados direto no GitHub ou com um sim explícito.
