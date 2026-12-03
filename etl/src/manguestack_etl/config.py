@@ -48,3 +48,5 @@ ANO_INICIAL_SERIE: Final = 2000
 BRASILAPI_CNPJ: Final = "https://brasilapi.com.br/api/cnpj/v1/"
 INTERVALO_BRASILAPI: Final = 1.0
 CURADORIA_PADRAO: Final = "../curadoria/empresas.yaml"
+CURADORIA_AUTOMATICA_PADRAO: Final = "../curadoria/automatica.yaml"
+CURADORIA_IGNORAR_PADRAO: Final = "../curadoria/ignorar.yaml"

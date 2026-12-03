@@ -21,6 +21,7 @@ const ROTULOS_DOS_CAMPOS: Record<string, string> = {
   areas: 'Áreas',
   tipo: 'Tipo',
   links: 'Site, LinkedIn e vagas',
+  links_automaticos: 'Links encontrados no site oficial',
   site: 'Site',
   tecnologias: 'Tecnologias',
   verificacao: 'Verificação cadastral',

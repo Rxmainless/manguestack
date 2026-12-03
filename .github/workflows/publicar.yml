@@ -24,12 +24,70 @@ env:
   RAMO: ${{ vars.RAMO_PUBLICACAO || 'validacao' }}
 
 jobs:
+  curadoria:
+    name: Curadoria automática
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: etl/pyproject.toml
+
+      - name: Instalar o pipeline
+        working-directory: etl
+        run: pip install .
+
+      - name: Baixar as empresas publicadas
+        id: empresas
+        run: |
+          if [ "$RAMO" = "main" ]; then site="https://$PROJETO.pages.dev"; else site="https://$RAMO.$PROJETO.pages.dev"; fi
+          if curl --fail --silent --show-error --location --max-time 60             "$site/data/empresas.json" --output "$RUNNER_TEMP/empresas.json"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Não foi possível baixar $site/data/empresas.json; a curadoria fica para a próxima semana."
+          fi
+
+      - name: Descobrir, decidir e registrar
+        if: steps.empresas.outputs.ok == 'true'
+        working-directory: etl
+        run: |
+          manguestack-curar --empresas "$RUNNER_TEMP/empresas.json" --resumo "$RUNNER_TEMP/resumo.md"
+          cat "$RUNNER_TEMP/resumo.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Gravar na main o que o bot aprovou
+        if: steps.empresas.outputs.ok == 'true'
+        run: |
+          if git diff --quiet -- curadoria/automatica.yaml; then
+            echo "Nenhum campo novo nesta semana."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add curadoria/automatica.yaml
+          { echo "chore(curadoria): curadoria automática da semana"; echo; grep '^- ' "$RUNNER_TEMP/resumo.md"; } > "$RUNNER_TEMP/mensagem.txt"
+          git commit --quiet --file "$RUNNER_TEMP/mensagem.txt"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
   publicar:
     name: Coletar, construir e publicar
+    needs: curadoria
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
+        with:
+          # Depois da curadoria, publica a ponta do ramo, que já tem as empresas incluídas.
+          ref: ${{ github.event_name == 'push' && github.sha || github.ref }}
 
       - uses: actions/setup-python@v6
         with:

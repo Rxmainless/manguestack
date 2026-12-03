@@ -60,3 +60,37 @@ O que a ferramenta faz sozinha:
 - marca para revisão quando o site cita mais de um LinkedIn
 
 O que fica com quem revisa: confirmar que o CNPJ é da empresa, que o LinkedIn é a página oficial e que a página de vagas é da própria empresa. Cada lote, de 20 a 50 empresas, entra por PR.
+
+## Curadoria automática
+
+Toda segunda, o workflow de publicação roda `manguestack-curar` (Proposta 002). Para cada empresa do diretório com algum campo faltando, ele lê o site oficial e decide **cada campo sozinho**:
+
+| Campo | Aprovado quando | Na dúvida |
+|---|---|---|
+| LinkedIn | O endereço `/company/` cita uma palavra marcante do nome da empresa e é o único assim | Omite |
+| Página de vagas | Responde e fica no domínio da empresa, ou numa plataforma conhecida (Gupy, Solides…) com o nome da empresa | Omite |
+| CNPJ | Ativo, não é MEI nem empresário individual, razão social ou nome fantasia confere, e não pertence a outra empresa | Omite |
+
+Antes de procurar, ele descarta os links de crédito de terceiros ("desenvolvido por Agência X") e respeita o `robots.txt` de cada site. Campos omitidos são procurados de novo na semana seguinte.
+
+### Três arquivos
+
+| Arquivo | Quem escreve | Para quê |
+|---|---|---|
+| `empresas.yaml` | Pessoas, por PR | Correções, empresas `md-`, ocultações. **Sempre vence** o que o bot encontrou |
+| `automatica.yaml` | Só o bot | O que as regras aprovaram, com a data da verificação. Não edite à mão |
+| `ignorar.yaml` | Pessoas, por PR | O que o bot não deve preencher |
+
+- **O bot errou um campo?** Escreva o valor certo em `empresas.yaml`, que vence. Na execução seguinte o bot tira o campo dele do arquivo.
+- **O bot não deve preencher algo?** Ponha em `ignorar.yaml` o id (empresa toda) ou `{id, campos: [linkedin]}` (só alguns campos).
+- **Desfazer uma semana inteira:** `git revert` do commit `chore(curadoria): curadoria automática da semana`.
+
+Na página da empresa, os links do bot aparecem como "Site oficial da empresa (verificação automática)" e os da curadoria como "Curadoria MangueStack".
+
+Para rodar localmente (grava só `automatica.yaml`), na pasta `etl`, depois de uma coleta:
+
+```
+.venv\Scripts\manguestack-curar.exe
+```
+
+A ferramenta `manguestack-sugerir`, descrita acima, continua disponível para montar lotes revisados à mão.

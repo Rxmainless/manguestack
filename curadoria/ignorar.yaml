@@ -1,0 +1,8 @@
+# O que a curadoria automática não deve preencher.
+# Um id sozinho impede a empresa toda; {id, campos} impede só alguns campos.
+# Campos possíveis: cnpj, linkedin, pagina_de_vagas.
+#
+# - 1234
+# - id: 5678
+#   campos: [linkedin]
+[]
