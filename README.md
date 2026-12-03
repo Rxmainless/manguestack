@@ -80,6 +80,7 @@ Os cabeçalhos de segurança e de cache ficam em [`web/public/_headers`](web/pub
 | [`docs/auditorias/`](docs/auditorias/) | Auditorias técnicas, como a das fontes de dados |
 | [`docs/propostas/000-fase-0-proposito.md`](docs/propostas/000-fase-0-proposito.md) | Proposta e decisões da Fase 0 |
 | [`docs/propostas/002-pipeline-autonomo-e-novidades.md`](docs/propostas/002-pipeline-autonomo-e-novidades.md) | Proposta do pipeline autônomo, da aba "O que há de novo" e do crédito às empresas |
+| [`docs/propostas/003-empresas-registradas.md`](docs/propostas/003-empresas-registradas.md) | Proposta das empresas registradas, além do Porto Digital |
 | [`prototipos/manguestack-movimento.html`](prototipos/manguestack-movimento.html) | Protótipo da home com o sistema de movimento "a ponte se constrói" |
 | [`prototipos/estudo-logo.html`](prototipos/estudo-logo.html) | Estudo isolado das três transições do logo |
 | [`assets/creditos.json`](assets/creditos.json) | Autores, licenças e regras de uso das fotos |
