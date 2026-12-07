@@ -1328,3 +1328,1307 @@
   bairro: Pina
   abertura: 2012
   verificado_em: '2026-12-03'
+- id: rg-0167
+  cnpj: 27.570.708/0001-34
+  nome: VP Tech Solucoes
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Pina
+  abertura: 2017
+  verificado_em: '2026-12-07'
+- id: rg-0168
+  cnpj: 62.474.746/0001-94
+  nome: Pine Labs Tech
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Recife
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0169
+  cnpj: 69.514.279/0001-28
+  nome: MAT Consultoria
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Recife
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0170
+  cnpj: 59.438.429/0001-08
+  nome: RPL Tech & Invest
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Boa Viagem
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0171
+  cnpj: 39.438.501/0001-90
+  nome: Arca de Dados
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Santo Amaro
+  abertura: 2020
+  verificado_em: '2026-12-07'
+- id: rg-0172
+  cnpj: 59.247.688/0001-51
+  nome: Flashz
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Recife
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0173
+  cnpj: 39.611.571/0001-06
+  nome: Curae Health Tech
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Espinheiro
+  abertura: 2020
+  verificado_em: '2026-12-07'
+- id: rg-0174
+  cnpj: 48.544.750/0001-50
+  nome: Vldt Studio
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Recife
+  abertura: 2022
+  verificado_em: '2026-12-07'
+- id: rg-0175
+  cnpj: 32.323.217/0001-29
+  nome: Beum
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Santo Amaro
+  abertura: 2018
+  verificado_em: '2026-12-07'
+- id: rg-0176
+  cnpj: 20.044.218/0001-55
+  nome: TNM 27 Suporte e Servicos
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Encruzilhada
+  abertura: 2014
+  verificado_em: '2026-12-07'
+- id: rg-0177
+  cnpj: 46.812.284/0001-11
+  nome: Alvoradasoft
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Recife
+  abertura: 2022
+  verificado_em: '2026-12-07'
+- id: rg-0178
+  cnpj: 01.171.587/0003-26
+  nome: Wipro do Brasil Servicos
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Recife
+  abertura: 2009
+  verificado_em: '2026-12-07'
+- id: rg-0179
+  cnpj: 08.871.257/0001-20
+  nome: 4BI
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Casa Forte
+  abertura: 2007
+  verificado_em: '2026-12-07'
+- id: rg-0180
+  cnpj: 65.366.438/0001-33
+  nome: Valt IT
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Espinheiro
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0181
+  cnpj: 68.777.035/0001-75
+  nome: Nexus LAB
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Poco
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0182
+  cnpj: 69.509.169/0001-78
+  nome: Strix Solucoes em Tecnologia
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Iputinga
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0183
+  cnpj: 67.257.651/0001-32
+  nome: Medclinia
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Boa Vista
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0184
+  cnpj: 65.931.839/0001-99
+  nome: Insight Design
+  atividade: Web design
+  cnae: '6201502'
+  bairro: Boa Viagem
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0185
+  cnpj: 39.952.996/0001-70
+  nome: Cozex Tech
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Recife
+  abertura: 2020
+  verificado_em: '2026-12-07'
+- id: rg-0186
+  cnpj: 07.443.048/0001-13
+  nome: Fsdigital
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Pina
+  abertura: 2005
+  verificado_em: '2026-12-07'
+- id: rg-0187
+  cnpj: 43.131.969/0001-04
+  nome: JFS Solucoes
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Encruzilhada
+  abertura: 2021
+  verificado_em: '2026-12-07'
+- id: rg-0188
+  cnpj: 65.839.977/0001-42
+  nome: Aromalytics
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Recife
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0189
+  cnpj: 50.137.890/0001-56
+  nome: ISA Tech
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Pina
+  abertura: 2023
+  verificado_em: '2026-12-07'
+- id: rg-0190
+  cnpj: 28.018.123/0001-79
+  nome: NEW DC
+  atividade: Tratamento de dados, provedores de serviços de aplicação e serviços de hospedagem na internet
+  cnae: '6311900'
+  bairro: Boa Viagem
+  abertura: 2017
+  verificado_em: '2026-12-07'
+- id: rg-0191
+  cnpj: 13.890.115/0001-40
+  nome: Diretiva Consultoria em Informatica
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Casa Forte
+  abertura: 2011
+  verificado_em: '2026-12-07'
+- id: rg-0192
+  cnpj: 08.374.636/0001-05
+  nome: Pstec
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Recife
+  abertura: 2006
+  verificado_em: '2026-12-07'
+- id: rg-0193
+  cnpj: 16.566.544/0001-55
+  nome: Dataevent Software
+  atividade: Portais, provedores de conteúdo e outros serviços de informação na internet
+  cnae: '6319400'
+  bairro: Pina
+  abertura: 2012
+  verificado_em: '2026-12-07'
+- id: rg-0194
+  cnpj: 58.339.261/0001-10
+  nome: Smartsell Solucoes
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Espinheiro
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0195
+  cnpj: 04.235.110/0006-06
+  nome: RPC Rede Ponto Certo Tecnologia e Servicos
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Ilha Do Leite
+  abertura: 2013
+  verificado_em: '2026-12-07'
+- id: rg-0196
+  cnpj: 64.144.646/0001-25
+  nome: Compra Segura e Entrega Rapida de Seguidores
+  atividade: Portais, provedores de conteúdo e outros serviços de informação na internet
+  cnae: '6319400'
+  bairro: Pina
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0197
+  cnpj: 16.813.496/0001-52
+  nome: Hermanos
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Pina
+  abertura: 2012
+  verificado_em: '2026-12-07'
+- id: rg-0198
+  cnpj: 40.959.689/0001-09
+  nome: Saturn Tecnologia
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Poco
+  abertura: 2021
+  verificado_em: '2026-12-07'
+- id: rg-0199
+  cnpj: 14.704.847/0001-61
+  nome: Infortic
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Casa Forte
+  abertura: 2011
+  verificado_em: '2026-12-07'
+- id: rg-0200
+  cnpj: 42.279.258/0001-19
+  nome: Vitoria Tecnologia
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Boa Viagem
+  abertura: 2021
+  verificado_em: '2026-12-07'
+- id: rg-0201
+  cnpj: 23.934.051/0001-96
+  nome: MV Sistemas SP
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Imbiribeira
+  abertura: 2016
+  verificado_em: '2026-12-07'
+- id: rg-0202
+  cnpj: 25.002.236/0001-98
+  nome: Tedulabs Consultoria e Assessoria
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Recife
+  abertura: 2016
+  verificado_em: '2026-12-07'
+- id: rg-0203
+  cnpj: 55.897.681/0001-24
+  nome: Sistema de Aplicacao e Desenvolvimento
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Recife
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0204
+  cnpj: 07.426.871/0001-10
+  nome: Personar IT Solutions
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Recife
+  abertura: 2005
+  verificado_em: '2026-12-07'
+- id: rg-0205
+  cnpj: 18.466.324/0001-85
+  nome: Ativa Solucoes Inteligentes
+  atividade: Portais, provedores de conteúdo e outros serviços de informação na internet
+  cnae: '6319400'
+  bairro: Poco
+  abertura: 2013
+  verificado_em: '2026-12-07'
+- id: rg-0206
+  cnpj: 57.182.648/0001-43
+  nome: Araucaria Consultoria
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Cordeiro
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0207
+  cnpj: 55.478.480/0001-92
+  nome: Mana Assessoria
+  atividade: Outras atividades de prestação de serviços de informação não especificadas anteriormente
+  cnae: '6399200'
+  bairro: Iputinga
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0208
+  cnpj: 07.317.533/0001-40
+  nome: Camara e Laurentino Servicos
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Poco
+  abertura: 2005
+  verificado_em: '2026-12-07'
+- id: rg-0209
+  cnpj: 66.833.857/0001-09
+  nome: Velori Tecnologia
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Boa Viagem
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0210
+  cnpj: 13.497.079/0001-50
+  nome: Network Secure
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Boa Viagem
+  abertura: 2011
+  verificado_em: '2026-12-07'
+- id: rg-0211
+  cnpj: 22.841.038/0001-20
+  nome: Nyeways Provedor de Servicos e Aplicacao em Tecnologia
+  atividade: Tratamento de dados, provedores de serviços de aplicação e serviços de hospedagem na internet
+  cnae: '6311900'
+  bairro: Engenho Do Meio
+  abertura: 2015
+  verificado_em: '2026-12-07'
+- id: rg-0212
+  cnpj: 54.756.679/0001-72
+  nome: Carcara Inovacoes de Recursos para Tecnologia
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Gracas
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0213
+  cnpj: 35.805.694/0001-19
+  nome: Cantarelli Consultoria de Software
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Gracas
+  abertura: 2019
+  verificado_em: '2026-12-07'
+- id: rg-0214
+  cnpj: 40.223.255/0001-38
+  nome: Jlgm Consultoria
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Casa Forte
+  abertura: 2020
+  verificado_em: '2026-12-07'
+- id: rg-0215
+  cnpj: 46.840.920/0001-19
+  nome: Arena Sportle
+  atividade: Portais, provedores de conteúdo e outros serviços de informação na internet
+  cnae: '6319400'
+  bairro: Espinheiro
+  abertura: 2022
+  verificado_em: '2026-12-07'
+- id: rg-0216
+  cnpj: 34.639.843/0001-54
+  nome: Designsoft Tecnologia
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Poco
+  abertura: 2019
+  verificado_em: '2026-12-07'
+- id: rg-0217
+  cnpj: 29.449.798/0001-35
+  nome: Condominio Interativo
+  atividade: Portais, provedores de conteúdo e outros serviços de informação na internet
+  cnae: '6319400'
+  bairro: Casa Amarela
+  abertura: 2018
+  verificado_em: '2026-12-07'
+- id: rg-0218
+  cnpj: 07.527.919/0004-20
+  nome: Facil Solucoes Tecnologicas em Informatica
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Ilha Do Leite
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0219
+  cnpj: 63.863.285/0001-04
+  nome: Eido Systems
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Boa Viagem
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0220
+  cnpj: 07.363.764/0001-90
+  nome: Solucoes em Software e Servicos TTS
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Boa Viagem
+  abertura: 2005
+  verificado_em: '2026-12-07'
+- id: rg-0221
+  cnpj: 32.567.355/0001-53
+  nome: Caesar Consultoria
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Madalena
+  abertura: 2019
+  verificado_em: '2026-12-07'
+- id: rg-0222
+  cnpj: 19.949.888/0001-31
+  nome: Wisedb Solutions
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Casa Amarela
+  abertura: 2014
+  verificado_em: '2026-12-07'
+- id: rg-0223
+  cnpj: 52.784.017/0001-80
+  nome: DVS Consultoria
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Boa Viagem
+  abertura: 2023
+  verificado_em: '2026-12-07'
+- id: rg-0224
+  cnpj: 55.308.874/0001-00
+  nome: Plano UM Consultoria
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Pina
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0225
+  cnpj: 62.988.791/0001-67
+  nome: Zeal
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Recife
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0226
+  cnpj: 29.089.640/0002-82
+  nome: Conecta Servicos
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Imbiribeira
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0227
+  cnpj: 66.857.444/0001-56
+  nome: Vela
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Pina
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0228
+  cnpj: 58.446.639/0001-85
+  nome: Viziox Tech
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Recife
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0229
+  cnpj: 07.186.582/0001-91
+  nome: VC2 Tecnologia da Informacao
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: San Martin
+  abertura: 2005
+  verificado_em: '2026-12-07'
+- id: rg-0230
+  cnpj: 48.947.254/0001-48
+  nome: Meac Gestao de Redes Socias
+  atividade: Portais, provedores de conteúdo e outros serviços de informação na internet
+  cnae: '6319400'
+  bairro: Boa Viagem
+  abertura: 2022
+  verificado_em: '2026-12-07'
+- id: rg-0231
+  cnpj: 08.817.812/0001-36
+  nome: Datalab
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Boa Vista
+  abertura: 2007
+  verificado_em: '2026-12-07'
+- id: rg-0232
+  cnpj: 33.234.084/0001-87
+  nome: R&M Tecnologia
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Imbiribeira
+  abertura: 2019
+  verificado_em: '2026-12-07'
+- id: rg-0233
+  cnpj: 11.518.017/0002-32
+  nome: Techpark - Tecnologia & Mobilidade
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Boa Vista
+  abertura: 2016
+  verificado_em: '2026-12-07'
+- id: rg-0234
+  cnpj: 62.799.415/0001-24
+  nome: Impulsao 360
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Boa Viagem
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0235
+  cnpj: 05.439.754/0001-66
+  nome: Jump MKT & Producao
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Santo Amaro
+  abertura: 2002
+  verificado_em: '2026-12-07'
+- id: rg-0236
+  cnpj: 66.535.861/0001-82
+  nome: THE EAR Brasil
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Recife
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0237
+  cnpj: 31.361.136/0001-50
+  nome: Echosis Marketing Digital
+  atividade: Tratamento de dados, provedores de serviços de aplicação e serviços de hospedagem na internet
+  cnae: '6311900'
+  bairro: Coelhos
+  abertura: 2018
+  verificado_em: '2026-12-07'
+- id: rg-0238
+  cnpj: 03.266.409/0001-42
+  nome: Marcozero Informatica
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Curado
+  abertura: 1999
+  verificado_em: '2026-12-07'
+- id: rg-0239
+  cnpj: 61.700.932/0001-31
+  nome: Deeplaw Tecnologia
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Recife
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0240
+  cnpj: 56.024.725/0001-74
+  nome: DS Consultoria
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Recife
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0241
+  cnpj: 41.585.929/0001-07
+  nome: JE Informatica
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Recife
+  abertura: 2021
+  verificado_em: '2026-12-07'
+- id: rg-0242
+  cnpj: 61.623.226/0001-33
+  nome: SGV Consultoria
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Recife
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0243
+  cnpj: 68.932.287/0001-21
+  nome: Omnia Games Studio
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Recife
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0244
+  cnpj: 36.618.503/0001-72
+  nome: V4 - Desenvolvimento de Softwares de Gestao Pedagogica
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Imbiribeira
+  abertura: 2020
+  verificado_em: '2026-12-07'
+- id: rg-0245
+  cnpj: 26.110.854/0001-14
+  nome: Dados Abertos BR
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Encruzilhada
+  abertura: 2016
+  verificado_em: '2026-12-07'
+- id: rg-0246
+  cnpj: 07.476.114/0001-51
+  nome: Deskline Technology Solutions
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Pina
+  abertura: 2005
+  verificado_em: '2026-12-07'
+- id: rg-0247
+  cnpj: 39.559.432/0001-72
+  nome: I96 Solucoes Tecnologia e Consultoria
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Boa Vista
+  abertura: 2020
+  verificado_em: '2026-12-07'
+- id: rg-0248
+  cnpj: 31.812.143/0001-21
+  nome: DBS Servicos de Tecnologia da Informacao
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Imbiribeira
+  abertura: 2018
+  verificado_em: '2026-12-07'
+- id: rg-0249
+  cnpj: 69.904.594/0001-61
+  nome: Toodls
+  atividade: Portais, provedores de conteúdo e outros serviços de informação na internet
+  cnae: '6319400'
+  bairro: Recife
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0250
+  cnpj: 54.439.053/0001-32
+  nome: Rcas Consultoria e Tecnologia
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Espinheiro
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0251
+  cnpj: 45.554.356/0001-05
+  nome: Nedesk
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Recife
+  abertura: 2022
+  verificado_em: '2026-12-07'
+- id: rg-0252
+  cnpj: 35.124.209/0001-41
+  nome: Rssj Servicos de Tecnologia da Informacao
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Encruzilhada
+  abertura: 2019
+  verificado_em: '2026-12-07'
+- id: rg-0253
+  cnpj: 50.031.168/0001-32
+  nome: Safe Beauty
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Pina
+  abertura: 2023
+  verificado_em: '2026-12-07'
+- id: rg-0254
+  cnpj: 69.198.123/0001-85
+  nome: Sircrux Labs
+  atividade: Portais, provedores de conteúdo e outros serviços de informação na internet
+  cnae: '6319400'
+  bairro: Imbiribeira
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0255
+  cnpj: 51.851.677/0001-74
+  nome: Cubomind
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Recife
+  abertura: 2023
+  verificado_em: '2026-12-07'
+- id: rg-0256
+  cnpj: 07.470.184/0002-83
+  nome: Show Ball Informatica
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Imbiribeira
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0257
+  cnpj: 03.392.122/0002-40
+  nome: Guia Metropole
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Recife
+  abertura: 2008
+  verificado_em: '2026-12-07'
+- id: rg-0258
+  cnpj: 67.071.001/0007-93
+  nome: Unify - Solucoes em Tecnologia da Informacao
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Boa Viagem
+  abertura: 2006
+  verificado_em: '2026-12-07'
+- id: rg-0259
+  cnpj: 28.812.544/0001-77
+  nome: Jogga Inovacoes em Midia Digital
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Recife
+  abertura: 2017
+  verificado_em: '2026-12-07'
+- id: rg-0260
+  cnpj: 63.359.702/0001-86
+  nome: Troko
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Boa Viagem
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0261
+  cnpj: 19.255.005/0001-93
+  nome: QE2 Tecnologia
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Recife
+  abertura: 2013
+  verificado_em: '2026-12-07'
+- id: rg-0262
+  cnpj: 52.453.267/0001-38
+  nome: API Saude
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Recife
+  abertura: 2023
+  verificado_em: '2026-12-07'
+- id: rg-0263
+  cnpj: 28.320.728/0001-10
+  nome: GA Labs.
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Espinheiro
+  abertura: 2017
+  verificado_em: '2026-12-07'
+- id: rg-0264
+  cnpj: 20.310.138/0001-02
+  nome: Estudio Zenit
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Aflitos
+  abertura: 2014
+  verificado_em: '2026-12-07'
+- id: rg-0265
+  cnpj: 65.177.608/0001-31
+  nome: JS Tecnologia
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Torre
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0266
+  cnpj: 45.698.733/0001-80
+  nome: Tamara Salvatori Tecnologia
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Espinheiro
+  abertura: 2022
+  verificado_em: '2026-12-07'
+- id: rg-0267
+  cnpj: 23.858.058/0002-57
+  nome: Edmond
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Recife
+  abertura: 2020
+  verificado_em: '2026-12-07'
+- id: rg-0268
+  cnpj: 43.522.118/0001-92
+  nome: Iobpm Solucoes Empresariais e Tecnologicas
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Recife
+  abertura: 2021
+  verificado_em: '2026-12-07'
+- id: rg-0269
+  cnpj: 62.236.723/0001-41
+  nome: Centro de Cuidado Digital
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Recife
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0270
+  cnpj: 38.218.274/0001-24
+  nome: Bmt6
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Recife
+  abertura: 2020
+  verificado_em: '2026-12-07'
+- id: rg-0271
+  cnpj: 63.749.190/0001-64
+  nome: Movneo
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Boa Viagem
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0272
+  cnpj: 42.975.832/0001-73
+  nome: Feirix
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Recife
+  abertura: 2021
+  verificado_em: '2026-12-07'
+- id: rg-0273
+  cnpj: 69.970.948/0001-76
+  nome: GCM Tech
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Madalena
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0274
+  cnpj: 58.075.198/0001-52
+  nome: Siigma Solucoes Inteligentes
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Pina
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0275
+  cnpj: 59.515.713/0001-30
+  nome: B14solution
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Estancia
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0276
+  cnpj: 12.853.560/0001-78
+  nome: Agenda Empresarial Servicos
+  atividade: Tratamento de dados, provedores de serviços de aplicação e serviços de hospedagem na internet
+  cnae: '6311900'
+  bairro: Boa Viagem
+  abertura: 1988
+  verificado_em: '2026-12-07'
+- id: rg-0277
+  cnpj: 51.553.191/0001-50
+  nome: Gsdc Solutions
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Espinheiro
+  abertura: 2023
+  verificado_em: '2026-12-07'
+- id: rg-0278
+  cnpj: 46.690.575/0001-84
+  nome: RL Developer
+  atividade: Tratamento de dados, provedores de serviços de aplicação e serviços de hospedagem na internet
+  cnae: '6311900'
+  bairro: Recife
+  abertura: 2022
+  verificado_em: '2026-12-07'
+- id: rg-0279
+  cnpj: 15.361.217/0001-02
+  nome: Quantatech
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Espinheiro
+  abertura: 2012
+  verificado_em: '2026-12-07'
+- id: rg-0280
+  cnpj: 14.273.657/0001-37
+  nome: Easing Sistemas de Informacao
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Santo Amaro
+  abertura: 2011
+  verificado_em: '2026-12-07'
+- id: rg-0281
+  cnpj: 04.471.981/0008-82
+  nome: Wipro do Brasil Tecnologia
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Recife
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0282
+  cnpj: 58.591.766/0001-78
+  nome: Pathoscope
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Coelhos
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0283
+  cnpj: 66.251.611/0001-10
+  nome: Circle Desenvolvimento de Sistemas
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Boa Viagem
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0284
+  cnpj: 53.321.304/0001-17
+  nome: DUO Tecnology
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Recife
+  abertura: 2023
+  verificado_em: '2026-12-07'
+- id: rg-0285
+  cnpj: 70.086.375/0001-00
+  nome: Meriparts Y Inteligencia Automotiva
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Madalena
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0286
+  cnpj: 57.509.489/0001-49
+  nome: Estuda Plus, Portal de Oportunidades
+  atividade: Tratamento de dados, provedores de serviços de aplicação e serviços de hospedagem na internet
+  cnae: '6311900'
+  bairro: Recife
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0287
+  cnpj: 07.673.673/0003-13
+  nome: Implantta Informatica
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Boa Viagem
+  abertura: 2016
+  verificado_em: '2026-12-07'
+- id: rg-0288
+  cnpj: 26.217.070/0001-90
+  nome: Tammannet
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Boa Viagem
+  abertura: 2016
+  verificado_em: '2026-12-07'
+- id: rg-0289
+  cnpj: 29.058.017/0001-81
+  nome: Logos Informacoes POR Contratos
+  atividade: Outras atividades de prestação de serviços de informação não especificadas anteriormente
+  cnae: '6399200'
+  bairro: Paissandu
+  abertura: 2017
+  verificado_em: '2026-12-07'
+- id: rg-0290
+  cnpj: 09.089.356/0004-60
+  nome: EFI S.a. - Instituicao de Pagamento
+  atividade: Tratamento de dados, provedores de serviços de aplicação e serviços de hospedagem na internet
+  cnae: '6311900'
+  bairro: Pina
+  abertura: 2021
+  verificado_em: '2026-12-07'
+- id: rg-0291
+  cnpj: 55.219.064/0001-70
+  nome: Zapmizer Solucoes Tecnologicas
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Boa Viagem
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0292
+  cnpj: 43.069.037/0001-89
+  nome: Acelera Educacao Empreendedora
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Ilha Do Leite
+  abertura: 2021
+  verificado_em: '2026-12-07'
+- id: rg-0293
+  cnpj: 17.782.102/0001-09
+  nome: Blog Edmar Lyra
+  atividade: Portais, provedores de conteúdo e outros serviços de informação na internet
+  cnae: '6319400'
+  bairro: Recife
+  abertura: 2013
+  verificado_em: '2026-12-07'
+- id: rg-0294
+  cnpj: 04.049.976/0004-52
+  nome: Avanade do Brasil
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Recife
+  abertura: 2011
+  verificado_em: '2026-12-07'
+- id: rg-0295
+  cnpj: 44.422.240/0001-50
+  nome: Simples Sistemas e Servicos de Tecnologia
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Boa Vista
+  abertura: 2021
+  verificado_em: '2026-12-07'
+- id: rg-0296
+  cnpj: 41.014.861/0001-06
+  nome: ABM
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Boa Viagem
+  abertura: 1992
+  verificado_em: '2026-12-07'
+- id: rg-0297
+  cnpj: 45.057.090/0001-95
+  nome: KLO IT Consulting
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Recife
+  abertura: 2022
+  verificado_em: '2026-12-07'
+- id: rg-0298
+  cnpj: 58.827.490/0001-84
+  nome: Devsoftware Solutions
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Pina
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0299
+  cnpj: 45.911.037/0001-00
+  nome: Gkaizen Tecnologia
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Madalena
+  abertura: 2022
+  verificado_em: '2026-12-07'
+- id: rg-0300
+  cnpj: 53.698.271/0001-29
+  nome: Onix Tecnologia e Desenvolvimento
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Prado
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0301
+  cnpj: 17.893.104/0001-75
+  nome: Work Avanti Solucoes
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Madalena
+  abertura: 2013
+  verificado_em: '2026-12-07'
+- id: rg-0302
+  cnpj: 68.817.354/0001-67
+  nome: Ioturtle Tecnologia
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Coelhos
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0303
+  cnpj: 39.506.582/0001-18
+  nome: Bioma TI
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Recife
+  abertura: 2020
+  verificado_em: '2026-12-07'
+- id: rg-0304
+  cnpj: 67.533.481/0001-71
+  nome: Caislab
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Espinheiro
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0305
+  cnpj: 07.472.866/0001-44
+  nome: Sistemap
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Varzea
+  abertura: 2005
+  verificado_em: '2026-12-07'
+- id: rg-0306
+  cnpj: 41.477.636/0001-06
+  nome: Em21 Tecnologia
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Poco
+  abertura: 2021
+  verificado_em: '2026-12-07'
+- id: rg-0307
+  cnpj: 63.824.763/0001-77
+  nome: Jasper Consultoria
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Pina
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0308
+  cnpj: 07.888.051/0001-40
+  nome: Base Solucoes de Integracao em Tecnologia e Informatica
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Ilha Do Leite
+  abertura: 2006
+  verificado_em: '2026-12-07'
+- id: rg-0309
+  cnpj: 64.676.953/0001-57
+  nome: BE Branding
+  atividade: Portais, provedores de conteúdo e outros serviços de informação na internet
+  cnae: '6319400'
+  bairro: Boa Vista
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0310
+  cnpj: 10.791.741/0001-91
+  nome: Neurons Tecnologia
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Estancia
+  abertura: 2009
+  verificado_em: '2026-12-07'
+- id: rg-0311
+  cnpj: 56.690.113/0001-10
+  nome: J Accutis Technology Solutions
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Recife
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0312
+  cnpj: 59.859.848/0001-13
+  nome: Notifiquei
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Pina
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0313
+  cnpj: 08.765.613/0001-21
+  nome: Soluttions
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Casa Forte
+  abertura: 2007
+  verificado_em: '2026-12-07'
+- id: rg-0314
+  cnpj: 62.280.549/0001-34
+  nome: Govdev
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Recife
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0315
+  cnpj: 69.604.083/0001-24
+  nome: Stacktools Servicos
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Poco
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0316
+  cnpj: 59.326.952/0001-42
+  nome: MA Tech Solutions Sociedade Unipessoal Limitada
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Gracas
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0317
+  cnpj: 43.882.936/0001-04
+  nome: Dellas Comunicacao
+  atividade: Portais, provedores de conteúdo e outros serviços de informação na internet
+  cnae: '6319400'
+  bairro: Santo Amaro
+  abertura: 2021
+  verificado_em: '2026-12-07'
+- id: rg-0318
+  cnpj: 63.210.823/0001-61
+  nome: Flora Insigiths - Plataforma de Avaliacao Psicossocial
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Recife
+  abertura: 2025
+  verificado_em: '2026-12-07'
+- id: rg-0319
+  cnpj: 28.785.631/0001-82
+  nome: Creativi Tecnologias
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Boa Viagem
+  abertura: 2017
+  verificado_em: '2026-12-07'
+- id: rg-0320
+  cnpj: 36.514.299/0001-40
+  nome: Impulse Franchising
+  atividade: Portais, provedores de conteúdo e outros serviços de informação na internet
+  cnae: '6319400'
+  bairro: Boa Viagem
+  abertura: 2020
+  verificado_em: '2026-12-07'
+- id: rg-0321
+  cnpj: 51.365.264/0001-80
+  nome: Hotfy Solutions
+  atividade: Tratamento de dados, provedores de serviços de aplicação e serviços de hospedagem na internet
+  cnae: '6311900'
+  bairro: Encruzilhada
+  abertura: 2023
+  verificado_em: '2026-12-07'
+- id: rg-0322
+  cnpj: 11.139.287/0001-51
+  nome: Dsti Solucoes
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Boa Viagem
+  abertura: 2009
+  verificado_em: '2026-12-07'
+- id: rg-0323
+  cnpj: 50.949.617/0001-26
+  nome: Sophietech
+  atividade: Desenvolvimento de programas de computador sob encomenda
+  cnae: '6201501'
+  bairro: Pina
+  abertura: 2023
+  verificado_em: '2026-12-07'
+- id: rg-0324
+  cnpj: 53.361.526/0001-63
+  nome: White Shell
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Boa Viagem
+  abertura: 2024
+  verificado_em: '2026-12-07'
+- id: rg-0325
+  cnpj: 13.040.216/0001-22
+  nome: Norbnk
+  atividade: Consultoria em tecnologia da informação
+  cnae: '6204000'
+  bairro: Pina
+  abertura: 2010
+  verificado_em: '2026-12-07'
+- id: rg-0326
+  cnpj: 65.426.770/0001-46
+  nome: Saturno Forense
+  atividade: Desenvolvimento e licenciamento de programas de computador customizáveis
+  cnae: '6202300'
+  bairro: Pina
+  abertura: 2026
+  verificado_em: '2026-12-07'
+- id: rg-0327
+  cnpj: 51.984.330/0001-08
+  nome: Dcifre
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Recife
+  abertura: 2023
+  verificado_em: '2026-12-07'
+- id: rg-0328
+  cnpj: 45.373.318/0001-56
+  nome: SMT Servicos de Tecnologia
+  atividade: Suporte técnico, manutenção e outros serviços em tecnologia da informação
+  cnae: '6209100'
+  bairro: Madalena
+  abertura: 2022
+  verificado_em: '2026-12-07'
+- id: rg-0329
+  cnpj: 14.467.292/0001-81
+  nome: True Change Tecnologia
+  atividade: Desenvolvimento e licenciamento de programas de computador não-customizáveis
+  cnae: '6203100'
+  bairro: Recife
+  abertura: 2011
+  verificado_em: '2026-12-07'
